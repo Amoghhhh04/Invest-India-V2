@@ -399,4 +399,88 @@
         { "name": "NIC / Digital India Ecosystem", "performance": "Supports national e-governance platforms, digital identity/DPI rails, and citizen service delivery." },
         { "name": "Indian Railways (IRCTC / RVNL)", "performance": "Public transport and rail-infra entities executing ticketing, catering, and railway network modernization projects." },
         { "name": "State E-Governance Portals", "performance": "Digitize land records, certificates, and municipal services across states under public-budget programmes." },
-        { "name":
+        { "name": "Defence Estates / Cantonment Boards", "performance": "Manage statutory civic administration and infrastructure for military cantonment areas." }
+      ]
+    },
+    {
+      "slug": "electricity-gas-water-and-utilities",
+      "name": "Electricity, Gas, Water Supply & Utilities",
+      "category": "Secondary Sector",
+      "tagline": "Regulated essential utilities with steady but capped growth",
+      "summary": "Power generation/transmission and city gas utilities provide essential infrastructure under regulated tariffs, distribution loss hurdles, and steady capex.",
+      "investor_thesis": "Suited to long-duration infrastructure investors seeking predictable cash flows rather than high growth.",
+      "builder_opportunity": "Build utility billing/loss-reduction analytics, water/gas leak detection, and asset-inspection workflows.",
+      "scores": { "cagr": 5.1, "five_yr": 5.4, "market_size": 6.3, "govt_support": 5.5, "funding_ease": 4.2, "overall": 5.3 },
+      "rationale": "Stable utility fundamentals weighed down by tariff regulation, distribution losses, and slower growth.",
+      "schemes": ["Revamped Distribution Sector Scheme (RDSS)", "AMRUT 2.0 Urban Water & Sewerage", "City Gas Distribution (CGD) Network"],
+      "funding_channels": ["PFC / REC Utility Infrastructure Loans", "Municipal Bonds & Sovereign Multi-Lateral Credit"],
+      "top_companies": [
+        { "name": "Power Grid Corp of India", "performance": "Anchors interstate high-voltage power transmission with regulated return visibility and green-energy evacuation capex." },
+        { "name": "GAIL (India)", "performance": "Operates gas pipelines, petrochemicals, and CGD stakes, balancing pipeline tariff/volume trends against petrochemical margins." },
+        { "name": "Indraprastha Gas (IGL)", "performance": "Distributes CNG and PNG in NCR and expansion areas, tracking vehicle conversion and APM/LNG gas-cost dynamics." },
+        { "name": "Mahanagar Gas (MGL)", "performance": "Supplies CNG and PNG in Mumbai and nearby regions with steady retail distribution scale and margin watchpoints." },
+        { "name": "Torrent Power", "performance": "Combines power generation, licensed/franchised distribution, and renewables with regulated utility cash flows." }
+      ]
+    },
+    {
+      "slug": "agriculture-allied-and-fishing",
+      "name": "Agriculture, Livestock, Forestry & Fishing",
+      "category": "Primary Sector",
+      "tagline": "High employment base with weather and margin friction",
+      "summary": "Large domestic food and agri-input demand faces monsoon/weather variability, fragmented farm holdings, and thin farm-gate margins.",
+      "investor_thesis": "Back vertical integration, cold-chain/post-harvest tech, and precision inputs rather than unhedged commodity production.",
+      "builder_opportunity": "Build supply-chain traceability, farm-to-retail procurement rails, and yield analytics for agribusinesses.",
+      "scores": { "cagr": 5.4, "five_yr": 4.9, "market_size": 6.8, "govt_support": 5.8, "funding_ease": 4.1, "overall": 5.2 },
+      "rationale": "Moderate market scale and policy support offset by weather sensitivity, fragmentation, and lower margin velocity.",
+      "schemes": ["Agriculture Infrastructure Fund (AIF)", "PM Matsya Sampada Yojana", "Digital Agriculture Mission & e-NAM"],
+      "funding_channels": ["NABARD Rural Infrastructure & FPO Credit", "Priority Sector Lending & Agri-Impact Funds"],
+      "top_companies": [
+        { "name": "UPL", "performance": "Global crop-protection and agricultural solutions player working through post-cycle agro-chemical destocking and debt/margin repair." },
+        { "name": "Coromandel International", "performance": "Supplies fertilizers, crop protection, and specialty nutrients backed by rural farm-retail reach and nutrient demand." },
+        { "name": "PI Industries (AgChem)", "performance": "Supports agricultural input supply chains alongside custom chemical manufacturing." },
+        { "name": "Avanti Feeds", "performance": "Operates shrimp feed and processing, exposed to aquaculture exports, disease/weather risks, and feed input prices." },
+        { "name": "Kaveri Seed Company", "performance": "Produces hybrid seeds across cotton, maize, rice, and vegetables, tracking seasonal sowing and acreage shifts." }
+      ]
+    },
+    {
+      "slug": "mining-and-quarrying",
+      "name": "Mining & Quarrying",
+      "category": "Primary Sector",
+      "tagline": "Critical domestic minerals amid permitting and ESG drag",
+      "summary": "Domestic coal, iron ore, and critical-mineral demand remains steady, while land/environmental clearances, royalty/ESG rules, and long gestation slow new capacity.",
+      "investor_thesis": "Selective exposure to strategic/critical minerals and efficient operators; avoid high-friction greenfield permitting bets.",
+      "builder_opportunity": "Develop compliance, mine-safety, ore-grading, and logistics optimization tools for mining operators.",
+      "scores": { "cagr": 4.6, "five_yr": 4.7, "market_size": 5.5, "govt_support": 4.9, "funding_ease": 4.3, "overall": 4.8 },
+      "rationale": "Constrained by regulatory/land bottlenecks and long lead times despite domestic raw-material demand.",
+      "schemes": ["National Critical Mineral Mission", "MMDR Act Commercial Auction Reforms"],
+      "funding_channels": ["PSU / Strategic Joint-Venture Capex", "Project-Backed Corporate Debt"],
+      "top_companies": [
+        { "name": "Coal India", "performance": "Produces the bulk of India's thermal coal with strong dividend yield and volume scale, tempered by long-term clean-energy transition." },
+        { "name": "NMDC", "performance": "India's largest iron-ore miner tracking domestic steel production, iron-ore pricing, and mine-lease/evacuation execution." },
+        { "name": "Hindustan Zinc", "performance": "Operates large zinc-lead-silver mining and smelting assets with cash generation tied to global base/precious metal prices." },
+        { "name": "MOIL", "performance": "Produces manganese ore for steelmaking, sensitive to ferro-alloy and steel demand cycles." },
+        { "name": "Gujarat Mineral Dev. Corp (GMDC)", "performance": "Develops lignite and mineral/rare-earth/critical-mineral projects subject to regulatory and project timelines." }
+      ]
+    },
+    {
+      "slug": "legacy-thermal-coal-equipment",
+      "name": "Legacy Unabated Coal Boiler Equipment",
+      "category": "Primary Sector",
+      "tagline": "Structural transition headwinds and tightening capital access",
+      "summary": "New unabated thermal boiler capex faces long-term decarbonization headwinds and tighter ESG capital, even as existing thermal plants require maintenance and emissions retrofits.",
+      "investor_thesis": "Treat as a contracting legacy segment; capital is rotating toward grid storage, renewables, and cleaner industrial heat.",
+      "builder_opportunity": "Focus transition engineering on retrofit efficiency, emissions monitoring, and decommissioning workflows.",
+      "scores": { "cagr": 2.4, "five_yr": 3.1, "market_size": 4.2, "govt_support": 2.5, "funding_ease": 2.8, "overall": 3.0 },
+      "rationale": "Low forward growth and tightening institutional/ESG capital score this segment near the bottom.",
+      "schemes": ["Coal Gasification Financial Incentive Scheme (Transition Pivot)", "PAT Energy Efficiency & Emission Norms"],
+      "funding_channels": ["Internal PSU Maintenance Budgets (Restricted ESG Debt)"],
+      "top_companies": [
+        { "name": "BHEL (Boiler & Thermal)", "performance": "Diversifies away from pure legacy thermal dependence toward power transmission, rail, defence, and industrial equipment." },
+        { "name": "Thermax", "performance": "Pivots industrial heat, boilers, and energy systems toward cleaner fuels, heating solutions, and decarbonization technologies." },
+        { "name": "ISGEC Heavy Engineering", "performance": "Balances process/industrial boilers and EPC projects while broadening into industrial equipment and engineering." },
+        { "name": "Triveni Turbine", "performance": "Focuses on industrial steam turbines and aftermarket/export opportunities rather than unabated coal-boiler expansion." },
+        { "name": "Walchandnagar Industries", "performance": "Operates heavy engineering and defence/aerospace/industrial fabrication while managing execution cycles." }
+      ]
+    }
+  ]
+}
