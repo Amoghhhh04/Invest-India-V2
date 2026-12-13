@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>India Economy Sector Atlas — Rated Across All 24 Sectors</title>
+  <title>India Economy Sector Atlas — Rating Pages & Top 5 Companies</title>
   <style>
     :root {
-      --bg: #07090d;
-      --surface: #0f131a;
-      --surface-2: #161c26;
-      --border: #232b38;
-      --text: #f1f5f9;
+      --bg: #07090e;
+      --surface: #0e131c;
+      --surface-2: #151c28;
+      --surface-3: #1b2434;
+      --border: #242f42;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
       --high: #10b981;
@@ -19,114 +20,212 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.07), transparent 40%), var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
     }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
+    .icon { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .icon-lg { width: 20px; height: 20px; flex-shrink: 0; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 72px; }
+
     header {
       border: 1px solid var(--border);
-      background: linear-gradient(180deg, #111622 0%, #0b0e14 100%);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 22px;
+      background: linear-gradient(160deg, #121826 0%, #0b0f17 100%);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 18px;
     }
     .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700;
     }
-    h1 { font-size: clamp(24px, 3.2vw, 34px); margin-top: 6px; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); max-width: 760px; margin-top: 8px; font-size: 14px; }
-    .meta-bar {
-      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px;
-      font-size: 12px; color: var(--muted);
-    }
-    .pill-stat {
+    h1 { font-size: clamp(24px, 3.2vw, 34px); margin-top: 8px; letter-spacing: -0.025em; }
+    .sub { color: var(--muted); max-width: 820px; margin-top: 8px; font-size: 14px; }
+    .meta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
       background: var(--surface-2); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 999px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; color: #cbd5e1;
     }
+
+    /* Separate Category Pages Nav */
+    .page-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .page-nav { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .page-nav { grid-template-columns: 1fr; } }
+    .page-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .page-tab:hover { border-color: #475569; background: var(--surface-2); }
+    .page-tab.active-all  { border-color: #60a5fa; background: rgba(59, 130, 246, 0.12); }
+    .page-tab.active-high { border-color: var(--high); background: rgba(16, 185, 129, 0.12); }
+    .page-tab.active-mid  { border-color: var(--mid);  background: rgba(245, 158, 11, 0.12); }
+    .page-tab.active-low  { border-color: var(--low);  background: rgba(244, 63, 94, 0.12); }
+    .tab-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+    .tab-sub { font-size: 12px; color: var(--muted); }
+
+    .category-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .category-banner h2 { font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    .category-banner p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
     .controls {
       display: grid;
-      grid-template-columns: 1fr auto auto auto;
+      grid-template-columns: 1fr auto auto;
       gap: 10px;
       margin-bottom: 20px;
     }
-    @media (max-width: 860px) { .controls { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .controls { grid-template-columns: 1fr; } }
     input, select {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
       font-size: 14px;
       outline: none;
     }
     input:focus, select:focus { border-color: var(--accent); }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
       gap: 16px;
     }
+    @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
+      gap: 14px;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .card:hover { border-color: #475569; transform: translateY(-2px); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .rank-cat { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
-    .rank {
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .rank-pill {
       background: var(--surface-2); border: 1px solid var(--border);
-      padding: 2px 7px; border-radius: 6px; font-weight: 600; color: var(--text);
+      padding: 2px 8px; border-radius: 7px; font-weight: 700; color: var(--text);
+    }
+    .cat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 7px; color: #cbd5e1;
     }
     .score-badge {
-      font-weight: 700; font-size: 16px; padding: 4px 10px; border-radius: 10px;
+      font-weight: 800; font-size: 15px; padding: 5px 10px; border-radius: 10px;
       font-variant-numeric: tabular-nums; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .tier-high { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
     .tier-mid  { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
     .tier-low  { background: rgba(244, 63, 94, 0.14);  color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
-    .card h2 { font-size: 17px; margin-top: 10px; line-height: 1.3; }
+
+    .card-title-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .sector-icon-box {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--accent); flex-shrink: 0;
+    }
+    .card h3 { font-size: 17px; line-height: 1.25; }
     .tagline { font-size: 13px; color: var(--muted); margin-top: 6px; }
-    .bars { margin-top: 16px; display: grid; gap: 7px; }
-    .bar-row { display: grid; grid-template-columns: 96px 1fr 28px; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+
+    .bars { display: grid; gap: 7px; margin-top: 4px; }
+    .bar-row {
+      display: grid; grid-template-columns: 104px 1fr 30px;
+      align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted);
+    }
+    .bar-label { display: inline-flex; align-items: center; gap: 5px; }
     .track { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
     .fill { height: 100%; border-radius: 999px; }
-    .val { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
-    .card-foot {
-      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--accent);
+    .val { text-align: right; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .top5-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
     }
-    /* Modal */
+    .top5-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #e2e8f0; margin-bottom: 8px;
+    }
+    .top5-list { list-style: none; display: grid; gap: 6px; }
+    .top5-item { font-size: 12px; color: #cbd5e1; line-height: 1.38; }
+    .top5-item strong { color: #f8fafc; font-weight: 600; }
+
+    .card-foot {
+      padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px;
+    }
+    .btn-link {
+      background: none; border: none; color: var(--accent);
+      font-weight: 600; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-link:hover { text-decoration: underline; }
+
+    /* Detail Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 26px;
+      max-width: 780px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 26px;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
     .close-btn {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
       padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
     }
     .section-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .section-block h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+    .section-block h4 {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); margin-bottom: 8px;
+    }
     .section-block p { font-size: 14px; color: #cbd5e1; }
+    .company-cards { display: grid; gap: 8px; }
+    .company-row {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #cbd5e1;
+    }
+    .company-row strong { color: #f8fafc; display: block; margin-bottom: 2px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .chip {
       background: var(--surface-2); border: 1px solid var(--border);
@@ -137,31 +236,71 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow">India Macro & Sector Intelligence</div>
+      <div class="eyebrow">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        India Macro & Sector Intelligence
+      </div>
       <h1>Indian Economy Sector Atlas</h1>
       <p class="sub">
-        All 24 Primary, Secondary, and Tertiary sectors rated on a 1–10 attractiveness scale across Growth/CAGR, 5-Year Performance, Market Size, Government Support, and Funding Ease—differentiating high-momentum bets from cyclical and structurally constrained industries.
+        Browse dedicated rating-tier pages across all 24 Primary, Secondary, and Tertiary sectors—scored 1–10 on Growth/CAGR, 5-Year Performance, Market Size, Government Support, and Funding Ease, complete with top 5 sector companies and 2026 performance notes.
       </p>
       <div class="meta-bar">
-        <span class="pill-stat" id="countStat">Loading sectors...</span>
-        <span class="pill-stat" id="updatedStat">Updated: —</span>
-        <span class="pill-stat" id="modelStat">Source: data.json</span>
+        <span class="pill" id="countPill">Loading...</span>
+        <span class="pill" id="updatedPill">Updated: —</span>
+        <span class="pill" id="modelPill">Source: data.json</span>
       </div>
     </header>
 
+    <!-- Dedicated Rating Category Pages -->
+    <nav class="page-nav" aria-label="Rating Category Pages">
+      <button class="page-tab" id="tab-all" onclick="setPage('all')">
+        <div class="tab-top">
+          <span>All Sectors Page</span>
+          <span id="badge-all">24</span>
+        </div>
+        <span class="tab-sub">Complete cross-economy ranking (#all)</span>
+      </button>
+      <button class="page-tab" id="tab-high" onclick="setPage('high')">
+        <div class="tab-top">
+          <span style="color:#34d399;display:inline-flex;align-items:center;gap:5px;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            High Conviction (7.5+)
+          </span>
+          <span id="badge-high">0</span>
+        </div>
+        <span class="tab-sub">Strong tailwinds & strategic policy backing (#high)</span>
+      </button>
+      <button class="page-tab" id="tab-mid" onclick="setPage('mid')">
+        <div class="tab-top">
+          <span style="color:#fbbf24;display:inline-flex;align-items:center;gap:5px;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            Selective / Mid (5.5–7.4)
+          </span>
+          <span id="badge-mid">0</span>
+        </div>
+        <span class="tab-sub">Cyclical, margin-tested or selective plays (#mid)</span>
+      </button>
+      <button class="page-tab" id="tab-low" onclick="setPage('low')">
+        <div class="tab-top">
+          <span style="color:#fb7185;display:inline-flex;align-items:center;gap:5px;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            Constrained (&lt; 5.5)
+          </span>
+          <span id="badge-low">0</span>
+        </div>
+        <span class="tab-sub">Structural, regulatory or transition drag (#low)</span>
+      </button>
+    </nav>
+
+    <section class="category-banner" id="categoryBanner"></section>
+
     <div class="controls">
-      <input id="searchInput" type="search" placeholder="Search sector, scheme, or theme..." />
+      <input id="searchInput" type="search" placeholder="Search sector, top company, scheme, or theme..." />
       <select id="catFilter">
-        <option value="ALL">All Categories (24)</option>
+        <option value="ALL">All Economic Categories</option>
         <option value="Primary Sector">Primary Sector</option>
         <option value="Secondary Sector">Secondary Sector</option>
         <option value="Tertiary Sector">Tertiary Sector</option>
-      </select>
-      <select id="tierFilter">
-        <option value="ALL">All Rating Tiers</option>
-        <option value="HIGH">High Conviction (7.5 – 10)</option>
-        <option value="MID">Selective / Mid-Tier (5.5 – 7.4)</option>
-        <option value="LOW">Constrained / Low (&lt; 5.5)</option>
       </select>
       <select id="sortSelect">
         <option value="overall">Sort: Overall Rating</option>
@@ -181,6 +320,64 @@
 
   <script>
     let ALL_SECTORS = [];
+    let CURRENT_PAGE = "all";
+
+    const PAGE_META = {
+      all: {
+        title: "All Sectors Overview (24 Sectors)",
+        desc: "Full comparative view across Primary, Secondary, and Tertiary sectors. Switch tabs above to open dedicated pages per rating tier.",
+        badgeClass: "tier-mid"
+      },
+      high: {
+        title: "High Conviction Rating Page (7.5 – 10.0)",
+        desc: "Dedicated view for sectors with strong structural growth, policy backing, and high strategic priority.",
+        badgeClass: "tier-high"
+      },
+      mid: {
+        title: "Selective / Mid-Tier Rating Page (5.5 – 7.4)",
+        desc: "Dedicated view for scale or cyclical sectors where execution, pricing power, and margin discipline separate leaders.",
+        badgeClass: "tier-mid"
+      },
+      low: {
+        title: "Constrained / Low Rating Page (< 5.5)",
+        desc: "Dedicated view for sectors facing structural transition, heavy regulation, weather/capex friction, or tightening capital.",
+        badgeClass: "tier-low"
+      }
+    };
+
+    function getIconSvg(slug, category) {
+      const icons = {
+        "semiconductors-and-esdm": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>',
+        "defense-and-aerospace": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg>',
+        "renewable-energy-and-storage": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+        "financial-services": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 20h20M12 3 2 8h20L12 3z"/></svg>',
+        "pharmaceuticals-biotech-and-medtech": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+        "construction-and-infrastructure": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6"/><path d="M8 7h2M8 11h2M8 15h2"/></svg>',
+        "it-bpm-and-professional-services": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>',
+        "transport-logistics-aviation-and-ports": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
+        "automotive-and-auto-components": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+        "healthcare-and-medical-value-travel": '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>'
+      };
+      if (icons[slug]) return icons[slug];
+      if (category === "Primary Sector") {
+        return '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M8 5.2A5 5 0 0 1 16 5.2"/></svg>';
+      }
+      if (category === "Secondary Sector") {
+        return '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20v2H2z"/><path d="M5 20V9l5 3V9l5 3V6h4v14"/></svg>';
+      }
+      return '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+    }
+
+    function getDimIcon(key) {
+      const map = {
+        cagr: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>',
+        five_yr: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+        market_size: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>',
+        govt_support: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        funding_ease: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>'
+      };
+      return map[key] || "";
+    }
 
     function tierClass(score) {
       if (score >= 7.5) return "tier-high";
@@ -194,55 +391,99 @@
       return "#f43f5e";
     }
 
+    function matchesPage(score, page) {
+      if (page === "high") return score >= 7.5;
+      if (page === "mid") return score >= 5.5 && score < 7.5;
+      if (page === "low") return score < 5.5;
+      return true;
+    }
+
+    function setPage(page) {
+      CURRENT_PAGE = page;
+      if (location.hash !== "#" + page) {
+        location.hash = "#" + page;
+      }
+      updateTabs();
+      render();
+    }
+
+    function updateTabs() {
+      const highCount = ALL_SECTORS.filter(s => s.scores.overall >= 7.5).length;
+      const midCount  = ALL_SECTORS.filter(s => s.scores.overall >= 5.5 && s.scores.overall < 7.5).length;
+      const lowCount  = ALL_SECTORS.filter(s => s.scores.overall < 5.5).length;
+
+      document.getElementById("badge-all").textContent  = ALL_SECTORS.length;
+      document.getElementById("badge-high").textContent = highCount;
+      document.getElementById("badge-mid").textContent  = midCount;
+      document.getElementById("badge-low").textContent  = lowCount;
+
+      ["all", "high", "mid", "low"].forEach(p => {
+        const el = document.getElementById("tab-" + p);
+        el.className = "page-tab" + (p === CURRENT_PAGE ? ` active-${p}` : "");
+      });
+    }
+
     function render() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("catFilter").value;
-      const tier = document.getElementById("tierFilter").value;
       const sortKey = document.getElementById("sortSelect").value;
 
-      const sortedAll = [...ALL_SECTORS].sort((a, b) => b.scores[sortKey] - a.scores[sortKey]);
+      const sorted = [...ALL_SECTORS].sort((a, b) => b.scores[sortKey] - a.scores[sortKey]);
 
-      const filtered = sortedAll.filter((s) => {
+      const filtered = sorted.filter((s) => {
+        if (!matchesPage(s.scores.overall, CURRENT_PAGE)) return false;
         if (cat !== "ALL" && s.category !== cat) return false;
-        const sc = s.scores.overall;
-        if (tier === "HIGH" && sc < 7.5) return false;
-        if (tier === "MID" && (sc < 5.5 || sc >= 7.5)) return false;
-        if (tier === "LOW" && sc >= 5.5) return false;
         if (q) {
-          const blob = `${s.name} ${s.category} ${s.tagline} ${s.summary} ${(s.schemes || []).join(" ")}`.toLowerCase();
+          const companiesText = (s.top_companies || []).map(c => `${c.name} ${c.performance}`).join(" ");
+          const blob = `${s.name} ${s.category} ${s.tagline} ${s.summary} ${companiesText} ${(s.schemes || []).join(" ")}`.toLowerCase();
           if (!blob.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById("countStat").textContent = `Showing ${filtered.length} of ${ALL_SECTORS.length} sectors`;
+      const meta = PAGE_META[CURRENT_PAGE] || PAGE_META.all;
+      document.getElementById("categoryBanner").innerHTML = `
+        <div>
+          <h2>${meta.title}</h2>
+          <p>${meta.desc}</p>
+        </div>
+        <span class="score-badge ${meta.badgeClass}">${filtered.length} Sectors Shown</span>
+      `;
+      document.getElementById("countPill").textContent = `Showing ${filtered.length} of ${ALL_SECTORS.length} sectors`;
 
       const grid = document.getElementById("sectorGrid");
       grid.innerHTML = filtered.map((s, idx) => {
         const sc = s.scores;
         const dims = [
-          ["Growth/CAGR", sc.cagr],
-          ["5Y Perf", sc.five_yr],
-          ["Market Size", sc.market_size],
-          ["Govt Support", sc.govt_support],
-          ["Funding Ease", sc.funding_ease]
+          ["cagr", "Growth/CAGR", sc.cagr],
+          ["five_yr", "5Y Perf", sc.five_yr],
+          ["market_size", "Market Size", sc.market_size],
+          ["govt_support", "Govt Support", sc.govt_support],
+          ["funding_ease", "Funding Ease", sc.funding_ease]
         ];
+        const companies = (s.top_companies || []).slice(0, 5);
+
         return `
-          <article class="card" onclick="openModal('${s.slug}')">
+          <article class="card">
             <div>
-              <div class="card-top">
-                <div class="rank-cat">
-                  <span class="rank">#${idx + 1}</span>
-                  <span>${s.category}</span>
+              <div class="card-head">
+                <div class="card-meta">
+                  <span class="rank-pill">#${idx + 1}</span>
+                  <span class="cat-pill">${s.category}</span>
                 </div>
                 <span class="score-badge ${tierClass(sc.overall)}">${sc.overall.toFixed(1)} / 10</span>
               </div>
-              <h2>${s.name}</h2>
+
+              <div class="card-title-row">
+                <div class="sector-icon-box">${getIconSvg(s.slug, s.category)}</div>
+                <h3>${s.name}</h3>
+              </div>
               <p class="tagline">${s.tagline}</p>
+
               <div class="bars">
-                ${dims.map(([label, val]) => `
+                ${dims.map(([k, label, val]) => `
                   <div class="bar-row">
-                    <span>${label}</span>
+                    <span class="bar-label">${getDimIcon(k)}${label}</span>
                     <div class="track">
                       <div class="fill" style="width:${val * 10}%;background:${tierColor(val)}"></div>
                     </div>
@@ -251,9 +492,24 @@
                 `).join("")}
               </div>
             </div>
+
+            <div class="top5-box">
+              <div class="top5-head">
+                <span style="display:inline-flex;align-items:center;gap:5px;">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Top 5 Companies &amp; 2026 Performance
+                </span>
+              </div>
+              <ul class="top5-list">
+                ${companies.map((c, i) => `
+                  <li class="top5-item"><strong>${i + 1}. ${c.name}:</strong> ${c.performance}</li>
+                `).join("")}
+              </ul>
+            </div>
+
             <div class="card-foot">
-              <span>${(s.schemes || []).length} key policy levers</span>
-              <span>Inspect thesis &rarr;</span>
+              <span style="color:var(--muted);">${(s.schemes || []).length} key policy levers</span>
+              <button class="btn-link" onclick="openModal('${s.slug}')">Full thesis &amp; capital &rarr;</button>
             </div>
           </article>
         `;
@@ -264,37 +520,59 @@
       const s = ALL_SECTORS.find((x) => x.slug === slug);
       if (!s) return;
       const sc = s.scores;
+      const companies = (s.top_companies || []).slice(0, 5);
+
       document.getElementById("modalContent").innerHTML = `
         <div class="modal-head">
-          <div>
-            <div class="eyebrow">${s.category}</div>
-            <h2 style="font-size:22px;margin-top:4px;">${s.name}</h2>
-            <p class="tagline">${s.tagline}</p>
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="sector-icon-box" style="width:42px;height:42px;">${getIconSvg(s.slug, s.category)}</div>
+            <div>
+              <div class="eyebrow">${s.category}</div>
+              <h3 style="font-size:22px;margin-top:4px;">${s.name}</h3>
+              <p class="tagline">${s.tagline}</p>
+            </div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="score-badge ${tierClass(sc.overall)}">${sc.overall.toFixed(1)} / 10</span>
             <button class="close-btn" onclick="closeModal()">Close</button>
           </div>
         </div>
+
         <div class="section-block">
-          <h3>Sector Overview & Rating Rationale</h3>
+          <h4>Sector Overview &amp; Rating Rationale</h4>
           <p>${s.summary}</p>
           <p style="margin-top:8px;color:#94a3b8;"><strong>Rating Note:</strong> ${s.rationale}</p>
         </div>
+
         <div class="section-block">
-          <h3>Investor Thesis</h3>
+          <h4>Top 5 Companies &amp; Performance Breakdown</h4>
+          <div class="company-cards">
+            ${companies.map((c, i) => `
+              <div class="company-row">
+                <strong>${i + 1}. ${c.name}</strong>
+                <span>${c.performance}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h4>Investor Thesis</h4>
           <p>${s.investor_thesis}</p>
         </div>
+
         <div class="section-block">
-          <h3>Builder / Operator Opportunity</h3>
+          <h4>Builder / Operator Opportunity</h4>
           <p>${s.builder_opportunity}</p>
         </div>
+
         <div class="section-block">
-          <h3>Government Schemes & Policy Levers</h3>
+          <h4>Government Schemes &amp; Policy Levers</h4>
           <div class="chips">${(s.schemes || []).map((x) => `<span class="chip">${x}</span>`).join("")}</div>
         </div>
+
         <div class="section-block">
-          <h3>Funding & Capital Channels</h3>
+          <h4>Funding &amp; Capital Channels</h4>
           <div class="chips">${(s.funding_channels || []).map((x) => `<span class="chip">${x}</span>`).join("")}</div>
         </div>
       `;
@@ -309,17 +587,32 @@
       if (e.target.id === "modalBackdrop") closeModal();
     });
 
-    ["searchInput", "catFilter", "tierFilter", "sortSelect"].forEach((id) => {
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.replace("#", "");
+      if (["all", "high", "mid", "low"].includes(h)) {
+        CURRENT_PAGE = h;
+        updateTabs();
+        render();
+      }
+    });
+
+    ["searchInput", "catFilter", "sortSelect"].forEach((id) => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
+
+    const initialHash = location.hash.replace("#", "");
+    if (["all", "high", "mid", "low"].includes(initialHash)) {
+      CURRENT_PAGE = initialHash;
+    }
 
     fetch("./data.json")
       .then((r) => r.json())
       .then((payload) => {
         ALL_SECTORS = payload.sectors || [];
-        document.getElementById("updatedStat").textContent = `Updated: ${payload.last_updated || "—"}`;
-        document.getElementById("modelStat").textContent = `Engine: ${payload.model || "Gemini API"}`;
+        document.getElementById("updatedPill").textContent = `Updated: ${payload.last_updated || "—"}`;
+        document.getElementById("modelPill").textContent = `Engine: ${payload.model || "Gemini API"}`;
+        updateTabs();
         render();
       });
   </script>
