@@ -1,318 +1,402 @@
 {
   "last_updated": "2026-12-14",
-  "model": "seed-baseline",
+  "model": "gemini-3.8-flash + 2026-intelligence",
   "sectors": [
     {
       "slug": "semiconductors-and-esdm",
       "name": "Electronics, Semiconductors & ESDM",
       "category": "Secondary Sector",
       "tagline": "Flagship industrial policy bet with high capex execution risk",
-      "summary": "Strong policy backing, localization push, and rising electronics assembly and design activity position ESDM at the top of industrial priorities.",
+      "summary": "India's semiconductor push is moving from approvals to physical plants under ISM and Semicon 2.0 (₹1,27,500 crore approved in July 2026), alongside electronics manufacturing scale.",
       "investor_thesis": "High-conviction multi-year industrial theme where execution discipline, yield, and supply-chain partnerships separate winners.",
       "builder_opportunity": "Build OSAT/fab test tooling support, electronics component sourcing, and compliance software.",
       "scores": { "cagr": 8.9, "five_yr": 8.2, "market_size": 8.7, "govt_support": 9.2, "funding_ease": 8.0, "overall": 8.6 },
       "rationale": "Top-tier policy tailwinds and growth trajectory tempered slightly by heavy capex and technical execution hurdles.",
       "schemes": ["Semicon India / Semicon 2.0", "PLI for Large Scale Electronics Manufacturing", "SPECS Component Scheme"],
-      "funding_channels": ["ISM Central & State Capex Subsidies", "Deep-Tech VC & Strategic Corporate Co-Investment"]
+      "funding_channels": ["ISM Central & State Capex Subsidies", "Deep-Tech VC & Strategic Corporate Co-Investment"],
+      "top_companies": [
+        { "name": "Tata Electronics", "performance": "Constructing the Dholera wafer fab with PSMC and initiated pilot cleanroom/chip activity at its ₹27,120 crore Jagiroad OSAT site in October 2026." },
+        { "name": "Micron Technology", "performance": "Formally inaugurated its Sanand ATMP memory assembly and test plant in February 2026 to package DRAM and NAND chips." },
+        { "name": "CG Semi (CG Power)", "performance": "Launched commercial production at its Sanand G1 OSAT facility in July 2026 and shipped first qualified chips to partner Renesas Electronics." },
+        { "name": "Kaynes Semicon", "performance": "Among the approved OSAT operators advancing commercial assembly, packaging, and test lines in Sanand, Gujarat." },
+        { "name": "HCL Technologies", "performance": "Anchors large-scale engineering/R&D and electronics/semiconductor ecosystem partnerships, including the HCL-Foxconn OSAT JV in Jewar." }
+      ]
     },
     {
       "slug": "defense-and-aerospace",
       "name": "Defense & Aerospace Manufacturing",
       "category": "Secondary Sector",
       "tagline": "Rising indigenization and exports with long procurement cycles",
-      "summary": "Domestic defense manufacturing and exports are expanding on self-reliance mandates, though multi-year qualification cycles govern cash flows.",
+      "summary": "Domestic defence production hit ₹1.78 lakh crore and exports reached ₹38,424 crore in FY26, with PSUs and private primes scaling order books and global rankings.",
       "investor_thesis": "Favor niche subsystems, avionics/sensors, MRO, and dual-use capabilities with clear platform visibility.",
       "builder_opportunity": "Create supply-chain QA, test/simulation tooling, and vendor-management solutions for Tier-1/Tier-2 aerospace suppliers.",
       "scores": { "cagr": 8.6, "five_yr": 8.1, "market_size": 7.9, "govt_support": 9.0, "funding_ease": 8.4, "overall": 8.4 },
       "rationale": "Strong sovereign demand and export momentum balanced against long sales cycles and stringent compliance.",
       "schemes": ["iDEX (Innovations for Defence Excellence)", "PLI for Drones & Drone Components", "Positive Indigenisation Lists"],
-      "funding_channels": ["MoD Capital Procurement & iDEX Grants", "Defense Industrial Corridor Incentives"]
+      "funding_channels": ["MoD Capital Procurement & iDEX Grants", "Defense Industrial Corridor Incentives"],
+      "top_companies": [
+        { "name": "Hindustan Aeronautics (HAL)", "performance": "Posted ₹33,050 crore FY26 revenue and a ₹2,54,538 crore order book, ranking #48 globally in SIPRI's 2025 arms ranking with $4.01B arms revenue." },
+        { "name": "Bharat Electronics (BEL)", "performance": "Recorded ₹5,533 crore Q1 FY27 revenue and a ₹72,258 crore order book, ranking #62 on SIPRI with 11% arms revenue growth ($2.7B) on radar & EW demand." },
+        { "name": "Solar Industries India", "performance": "Delivered ₹3,668 crore Q1 FY27 sales (₹933 crore from defence) with strong ROE (~29.5%) across ammunition, propellants, and explosives." },
+        { "name": "Mazagon Dock Shipbuilders", "performance": "Posted ₹2,771 crore Q1 FY27 standalone revenue and an ₹18,218 crore order book (plus a >₹2.5 lakh crore naval funnel), ranking #96 on SIPRI." },
+        { "name": "Bharat Dynamics (BDL)", "performance": "Reported ₹572 crore Q1 FY27 revenue backed by a ~₹26,176 crore missile and guided-weapons order book disclosed in March 2026." }
+      ]
     },
     {
       "slug": "renewable-energy-and-storage",
       "name": "Renewable Energy & Grid Storage",
       "category": "Secondary Sector",
       "tagline": "Core energy-transition engine constrained by grid and storage",
-      "summary": "Solar, wind, and battery storage scale rapidly under energy-transition targets, while grid bottlenecks and tariff dynamics test margins.",
+      "summary": "India crossed 300 GW of non-fossil power capacity in 2026 and added a record 13.8 GWh of battery storage in 9M 2026, though capex intensity and rate/tariff pressure weigh on near-term stocks.",
       "investor_thesis": "Target utility-scale storage, C&I hybrid solutions, and grid-flexibility assets rather than commoditized low-margin hardware.",
       "builder_opportunity": "Build grid/asset telemetry, forecasting, EPC workflow tools, and BESS lifecycle software.",
       "scores": { "cagr": 8.5, "five_yr": 8.0, "market_size": 8.4, "govt_support": 8.6, "funding_ease": 7.5, "overall": 8.2 },
       "rationale": "High growth and policy backing moderated by transmission/storage integration and margin competition.",
       "schemes": ["PLI for High Efficiency Solar PV Modules", "PLI for Advanced Chemistry Cell (ACC) Storage", "PM Surya Ghar & National Green Hydrogen Mission"],
-      "funding_channels": ["IREDA & Green Infrastructure Debt Funds", "Sovereign Wealth & Global Climate Infrastructure Capital"]
+      "funding_channels": ["IREDA & Green Infrastructure Debt Funds", "Sovereign Wealth & Global Climate Infrastructure Capital"],
+      "top_companies": [
+        { "name": "Adani Green Energy", "performance": "Scaled operational renewable capacity to 20.1 GW in Q1 FY27 (+27% YoY) and expanded Khavda BESS toward 10.14 GWh, though shares faced rate/market pressure in December 2026." },
+        { "name": "NTPC / NTPC Green Energy", "performance": "Anchors large conventional and renewable utility scale (5.1 GW NTPC RE operational in 2026 rankings), while facing execution-pace scrutiny on NTPC Green." },
+        { "name": "Tata Power", "performance": "Operates across utility generation, transmission/distribution, rooftop solar, and EPC (7.2 GW TPREL operational in 2026 rankings)." },
+        { "name": "Waaree Energies", "performance": "Leads large-scale solar cell and module manufacturing capacity in India under domestic content and ALMM demand." },
+        { "name": "JSW Energy", "performance": "Expanding utility generation and storage footprint (~8.8 GW operational in 2026 capacity rankings) alongside power transition projects." }
+      ]
     },
     {
       "slug": "financial-services",
       "name": "Financial Services",
       "category": "Tertiary Sector",
       "tagline": "Credit and financialization growth with underwriting discipline",
-      "summary": "Banking, insurance, wealth, and capital markets benefit from financial deepening and digital rails, while credit cycles require risk control.",
+      "summary": "Banking credit grew 16.1% in FY26 to ₹213.6 trillion with strong asset quality, while FY27 faces moderating credit growth (13–15%) and tighter deposit competition.",
       "investor_thesis": "Favor institutions and fintech infrastructure with strong asset quality, granular underwriting, and sustainable unit economics.",
       "builder_opportunity": "Build risk/fraud underwriting, compliance automation, and wealth/credit distribution infrastructure.",
       "scores": { "cagr": 8.0, "five_yr": 7.8, "market_size": 8.2, "govt_support": 7.5, "funding_ease": 7.5, "overall": 7.8 },
       "rationale": "Strong structural financialization and capital access balanced by credit-cycle and regulatory oversight.",
       "schemes": ["Account Aggregator & OCEN Rails", "SIDBI Fund of Funds & Credit Guarantee Schemes", "GIFT City IFSC Incentives"],
-      "funding_channels": ["Public Equity & Debt Capital Markets", "Growth PE & Institutional Bank Co-Lending"]
+      "funding_channels": ["Public Equity & Debt Capital Markets", "Growth PE & Institutional Bank Co-Lending"],
+      "top_companies": [
+        { "name": "HDFC Bank", "performance": "Retained RBI Bucket-2 D-SIB status; posted ₹19,510 crore Q2 FY27 net profit and ₹34,619 crore NII on ₹32.20 lakh crore gross advances as post-merger ratios stabilize." },
+        { "name": "ICICI Bank", "performance": "Retained RBI Bucket-1 D-SIB status; delivered ₹14,843 crore Q2 FY27 net profit, 4.18% NIM, and 30% YoY loan growth on ₹18.32 lakh crore advances." },
+        { "name": "State Bank of India (SBI)", "performance": "India's largest lender (RBI Bucket-4 D-SIB) with ₹85,168 crore FY26 net profit and ~92.9% 5-year share gain through October 2026." },
+        { "name": "Bajaj Finance", "performance": "Sustained rapid lending growth (~28.8% 4-year profit CAGR through FY26 and 27.6% June 2026 quarter profit growth) with ~16.7% ROE." },
+        { "name": "Axis Bank", "performance": "Maintains top-five urban banking consideration and steady core lending/fee execution alongside major private-sector peers." }
+      ]
     },
     {
       "slug": "pharmaceuticals-biotech-and-medtech",
       "name": "Pharmaceuticals, Biotech & Medical Devices",
       "category": "Secondary Sector",
       "tagline": "Established export and domestic base with quality-upgrade costs",
-      "summary": "Strong generics scale and rising domestic care/medtech demand are paired with stricter quality compliance and API import watchpoints.",
+      "summary": "Domestic pharma retail grew 12.23% YoY to ₹24,212 crore in October 2026 alongside CDMO/specialty growth, while individual quarterly profits diverged on margins and one-offs.",
       "investor_thesis": "Look for complex generics, biologics/CDMO capabilities, and domestic medtech devices with validated clinical paths.",
       "builder_opportunity": "Offer regulatory/quality management systems, clinical trial workflows, and hospital supply-chain tools.",
       "scores": { "cagr": 7.6, "five_yr": 7.5, "market_size": 8.1, "govt_support": 7.8, "funding_ease": 7.5, "overall": 7.7 },
       "rationale": "Solid export scale and healthcare demand offset by compliance capex and input-sourcing dependencies.",
       "schemes": ["PLI for Pharmaceuticals & Bulk Drugs (APIs)", "PLI for Promoting Domestic Manufacturing of Medical Devices", "PRIP R&D Scheme"],
-      "funding_channels": ["BIRAC Biotech Ignition & Venture Grants", "Healthcare Private Equity & Public Markets"]
+      "funding_channels": ["BIRAC Biotech Ignition & Venture Grants", "Healthcare Private Equity & Public Markets"],
+      "top_companies": [
+        { "name": "Sun Pharmaceutical", "performance": "India's largest pharma player by revenue (₹58,220 crore in FY26) and market cap; Q2 FY27 sales rose 11.8% to ₹16,100 crore with strong domestic formulations." },
+        { "name": "Divi's Laboratories", "performance": "Posted ₹3,676 crore Q2 FY27 revenue (+35.4% YoY) and ₹1,127 crore PAT (+63.6% YoY) on strong API and custom synthesis momentum." },
+        { "name": "Aurobindo Pharma", "performance": "Delivered ₹10,263 crore Q2 FY27 revenue (+23.9% YoY) and ₹1,124 crore PAT with a 21.0% EBITDA margin." },
+        { "name": "Cipla", "performance": "Grew India formulations 12% YoY in Q2 FY27 to ₹3,516 crore, while North America softness and margin normalization weighed on total revenue (₹7,404 crore)." },
+        { "name": "Lupin", "performance": "Recorded ₹7,827.3 crore Q2 FY27 revenue (+11.1% YoY) with 14.7% India growth and 27.9% EBITDA margin, though PAT dipped 22.2% against a high base." }
+      ]
     },
     {
       "slug": "construction-and-infrastructure",
       "name": "Construction & Infrastructure",
       "category": "Secondary Sector",
       "tagline": "Public capex backbone facing execution and margin discipline",
-      "summary": "Sustained transport, urban, and civil infrastructure spending drives volume, while bidding competition and execution delays test margins.",
+      "summary": "Public capex, transport buildouts, and core industrial activity support volume, while competitive bidding and working-capital cycles test margins.",
       "investor_thesis": "Prioritize contractors and engineering firms with strong balance sheets, low receivables risk, and disciplined execution.",
       "builder_opportunity": "Build project-cost control, site progress tracking, safety compliance, and subcontracting platforms.",
       "scores": { "cagr": 7.5, "five_yr": 7.4, "market_size": 8.5, "govt_support": 8.0, "funding_ease": 6.6, "overall": 7.6 },
       "rationale": "Large addressable buildout and public capex support balanced by working-capital and execution risks.",
       "schemes": ["PM Gati Shakti National Master Plan", "National Infrastructure Pipeline (NIP)", "Bharatmala & Smart Cities Mission"],
-      "funding_channels": ["NaBFID & DFI Infrastructure Lending", "InvITs & Sovereign Pension Funds"]
+      "funding_channels": ["NaBFID & DFI Infrastructure Lending", "InvITs & Sovereign Pension Funds"],
+      "top_companies": [
+        { "name": "Larsen & Toubro (L&T)", "performance": "Bellwether EPC and infrastructure contractor tracking domestic/Middle East capex, PM Gati Shakti corridors, and high-tech engineering orders." },
+        { "name": "UltraTech Cement", "performance": "Leading cement capacity player benefiting from infrastructure, housing, and core industrial buildout across India." },
+        { "name": "IRB Infrastructure Developers", "performance": "Operates BOT/TOT highway concessions and InvIT structures backed by steady toll traffic and road-monetization pipelines." },
+        { "name": "KNR Constructions", "performance": "Focuses on highway, irrigation, and civil EPC execution where order-book conversion and receivable cycles drive performance." },
+        { "name": "NCC Limited", "performance": "Diversified building, water, electrical, and road EPC contractor navigating project execution pacing and working-capital discipline." }
+      ]
     },
     {
       "slug": "it-bpm-and-professional-services",
       "name": "IT, BPM & Professional/R&D Services",
       "category": "Tertiary Sector",
       "tagline": "Deep tech/GCC scale amid AI-driven delivery model shifts",
-      "summary": "Large global delivery and engineering/GCC footprint faces ongoing shifts as AI tools reshape traditional billable-hour service models.",
+      "summary": "India's IT-BPM sector reached ~US$315 billion in FY26 and GCCs expanded to 2,117 centres (US$98.4B), while AI compresses legacy billable-hour deals and slows FY27 services guidance.",
       "investor_thesis": "Back specialized engineering, AI/data modernization, and high-value advisory over legacy commoditized outsourcing.",
       "builder_opportunity": "Build developer productivity, AI governance/evaluation, and enterprise workflow automation.",
       "scores": { "cagr": 7.2, "five_yr": 7.5, "market_size": 8.0, "govt_support": 7.1, "funding_ease": 7.2, "overall": 7.4 },
       "rationale": "Strong scale and R&D/GCC depth moderated by AI pricing/delivery disruption and global client caution.",
       "schemes": ["IndiaAI Mission Compute & Innovation Grants", "STPI & SEZ Export Frameworks", "State GCC Policy Subsidies"],
-      "funding_channels": ["Global Enterprise Captive Capex", "SaaS/AI Venture Capital & Strategic M&A"]
+      "funding_channels": ["Global Enterprise Captive Capex", "SaaS/AI Venture Capital & Strategic M&A"],
+      "top_companies": [
+        { "name": "Tata Consultancy Services (TCS)", "performance": "Anchored ~25.0% operating margins in FY26 with ~80% of business-services contracts shifting toward outcome-based pricing amid measured near-term growth." },
+        { "name": "Infosys", "performance": "Maintained ~20.3% FY26 operating margin while trimming FY27 growth guidance to 1–2% in October 2026 as clients scrutinize discretionary IT spend." },
+        { "name": "HCL Technologies", "performance": "Leverages ER&D, software, and AI/GCC partnerships (such as its January 2026 AI-led GCC collaboration with Western Union) with resilient margins." },
+        { "name": "Wipro", "performance": "Continues portfolio and AI delivery transformation with a debt-free balance sheet while working to accelerate top-line momentum." },
+        { "name": "Tech Mahindra", "performance": "Expanded operating margin by 290 bps off a depressed base in FY26 as telecom and enterprise restructuring progressed." }
+      ]
     },
     {
       "slug": "transport-logistics-aviation-and-ports",
       "name": "Transport, Logistics, Aviation & Ports",
       "category": "Tertiary Sector",
       "tagline": "Rising mobility and freight trade with high capex intensity",
-      "summary": "Passenger travel, port throughput, and multimodal freight expand alongside infrastructure upgrades, though fuel and capex sensitivity persists.",
+      "summary": "Air travel, port cargo, and logistics efficiency benefit from infrastructure upgrades and lower logistics cost share (~8% of GDP), tempered by capex and fuel sensitivity.",
       "investor_thesis": "Focus on multimodal logistics efficiency, port throughput, and asset-light freight/fleet coordination.",
       "builder_opportunity": "Build freight/fleet visibility, port/yard turnaround optimization, and route/load-matching software.",
       "scores": { "cagr": 7.5, "five_yr": 7.2, "market_size": 7.7, "govt_support": 7.3, "funding_ease": 6.8, "overall": 7.3 },
       "rationale": "Healthy traffic and trade growth tempered by fuel/capex exposure and multi-modal execution complexity.",
       "schemes": ["National Logistics Policy (NLP) & ULIP", "Sagarmala Port Modernization", "UDAN Regional Connectivity Scheme"],
-      "funding_channels": ["PPP Port/Airport Concessions", "Logistics & Supply-Chain PE Funds"]
+      "funding_channels": ["PPP Port/Airport Concessions", "Logistics & Supply-Chain PE Funds"],
+      "top_companies": [
+        { "name": "Adani Ports & SEZ", "performance": "India's largest private port operator scaling cargo volumes and integrated logistics corridors across domestic and international terminals." },
+        { "name": "InterGlobe Aviation (IndiGo)", "performance": "Dominates domestic Indian aviation capacity and fleet expansion, balancing passenger demand growth against fuel and aircraft availability costs." },
+        { "name": "Container Corp of India (CONCOR)", "performance": "Key rail-container logistics player positioned around dedicated freight corridors and EXIM/domestic container movement." },
+        { "name": "Delhivery", "performance": "Scales express parcel, part-truckload, and supply-chain automation with focus on network utilization and profitability." },
+        { "name": "Blue Dart Express", "performance": "Leads time-definite air and ground express logistics across business and e-commerce shipping lanes." }
+      ]
     },
     {
       "slug": "automotive-and-auto-components",
       "name": "Automotive & Auto Components",
       "category": "Secondary Sector",
       "tagline": "EV and component shift alongside ICE legacy transition",
-      "summary": "Passenger, commercial, and two/three-wheeler segments are navigating EV adoption and electrification while legacy ICE lines adjust.",
+      "summary": "Passenger vehicles, two-wheelers, and EV adoption continue expanding, while component suppliers invest in electrification and manage margin competition.",
       "investor_thesis": "Back component makers pivoting into EV powertrains, thermal/electronics modules, and aftermarket ecosystems.",
       "builder_opportunity": "Build dealer/service operations tools, EV charging diagnostics, and supplier tier-mapping software.",
       "scores": { "cagr": 7.3, "five_yr": 7.1, "market_size": 7.8, "govt_support": 7.2, "funding_ease": 6.6, "overall": 7.2 },
       "rationale": "Healthy domestic volume and EV transition upside weighed down by powertrain shift and competitive pricing.",
       "schemes": ["PLI for Automobile & Auto Components", "PM E-DRIVE Scheme", "Scheme for Promotion of Manufacturing of Electric Passenger Cars"],
-      "funding_channels": ["OEM Corporate Venture & Supplier Credit", "EV Ecosystem PE & Green Bond Issuance"]
+      "funding_channels": ["OEM Corporate Venture & Supplier Credit", "EV Ecosystem PE & Green Bond Issuance"],
+      "top_companies": [
+        { "name": "Maruti Suzuki India", "performance": "Leads Indian passenger vehicle volumes and SUV/hybrid/EV lineup expansion with strong domestic retail scale." },
+        { "name": "Mahindra & Mahindra", "performance": "Strong momentum across SUVs, light commercial vehicles, and farm tractors supported by healthy order demand and margin discipline." },
+        { "name": "Bajaj Auto", "performance": "Scales two-wheeler exports, electric two/three-wheelers, and premium motorcycle lines with steady cash generation." },
+        { "name": "TVS Motor Company", "performance": "Combines strong domestic and export two-wheeler volumes with growing electric scooter market share." },
+        { "name": "Samvardhana Motherson", "performance": "Global auto-component supplier expanding content per vehicle and non-auto/EV exposure through organic growth and acquisitions." }
+      ]
     },
     {
       "slug": "healthcare-and-medical-value-travel",
       "name": "Healthcare & Medical Value Travel",
       "category": "Tertiary Sector",
       "tagline": "Rising care demand and medical travel with talent/capex limits",
-      "summary": "Expanding insurance coverage, chronic care needs, and medical value travel drive demand, while clinical staffing and capex shape rollout.",
+      "summary": "Chronic care demand, health insurance reach, and medical value travel drive occupancy and ARPOB, while bed additions and clinician supply require steady capex.",
       "investor_thesis": "Favor capital-efficient care models, diagnostics/outpatient networks, and patient-journey platforms.",
       "builder_opportunity": "Build clinic/hospital operations, diagnostics workflows, and medical-travel coordination tools.",
       "scores": { "cagr": 7.3, "five_yr": 7.0, "market_size": 7.4, "govt_support": 6.8, "funding_ease": 7.0, "overall": 7.1 },
       "rationale": "Consistent healthcare demand growth offset by clinical talent constraints and facility capex.",
       "schemes": ["Ayushman Bharat Digital Mission (ABDM)", "Heal in India Medical Value Travel Portal", "Viability Gap Funding for Tier-2/3 Hospitals"],
-      "funding_channels": ["Healthcare-Focused Private Equity", "REIT/Real-Asset Hospital Leasebacks"]
+      "funding_channels": ["Healthcare-Focused Private Equity", "REIT/Real-Asset Hospital Leasebacks"],
+      "top_companies": [
+        { "name": "Apollo Hospitals", "performance": "Expands hospital beds, pharmacy distribution, and digital health/diagnostics ecosystems with steady occupancy and case-mix upgrades." },
+        { "name": "Max Healthcare Institute", "performance": "Delivers high ARPOB and operating margins in metro/NCR hospital clusters alongside brownfield and greenfield bed additions." },
+        { "name": "Fortis Healthcare", "performance": "Focuses on hospital bed expansion, specialty mix improvement, and operational efficiency across key hubs." },
+        { "name": "Narayana Hrudayalaya", "performance": "Combines high-throughput cardiac/multispecialty care in India with overseas healthcare operations and disciplined unit costs." },
+        { "name": "Dr. Lal PathLabs", "performance": "Operates pan-India diagnostic lab and collection networks, balancing volume growth against test-pricing competition." }
+      ]
     },
     {
       "slug": "chemicals-and-petrochemicals",
       "name": "Chemicals & Petrochemicals",
       "category": "Secondary Sector",
       "tagline": "Specialty and downstream upside amid feedstock swings",
-      "summary": "Specialty chemicals and downstream intermediates offer export and import-substitution potential despite global price and feedstock cycles.",
+      "summary": "Specialty chemicals and downstream intermediates benefit from China+1 and domestic industrial demand, while global chemical pricing and feedstock swings create cyclicality.",
       "investor_thesis": "Focus on differentiated specialty intermediates with environmental compliance moats rather than bulk commodity spreads.",
       "builder_opportunity": "Develop process-safety, batch-yield analytics, EHS compliance, and chemical-procurement workflows.",
       "scores": { "cagr": 6.9, "five_yr": 6.6, "market_size": 7.2, "govt_support": 6.7, "funding_ease": 6.6, "overall": 6.8 },
       "rationale": "Mid-tier score reflecting specialty chemistry upside counterbalanced by cyclicality and compliance costs.",
       "schemes": ["PCPIR (Petroleum, Chemicals & Petrochemicals Investment Regions)", "Quality Control Orders (QCOs) for Import Substitution"],
-      "funding_channels": ["Corporate Balance-Sheet Capex", "Industrial Term Loans & Public Markets"]
+      "funding_channels": ["Corporate Balance-Sheet Capex", "Industrial Term Loans & Public Markets"],
+      "top_companies": [
+        { "name": "Pidilite Industries", "performance": "Leads adhesives and construction chemicals in India with strong brand pricing power and steady volume growth." },
+        { "name": "SRF Limited", "performance": "Operates across fluorochemicals, specialty chemicals, and packaging films, navigating global chemical margin cycles." },
+        { "name": "Deepak Nitrite", "performance": "Expanding intermediates and polycarbonate/phenolics capabilities while managing global pricing pressure in basic chemicals." },
+        { "name": "PI Industries", "performance": "Combines custom synthesis/CSM agro-chemical manufacturing with domestic crop-protection formulations." },
+        { "name": "Navin Fluorine", "performance": "Invests in high-value specialty fluorochemicals and CDMO capacity to lift higher-margin revenue share." }
+      ]
     },
     {
       "slug": "food-processing",
       "name": "Food Processing",
       "category": "Secondary Sector",
       "tagline": "Packaged demand growth limited by cold-chain and margin gaps",
-      "summary": "Urbanization and packaged-food adoption support growth, while raw-agri volatility, cold-chain gaps, and distribution costs compress margins.",
+      "summary": "Packaged foods, ready-to-eat items, and quick-commerce reach grow steadily, while raw-agri price swings and distribution costs test gross margins.",
       "investor_thesis": "Favor regional/category brands with tight unit economics and strong distribution over undifferentiated commodity processors.",
       "builder_opportunity": "Build cold-chain monitoring, shelf-life traceability, and distributor replenishment tools.",
       "scores": { "cagr": 6.8, "five_yr": 6.5, "market_size": 7.0, "govt_support": 6.6, "funding_ease": 6.6, "overall": 6.7 },
       "rationale": "Steady consumption tailwinds constrained by perishability, logistics friction, and razor-thin margins.",
       "schemes": ["PLI Scheme for Food Processing Industry (PLISFPI)", "Pradhan Mantri Kisan SAMPADA Yojana", "PMFME Micro Food Enterprises Scheme"],
-      "funding_channels": ["NABARD Food Processing Fund", "Consumer/D2C Venture & Growth Equity"]
+      "funding_channels": ["NABARD Food Processing Fund", "Consumer/D2C Venture & Growth Equity"],
+      "top_companies": [
+        { "name": "Britannia Industries", "performance": "Scales bakery and adjacent food categories across urban and rural India while managing wheat/palm-oil input cost swings." },
+        { "name": "Tata Consumer Products", "performance": "Expands packaged beverages, salt, and foods (including Capital Foods and Organic India integration) across modern and traditional trade." },
+        { "name": "Nestle India", "performance": "Drives prepared dishes, beverages, and nutrition categories with strong brand equity and regional manufacturing expansion." },
+        { "name": "Varun Beverages", "performance": "PepsiCo bottler expanding beverage volumes, cold-drink distribution reach, and international territory operations." },
+        { "name": "ITC (FMCG Foods)", "performance": "Builds packaged staples, biscuits, noodles, and snacks on deep rural/urban distribution and backward-integrated agri sourcing." }
+      ]
     },
     {
       "slug": "retail-and-wholesale-trade",
       "name": "Retail & Wholesale Trade",
       "category": "Tertiary Sector",
       "tagline": "Domestic consumption scale with thin margins and stiff rivalry",
-      "summary": "Broad consumer spending and organized retail/quick-commerce expansion face intense competition and tight operating margins.",
+      "summary": "Organized retail, value fashion, and quick commerce expand reach across Indian cities, while intense discounting and store/fulfillment costs keep net margins tight.",
       "investor_thesis": "Look for differentiated assortment, strong private-label/local sourcing, or B2B trade enablement with positive cash flow.",
       "builder_opportunity": "Build inventory/demand forecasting, B2B merchant ordering, and omnichannel fulfillment tools.",
       "scores": { "cagr": 6.7, "five_yr": 6.5, "market_size": 7.5, "govt_support": 6.0, "funding_ease": 6.3, "overall": 6.6 },
       "rationale": "Large consumer base balanced by fierce competition, discounting pressure, and slim net margins.",
       "schemes": ["ONDC (Open Network for Digital Commerce)", "PM SVANidhi & MSME Retail Registration"],
-      "funding_channels": ["Working Capital & Supply-Chain Finance", "Consumer Retail PE & Public Listings"]
+      "funding_channels": ["Working Capital & Supply-Chain Finance", "Consumer Retail PE & Public Listings"],
+      "top_companies": [
+        { "name": "Avenue Supermarts (DMart)", "performance": "Operates everyday-low-price supermarket stores with tight inventory turns and strong store economics amid heightened grocery/quick-commerce rivalry." },
+        { "name": "Trent", "performance": "Scales Zudio and Westside fashion retail formats rapidly with strong same-store and new-store throughput." },
+        { "name": "Reliance Retail", "performance": "Operates India's largest omnichannel retail footprint across grocery, electronics, and fashion with wide geographic reach." },
+        { "name": "Eternal (Zomato)", "performance": "Drives food delivery and Blinkit quick-commerce scale while balancing dark-store expansion against contribution margins." },
+        { "name": "Aditya Birla Fashion & Retail", "performance": "Restructures ethnic and western apparel brands to improve retail profitability and balance-sheet focus." }
+      ]
     },
     {
       "slug": "steel-metals-and-capital-goods",
       "name": "Steel, Metals & Capital Goods",
       "category": "Secondary Sector",
       "tagline": "Cyclical industrial staple with decarbonization capex needs",
-      "summary": "Domestic industrial and infrastructure activity supports baseline demand, though global metal cycles and green-transition capex limit upside.",
+      "summary": "Domestic infrastructure and capital goods support demand, while global steel/metal price cycles, import competition, and green-capex requirements constrain upside.",
       "investor_thesis": "Selectively track lower-cost producers and specialized capital-goods players with strong order books.",
       "builder_opportunity": "Build predictive maintenance, furnace energy optimization, and industrial procurement software.",
       "scores": { "cagr": 6.3, "five_yr": 6.4, "market_size": 7.4, "govt_support": 6.2, "funding_ease": 5.7, "overall": 6.4 },
       "rationale": "Core industrial scale tempered by commodity cycles, energy costs, and decarbonization capital demands.",
       "schemes": ["PLI for Specialty Steel", "Scheme for Enhancement of Competitiveness in Capital Goods"],
-      "funding_channels": ["Syndicated Bank Project Finance", "Internal Accruals & Corporate Bonds"]
+      "funding_channels": ["Syndicated Bank Project Finance", "Internal Accruals & Corporate Bonds"],
+      "top_companies": [
+        { "name": "JSW Steel", "performance": "Expands domestic steelmaking capacity and value-added flat products while navigating global steel spread cycles." },
+        { "name": "Tata Steel", "performance": "Focuses on Indian capacity expansion and European/UK restructuring to improve consolidated cash flows and margins." },
+        { "name": "Hindalco Industries", "performance": "Balances Indian aluminium operations with Novelis rolling/recycling performance across global industrial markets." },
+        { "name": "Siemens India", "performance": "Benefits from industrial automation, electrification, and grid/rail capital-goods orders." },
+        { "name": "ABB India", "performance": "Captures factory automation, motion, and electrification orders backed by strong order backlog and margin execution." }
+      ]
     },
     {
       "slug": "real-estate",
       "name": "Real Estate",
       "category": "Tertiary Sector",
       "tagline": "Urban and commercial demand alongside rate and cycle sensitivity",
-      "summary": "Commercial leasing and select residential segments stay active, while interest rates, approval timelines, and micro-market supply vary.",
+      "summary": "GCC and enterprise office leasing plus mid/premium housing stay active in top cities, while interest rates, approvals, and local supply cycles shape returns.",
       "investor_thesis": "Focus on institutional-grade commercial/industrial assets and well-capitalized developers in supply-constrained markets.",
       "builder_opportunity": "Build project/sales CRM, construction handover tracking, and commercial facility management software.",
       "scores": { "cagr": 6.4, "five_yr": 6.3, "market_size": 7.3, "govt_support": 5.8, "funding_ease": 6.2, "overall": 6.4 },
       "rationale": "Moderate score reflecting urban/commercial demand offset by rate sensitivity and local cycle variance.",
       "schemes": ["SWAMIH Investment Fund", "PMAY-Urban 2.0", "SEBI REIT & SM-REIT Regulations"],
-      "funding_channels": ["REITs & Institutional Real Estate AIFs", "Construction Finance & Pre-Sales Cash Flow"]
+      "funding_channels": ["REITs & Institutional Real Estate AIFs", "Construction Finance & Pre-Sales Cash Flow"],
+      "top_companies": [
+        { "name": "DLF", "performance": "Leverages prime NCR land bank and luxury residential/commercial annuity portfolio with strong pre-sales visibility." },
+        { "name": "Macrotech Developers (Lodha)", "performance": "Scales residential bookings and industrial/logistics parks across Mumbai MMR, Pune, and Bengaluru with disciplined leverage." },
+        { "name": "Prestige Estates Projects", "performance": "Expands residential launches and commercial/retail assets across Bengaluru, Mumbai, and other key metros." },
+        { "name": "Godrej Properties", "performance": "Grows residential pre-sales via joint developments and city expansions while executing project deliveries." },
+        { "name": "Embassy Office Parks REIT", "performance": "Generates commercial office leasing and distribution cash flows from Grade-A tech/GCC parks led by Bengaluru." }
+      ]
     },
     {
       "slug": "telecom-and-networking-equipment",
       "name": "Telecom & Networking Equipment",
       "category": "Secondary Sector",
       "tagline": "Massive subscriber scale with heavy capex and ARPU pressure",
-      "summary": "High connectivity penetration and enterprise/5G/fiber expansion coexist with heavy network capex and competitive pricing.",
+      "summary": "Data consumption, enterprise connectivity, and fiber/5G monetization support operators, while heavy network capex and competitive pricing keep returns measured.",
       "investor_thesis": "Focus on enterprise connectivity, tower/fiber infrastructure efficiency, and networking/security layers.",
       "builder_opportunity": "Create network-assurance, fiber rollout tracking, and enterprise telecom SLA tools.",
       "scores": { "cagr": 6.4, "five_yr": 6.1, "market_size": 7.1, "govt_support": 6.3, "funding_ease": 5.6, "overall": 6.3 },
       "rationale": "Large scale and digital demand offset by capital intensity and competitive return pressure.",
       "schemes": ["PLI for Telecom & Networking Products", "Digital Bharat Nidhi (USOF) Rural Connectivity", "National Telecom Policy 2025"],
-      "funding_channels": ["Global Vendor Financing & Sovereign Debt", "Digital Infrastructure & Tower InvITs"]
+      "funding_channels": ["Global Vendor Financing & Sovereign Debt", "Digital Infrastructure & Tower InvITs"],
+      "top_companies": [
+        { "name": "Bharti Airtel", "performance": "Leads on ARPU, postpaid/home broadband upgrades, and Africa/India cash generation with moderating capex intensity post-5G peak." },
+        { "name": "Reliance Jio (Jio Platforms)", "performance": "Commands massive mobile and home-fiber subscriber scale alongside digital and enterprise connectivity services." },
+        { "name": "Indus Towers", "performance": "Benefits from telecom tenancy renewals, tower additions, and improved collections from major operators." },
+        { "name": "Tejas Networks", "performance": "Supplies optical and wireless/4G-5G telecom networking gear domestically and internationally with order-execution focus." },
+        { "name": "HFCL", "performance": "Manufactures optical fiber, cables, and telecom networking equipment tied to broadband and enterprise rollouts." }
+      ]
     },
     {
       "slug": "tourism-and-hospitality",
       "name": "Tourism & Hospitality",
       "category": "Tertiary Sector",
       "tagline": "Domestic and leisure travel recovery with seasonality and cost drag",
-      "summary": "Domestic leisure, spiritual, and experiential travel supports occupancy and rates, while seasonality and operating costs vary.",
+      "summary": "Domestic leisure, weddings, spiritual travel, and business trips keep occupancy and average room rates healthy, tempered by seasonality and operating cost inflation.",
       "investor_thesis": "Favor asset-light operators, managed boutique/mid-scale properties, and booking platforms with strong direct demand.",
       "builder_opportunity": "Build revenue-management, direct-booking guest experience, and multi-property housekeeping tools.",
       "scores": { "cagr": 6.5, "five_yr": 6.0, "market_size": 6.3, "govt_support": 6.2, "funding_ease": 6.0, "overall": 6.2 },
       "rationale": "Constructive travel demand tempered by seasonality, operating cost inflation, and property-level variance.",
       "schemes": ["Swadesh Darshan 2.0 & PRASHAD", "Infrastructure Status for Eligible Hotel Projects"],
-      "funding_channels": ["Hospitality Asset-Light Management Contracts", "Tourism & Leisure Private Equity"]
+      "funding_channels": ["Hospitality Asset-Light Management Contracts", "Tourism & Leisure Private Equity"],
+      "top_companies": [
+        { "name": "Indian Hotels (IHCL)", "performance": "Scales Taj, Vivanta, and Ginger keys via asset-light management contracts and steady RevPAR/margin discipline." },
+        { "name": "EIH (Oberoi Hotels)", "performance": "Focuses on high-end luxury hospitality properties and managed openings with strong pricing power." },
+        { "name": "Chalet Hotels", "performance": "Operates business/leisure hotels and commercial office spaces across key metro hubs." },
+        { "name": "Lemon Tree Hotels", "performance": "Expands mid-scale and upper-mid-scale rooms across tier-1 and tier-2 cities through owned and franchised inventory." },
+        { "name": "MakeMyTrip", "performance": "Captures online domestic/international flights, hotels, and holiday bookings with strong platform scale." }
+      ]
     },
     {
       "slug": "education-media-and-personal-services",
       "name": "Education, Media, Entertainment & Personal Services",
       "category": "Tertiary Sector",
       "tagline": "Large consumer reach with fragmented monetization and fast shifts",
-      "summary": "Wide domestic demand across skilling, content, and personal services contends with rapid format shifts and uneven paid monetization.",
+      "summary": "Broad demand across skilling, live events, and media contends with rapid content/AI format shifts, ad-market cyclicality, and uneven paid conversion.",
       "investor_thesis": "Prioritize outcome-linked skilling pathways and creator/media infrastructure with clear monetization.",
       "builder_opportunity": "Build assessment/learning workflows, content distribution tools, and local service-booking platforms.",
       "scores": { "cagr": 5.9, "five_yr": 5.7, "market_size": 6.5, "govt_support": 5.5, "funding_ease": 5.4, "overall": 5.8 },
       "rationale": "Broad audience scale weighed down by monetization friction, churn, and rapid platform/format change.",
       "schemes": ["Skill India Digital & PMKVY 4.0", "AVGC-XR National Centre of Excellence"],
-      "funding_channels": ["Bootstrapped Cash Flows & Niche Angels", "Strategic Media & Studio Co-Productions"]
+      "funding_channels": ["Bootstrapped Cash Flows & Niche Angels", "Strategic Media & Studio Co-Productions"],
+      "top_companies": [
+        { "name": "Sun TV Network", "performance": "Generates strong regional television margins and cash flows while navigating linear-TV to digital viewing shifts." },
+        { "name": "Zee Entertainment", "performance": "Focuses on content cost control, broadcast/OTT monetization, and operational turnaround." },
+        { "name": "PVR INOX", "performance": "Manages multiplex screens and footfall recovery alongside content-release slate variability and ticket/F&B economics." },
+        { "name": "Saregama India", "performance": "Monetizes music catalog licensing, live events, and content IP with steady recurring catalog value." },
+        { "name": "NIIT Learning Systems", "performance": "Delivers corporate and enterprise workforce skilling/training programs amid changing tech and AI skill needs." }
+      ]
     },
     {
       "slug": "textiles-apparel-and-leather",
       "name": "Textiles, Apparel & Leather",
       "category": "Secondary Sector",
       "tagline": "Labor-intensive exporter facing margin and demand headwinds",
-      "summary": "Large employment footprint and technical-textile opportunities are countered by thin margins and stiff global export competition.",
+      "summary": "Large employment base and technical-textile opportunities face tight operating margins, global retail demand softness, and intense export competition.",
       "investor_thesis": "Avoid low-margin commoditized apparel; look at technical textiles, specialized manufacturing, and strong export niches.",
       "builder_opportunity": "Build factory floor productivity, fabric/dye waste reduction, and export compliance tools.",
       "scores": { "cagr": 5.3, "five_yr": 5.2, "market_size": 6.2, "govt_support": 5.8, "funding_ease": 5.0, "overall": 5.5 },
       "rationale": "Below-average score due to thin operating margins, global competition, and slower value capture.",
       "schemes": ["PM MITRA Mega Textile Parks", "PLI for MMF Apparel & Technical Textiles", "RoSCTL & RoDTEP Export Rebates"],
-      "funding_channels": ["TUFS / State Textile Capex Subsidies", "Export Packing Credit & Bank Working Capital"]
+      "funding_channels": ["TUFS / State Textile Capex Subsidies", "Export Packing Credit & Bank Working Capital"],
+      "top_companies": [
+        { "name": "Page Industries", "performance": "Exclusive Jockey licensee in India, navigating athleisure/innerwear demand normalization and distribution execution." },
+        { "name": "KPR Mill", "performance": "Integrated yarn, fabric, and garment manufacturer balancing cotton/yarn spread cycles with garment export capacity." },
+        { "name": "Arvind Limited", "performance": "Focuses on denim, wovens, and advanced technical textiles while managing textile margin cyclicality." },
+        { "name": "Gokaldas Exports", "performance": "Scales apparel export capacity and global client diversification while managing labor and order-flow swings." },
+        { "name": "Welspun Living", "performance": "Supplies home textiles globally with ongoing focus on sustainability, branding, and margin resilience." }
+      ]
     },
     {
       "slug": "public-administration-and-defense-services",
       "name": "Public Administration & Defence Services",
       "category": "Tertiary Sector",
       "tagline": "Institutional and sovereign backbone rather than commercial play",
-      "summary": "Core public administration and uniformed defense services anchor governance and security rather than operating as commercial profit sectors.",
+      "summary": "Core governance, public administration, and uniformed services anchor national operations rather than acting as commercial profit sectors.",
       "investor_thesis": "Not a direct commercial investment target; relevant indirectly through public-sector procurement and digital public infrastructure.",
       "builder_opportunity": "Build citizen-service portals, procurement/compliance tooling, and public-sector workflow software.",
       "scores": { "cagr": 4.8, "five_yr": 5.3, "market_size": 6.6, "govt_support": 6.5, "funding_ease": 3.8, "overall": 5.4 },
       "rationale": "High institutional importance but lower commercial return/funding-ease profile as a standalone sector.",
       "schemes": ["Digital India & GeM (Government e-Marketplace)", "Mission Karmayogi Civil Services Capacity Building"],
-      "funding_channels": ["Union & State Consolidated Budget Allocations", "GovTech RFP & Public Procurement Contracts"]
-    },
-    {
-      "slug": "electricity-gas-water-and-utilities",
-      "name": "Electricity, Gas, Water Supply & Utilities",
-      "category": "Secondary Sector",
-      "tagline": "Regulated essential utilities with steady but capped growth",
-      "summary": "Essential power, gas, and water utilities provide stable service delivery under regulated tariffs and modernization obligations.",
-      "investor_thesis": "Suited to long-duration infrastructure investors seeking predictable cash flows rather than high growth.",
-      "builder_opportunity": "Build utility billing/loss-reduction analytics, water/gas leak detection, and asset-inspection workflows.",
-      "scores": { "cagr": 5.1, "five_yr": 5.4, "market_size": 6.3, "govt_support": 5.5, "funding_ease": 4.2, "overall": 5.3 },
-      "rationale": "Stable utility fundamentals weighed down by tariff regulation, distribution losses, and slower growth.",
-      "schemes": ["Revamped Distribution Sector Scheme (RDSS)", "AMRUT 2.0 Urban Water & Sewerage", "City Gas Distribution (CGD) Network"],
-      "funding_channels": ["PFC / REC Utility Infrastructure Loans", "Municipal Bonds & Sovereign Multi-Lateral Credit"]
-    },
-    {
-      "slug": "agriculture-allied-and-fishing",
-      "name": "Agriculture, Livestock, Forestry & Fishing",
-      "category": "Primary Sector",
-      "tagline": "High employment base with weather and margin friction",
-      "summary": "Large domestic food and agri-input demand, but low farm-gate value capture and monsoon/price volatility keep returns uneven.",
-      "investor_thesis": "Back vertical integration, cold-chain/post-harvest tech, and precision inputs rather than unhedged commodity production.",
-      "builder_opportunity": "Build supply-chain traceability, farm-to-retail procurement rails, and yield analytics for agribusinesses.",
-      "scores": { "cagr": 5.4, "five_yr": 4.9, "market_size": 6.8, "govt_support": 5.8, "funding_ease": 4.1, "overall": 5.2 },
-      "rationale": "Moderate market scale and policy support offset by weather sensitivity, fragmentation, and lower margin velocity.",
-      "schemes": ["Agriculture Infrastructure Fund (AIF)", "PM Matsya Sampada Yojana", "Digital Agriculture Mission & e-NAM"],
-      "funding_channels": ["NABARD Rural Infrastructure & FPO Credit", "Priority Sector Lending & Agri-Impact Funds"]
-    },
-    {
-      "slug": "mining-and-quarrying",
-      "name": "Mining & Quarrying",
-      "category": "Primary Sector",
-      "tagline": "Critical domestic minerals amid permitting and ESG drag",
-      "summary": "Domestic industrial and energy inputs support baseline volume, while land/environmental clearances and ESG pressure constrain speed.",
-      "investor_thesis": "Selective exposure to strategic/critical minerals and efficient operators; avoid high-friction greenfield permitting bets.",
-      "builder_opportunity": "Develop compliance, mine-safety, ore-grading, and logistics optimization tools for mining operators.",
-      "scores": { "cagr": 4.6, "five_yr": 4.7, "market_size": 5.5, "govt_support": 4.9, "funding_ease": 4.3, "overall": 4.8 },
-      "rationale": "Constrained by regulatory/land bottlenecks and long lead times despite domestic raw-material demand.",
-      "schemes": ["National Critical Mineral Mission", "MMDR Act Commercial Auction Reforms"],
-      "funding_channels": ["PSU / Strategic Joint-Venture Capex", "Project-Backed Corporate Debt"]
-    },
-    {
-      "slug": "legacy-thermal-coal-equipment",
-      "name": "Legacy Unabated Coal Boiler Equipment",
-      "category": "Primary Sector",
-      "tagline": "Structural transition headwinds and tightening capital access",
-      "summary": "Legacy thermal assets still support near-term power reliability, but new unabated boiler capex faces long-term decarbonization pressure.",
-      "investor_thesis": "Treat as a contracting legacy segment; capital is rotating toward grid storage, renewables, and cleaner industrial heat.",
-      "builder_opportunity": "Focus transition engineering on retrofit efficiency, emissions monitoring, and decommissioning workflows.",
-      "scores": { "cagr": 2.4, "five_yr": 3.1, "market_size": 4.2, "govt_support": 2.5, "funding_ease": 2.8, "overall": 3.0 },
-      "rationale": "Low forward growth and tightening institutional/ESG capital score this segment near the bottom.",
-      "schemes": ["Coal Gasification Financial Incentive Scheme (Transition Pivot)", "PAT Energy Efficiency & Emission Norms"],
-      "funding_channels": ["Internal PSU Maintenance Budgets (Restricted ESG Debt)"]
-    }
-  ]
-}
+      "funding_channels": ["Union & State Consolidated Budget Allocations", "GovTech RFP & Public Procurement Contracts"],
+      "top_companies": [
+        { "name": "Government e-Marketplace (GeM)", "performance": "Central public procurement portal expanding government buyer/seller transactions and standardized tender workflows." },
+        { "name": "NIC / Digital India Ecosystem", "performance": "Supports national e-governance platforms, digital identity/DPI rails, and citizen service delivery." },
+        { "name": "Indian Railways (IRCTC / RVNL)", "performance": "Public transport and rail-infra entities executing ticketing, catering, and railway network modernization projects." },
+        { "name": "State E-Governance Portals", "performance": "Digitize land records, certificates, and municipal services across states under public-budget programmes." },
+        { "name":
