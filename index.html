@@ -3,142 +3,305 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>INVEST INDIA · 24-Sector &amp; Macro Priority Intelligence</title>
+<title>INVEST INDIA · Macro Priorities, 24 Sectors &amp; Equity Filings</title>
 <style>
 :root{
   --bg:#06080c;
   --surface:#0c1018;
   --surface-2:#121824;
   --line:rgba(255,255,255,.11);
-  --line-hi:rgba(255,255,255,.42);
+  --line-hi:rgba(255,255,255,.38);
   --ink:#f8fafc;
   --muted:#94a3b8;
   --accent:#38bdf8;
   --amber:#f59e0b;
   --emerald:#10b981;
+  --ease-spring:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{
+  min-height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
 
-/* Top Navigation */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(6,8,12,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1520px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
-.brand-mark{width:10px;height:10px;background:var(--accent);display:inline-block}
+/* Topbar */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,8,12,.84);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1480px;margin:0 auto;padding:12px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:800;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;
+}
+.brand-dot{
+  width:9px;height:9px;background:var(--accent);
+  box-shadow:0 0 14px var(--accent);
+  transition:transform .35s var(--ease-spring);
+}
+.brand:hover .brand-dot{transform:scale(1.35) rotate(45deg)}
+
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nav-link{padding:6px 12px;border:1px solid transparent;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:all .15s ease}
-.nav-link:hover{color:var(--ink);border-color:var(--line)}
+.nav-link{
+  position:relative;padding:7px 13px;
+  border:1px solid transparent;border-radius:999px;
+  font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);transition:color .2s ease,border-color .2s ease,background .2s ease,transform .25s var(--ease-spring);
+}
+.nav-link:hover{color:var(--ink);border-color:var(--line);transform:translateY(-1px)}
 .nav-link.active{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 
-/* Full-Page Landing Hero */
-.hero-screen{min-height:calc(100vh - 53px);max-width:1520px;margin:0 auto;padding:28px 24px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.hero-head{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line)}
-@media(max-width:960px){.hero-head{grid-template-columns:1fr}}
-.kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.hero-title{font-size:clamp(2.2rem,4.8vw,4.1rem);font-weight:800;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
-.hero-lead{color:var(--muted);font-size:.95rem;line-height:1.5;max-width:54ch}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.hstat{background:var(--surface);padding:14px 16px}
-.hstat-v{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
-.hstat-l{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+/* Animations */
+@keyframes viewEnter{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardRise{
+  from{opacity:0;transform:translateY(12px) scale(.99)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.view-enter{animation:viewEnter .42s var(--ease-spring) both}
+.anim-item{
+  opacity:0;
+  animation:cardRise .48s var(--ease-spring) forwards;
+  animation-delay:var(--d,0ms);
+}
 
-/* Section Label */
-.sec-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.sec-label{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.sec-sub{font-size:.76rem;color:var(--muted)}
+/* Pointer-Reactive Surface Glow */
+.glow-surface{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);
+  transition:border-color .28s ease,background .28s ease,transform .35s var(--ease-spring),box-shadow .35s ease;
+}
+.glow-surface::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.13),transparent 65%);
+  transition:opacity .25s ease;
+}
+.glow-surface:hover{
+  border-color:var(--line-hi);
+  background:var(--surface-2);
+  transform:translateY(-3px);
+  box-shadow:0 16px 36px -18px rgba(0,0,0,.85);
+}
+.glow-surface:hover::before{opacity:1}
 
-/* India Needs Grid (6 Priority Tiles) */
-.needs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:1100px){.needs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.needs-grid{grid-template-columns:1fr}}
+/* Full-Page Editorial Landing */
+.landing-hero{
+  min-height:calc(100vh - 55px);
+  max-width:1480px;margin:0 auto;padding:34px 28px 36px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+}
+.hero-top{
+  display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:end;
+  padding-bottom:24px;border-bottom:1px solid var(--line);
+}
+@media(max-width:960px){.hero-top{grid-template-columns:1fr}}
+.kicker{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero-title{font-size:clamp(2.4rem,5.2vw,4.4rem);font-weight:800;line-height:.96;letter-spacing:-.04em;text-transform:uppercase}
+.hero-sub{color:var(--muted);font-size:.94rem;line-height:1.55;max-width:52ch;margin-top:12px}
 
-.need-card{background:var(--surface);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:border-color .18s ease,background .18s ease,transform .18s ease}
-.need-card:hover{border-color:var(--accent);background:var(--surface-2);transform:translateY(-2px)}
-.need-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.need-tag{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);padding:3px 7px;border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.08)}
-.need-metric{font-size:1.55rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-top:6px}
-.need-cur{font-size:.74rem;color:var(--accent);font-weight:600;margin-top:2px}
-.need-title{font-size:1.02rem;font-weight:700;margin-top:8px;letter-spacing:-.01em}
-.need-desc{font-size:.82rem;color:var(--muted);line-height:1.45;margin-top:4px}
-.need-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi-cell{background:var(--surface);padding:16px 18px;transition:background .25s ease}
+.kpi-cell:hover{background:var(--surface-2)}
+.kpi-val{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.kpi-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
 
-/* All 24 Sectors Grid */
-.sectors-wrap{max-width:1520px;margin:0 auto;padding:12px 24px 64px}
-.sectors-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media(max-width:1280px){.sectors-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.sectors-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.sectors-grid{grid-template-columns:1fr}}
+/* Interactive India Needs Spotlight Strip (Low Tile Count, High Signal) */
+.needs-panel{
+  background:var(--surface);border:1px solid var(--line);padding:20px 22px;
+}
+.needs-tabs{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px;
+}
+@media(max-width:1100px){.needs-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.needs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.sec-tile{background:var(--surface);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:205px;transition:border-color .18s ease,background .18s ease,transform .18s ease}
-.sec-tile:hover{border-color:var(--line-hi);background:var(--surface-2);transform:translateY(-2px)}
-.st-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.st-num{font-size:.72rem;font-weight:700;color:var(--muted)}
-.st-metric{font-size:1.05rem;font-weight:800;color:var(--emerald);text-align:right}
-.st-mlabel{font-size:.66rem;color:var(--muted);text-align:right}
-.st-name{font-size:1.05rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
-.st-need{font-size:.79rem;color:#cbd5e1;line-height:1.42;margin-top:6px}
-.st-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line);font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.need-tab{
+  text-align:left;padding:11px 12px;border:1px solid var(--line);background:var(--bg);
+  transition:border-color .22s ease,background .22s ease,transform .28s var(--ease-spring);
+}
+.need-tab:hover{border-color:var(--line-hi);transform:translateY(-2px)}
+.need-tab.active{
+  border-color:var(--accent);
+  background:rgba(56,189,248,.08);
+  box-shadow:inset 0 -2px 0 var(--accent);
+}
+.nt-metric{font-size:.96rem;font-weight:800;color:var(--ink)}
+.nt-name{font-size:.7rem;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Sub-Pages (Metric Detail, Sector Detail, All Metrics Index, Invest Directory) */
-.page-wrap{max-width:1360px;margin:0 auto;padding:28px 24px 72px}
-.back-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);background:var(--surface);font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px}
-.back-btn:hover{border-color:var(--line-hi);background:var(--surface-2)}
+.spotlight{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center;
+  padding-top:14px;border-top:1px solid var(--line);
+}
+@media(max-width:900px){.spotlight{grid-template-columns:1fr}}
+.sp-badge{
+  display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--amber);border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.08);padding:3px 8px;
+}
+.sp-big{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.sp-cur{font-size:.8rem;color:var(--accent);font-weight:600;margin-top:2px}
+.sp-title{font-size:1.15rem;font-weight:700;margin-top:8px}
+.sp-sum{font-size:.86rem;color:#cbd5e1;line-height:1.5;margin-top:6px}
 
-.page-hero{background:var(--surface);border:1px solid var(--line);padding:26px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.sp-side{background:var(--bg);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.sp-cap{font-size:.8rem;color:var(--muted);line-height:1.45}
+.sp-cap strong{color:var(--ink)}
+.btn-cta{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;border:1px solid var(--ink);font-size:.74rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;
+  transition:background .2s ease,color .2s ease,transform .25s var(--ease-spring);
+}
+.btn-cta:hover{background:var(--ink);color:var(--bg);transform:translateX(2px)}
+
+/* Compact 24-Sector Directory (Clean Rows Instead of Heavy Tile Clutter) */
+.sec-section{max-width:1480px;margin:0 auto;padding:12px 28px 72px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-title{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.sec-note{font-size:.78rem;color:var(--muted)}
+
+.sector-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+}
+@media(max-width:860px){.sector-list{grid-template-columns:1fr}}
+
+.sec-row{
+  position:relative;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 18px;
+  background:var(--surface);
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  transition:background .2s ease,padding-left .28s var(--ease-spring),border-color .2s ease;
+}
+.sec-row:hover{background:var(--surface-2);padding-left:23px}
+.sec-row::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent);transform:scaleY(0);transform-origin:center;
+  transition:transform .28s var(--ease-spring);
+}
+.sec-row:hover::before{transform:scaleY(1)}
+.sr-left{display:flex;align-items:baseline;gap:14px;min-width:0}
+.sr-num{font-size:.72rem;color:var(--muted);flex-shrink:0}
+.sr-name{font-size:.95rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-sub{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.sr-right{display:flex;align-items:center;gap:14px;flex-shrink:0;text-align:right}
+.sr-metric{font-size:.86rem;font-weight:800;color:var(--emerald)}
+.sr-mlabel{font-size:.65rem;color:var(--muted)}
+.sr-arr{color:var(--muted);transition:transform .25s var(--ease-spring),color .2s ease}
+.sec-row:hover .sr-arr{transform:translateX(4px);color:var(--accent)}
+
+/* Sub-Pages */
+.page-wrap{max-width:1360px;margin:0 auto;padding:28px 28px 76px}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;
+  border:1px solid var(--line);background:var(--surface);
+  font-size:.73rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  margin-bottom:18px;transition:border-color .2s ease,background .2s ease,transform .25s var(--ease-spring);
+}
+.back-btn:hover{border-color:var(--line-hi);background:var(--surface-2);transform:translateX(-2px)}
+
+.page-hero{
+  background:var(--surface);border:1px solid var(--line);padding:26px;margin-bottom:22px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;
+}
 .page-title{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;margin-top:6px}
-.page-desc{color:#cbd5e1;font-size:.92rem;line-height:1.52;max-width:68ch;margin-top:8px}
-.kpi-box{background:var(--bg);border:1px solid var(--line);padding:14px 18px;min-width:210px}
-.kpi-box-v{font-size:1.5rem;font-weight:800;color:var(--accent)}
+.page-desc{color:#cbd5e1;font-size:.92rem;line-height:1.54;max-width:68ch;margin-top:8px}
+.kpi-box{background:var(--bg);border:1px solid var(--line);padding:14px 18px;min-width:220px}
+.kpi-box-v{font-size:1.45rem;font-weight:800;color:var(--accent)}
 .kpi-box-l{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:3px}
 
-/* Benchmarks & Chips */
-.bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+/* Benchmarks */
+.bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
 @media(max-width:760px){.bench-grid{grid-template-columns:1fr}}
-.bench{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.bench{padding:18px 20px}
 .bench-v{font-size:1.35rem;font-weight:800;color:var(--emerald)}
 .bench-l{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px}
+.meter{height:3px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+.meter > i{display:block;height:100%;width:var(--w,75%);background:linear-gradient(90deg,var(--accent),var(--emerald))}
 
-.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
-.chip{padding:6px 11px;border:1px solid var(--line);background:var(--surface);font-size:.74rem;font-weight:700;letter-spacing:.04em}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 24px}
+.chip{padding:6px 12px;border:1px solid var(--line);background:var(--surface);font-size:.74rem;font-weight:700}
 
-/* Company Investment Cards & Filing Links */
+/* Index Filter Buttons in Invest Tab */
+.controls-box{
+  background:var(--surface);border:1px solid var(--line);padding:18px 20px;margin-bottom:22px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.controls-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.search-bar{
+  width:100%;max-width:380px;padding:9px 14px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.85rem;outline:none;
+  transition:border-color .2s ease;
+}
+.search-bar:focus{border-color:var(--accent)}
+.index-pills{display:flex;gap:7px;flex-wrap:wrap}
+.idx-btn{
+  padding:6px 12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;
+  font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  transition:all .22s var(--ease-spring);
+}
+.idx-btn:hover{color:var(--ink);border-color:var(--line-hi);transform:translateY(-1px)}
+.idx-btn.active{
+  color:var(--bg);background:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 18px rgba(56,189,248,.35);
+}
+
+/* Company Cards & Financial Report Links */
 .co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.co-grid{grid-template-columns:1fr}}
-.co-card{background:var(--surface);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.co-card:hover{border-color:var(--line-hi)}
+.co-card{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .co-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.co-name{font-size:1.08rem;font-weight:700}
+.co-name{font-size:1.06rem;font-weight:700}
 .co-role{font-size:.82rem;color:var(--muted);margin-top:4px}
 .ticker{padding:4px 8px;border:1px solid var(--line);background:var(--bg);font-size:.72rem;font-weight:700;color:var(--accent);white-space:nowrap}
+.idx-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.idx-tag{font-size:.64rem;font-weight:700;letter-spacing:.05em;padding:2px 7px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
 
 .filings{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
-.f-link{padding:7px 11px;border:1px solid var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:all .15s ease}
-.f-link:hover{background:var(--ink);color:var(--bg)}
+.f-link{
+  padding:7px 12px;border:1px solid var(--ink);font-size:.7rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;transition:all .2s var(--ease-spring);
+}
+.f-link:hover{background:var(--ink);color:var(--bg);transform:translateY(-1px)}
 .f-link.alt{border-color:var(--line-hi);color:var(--muted)}
 .f-link.alt:hover{background:var(--surface-2);color:var(--ink);border-color:var(--ink)}
-
-/* Filter Input */
-.search-bar{width:100%;max-width:420px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:.86rem;outline:none}
-.search-bar:focus{border-color:var(--accent)}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#/"><span class="brand-mark"></span><span>INVEST INDIA</span></a>
+    <a class="brand" href="#/"><span class="brand-dot"></span><span>INVEST INDIA</span></a>
     <nav class="nav" id="nav"></nav>
   </div>
 </header>
 <main id="app"></main>
 
 <script>
-let DB=null, query="";
+let DB=null, activeNeedIdx=0, activeIndexFilter="ALL", searchText="";
 const app=document.getElementById("app");
 const nav=document.getElementById("nav");
+
+document.addEventListener("pointermove",e=>{
+  const card=e.target.closest(".glow-surface");
+  if(!card)return;
+  const rect=card.getBoundingClientRect();
+  card.style.setProperty("--mx",`${e.clientX-rect.left}px`);
+  card.style.setProperty("--my",`${e.clientY-rect.top}px`);
+});
 
 function getRoute(){
   const p=(location.hash||"#/").replace(/^#/,"").split("/").filter(Boolean);
@@ -152,8 +315,8 @@ function getRoute(){
 function renderNav(r){
   const items=[
     {href:"#/",label:"Overview",on:r.view==="home"},
-    {href:"#/metrics",label:"India Needs & Metrics (6)",on:r.view==="metrics"||r.view==="metric"},
-    {href:"#/invest",label:"Invest & Financial Reports",on:r.view==="invest"}
+    {href:"#/metrics",label:"India Needs & Metrics",on:r.view==="metrics"||r.view==="metric"},
+    {href:"#/invest",label:"Invest & Filings",on:r.view==="invest"}
   ];
   nav.innerHTML=items.map(i=>`<a class="nav-link ${i.on?"active":""}" href="${i.href}">${i.label}</a>`).join("");
 }
@@ -163,7 +326,8 @@ function nseFilingUrl(ticker){
 }
 
 function renderCompanyCard(c,sectorBadge){
-  return `<article class="co-card">
+  const tags=(c.indices||[]).map(ix=>`<span class="idx-tag mono">${ix}</span>`).join("");
+  return `<article class="co-card glow-surface anim-item">
     <div>
       <div class="co-head">
         <div>
@@ -172,6 +336,7 @@ function renderCompanyCard(c,sectorBadge){
         </div>
         <span class="ticker mono">NSE: ${c.ticker}</span>
       </div>
+      <div class="idx-tags">${tags}</div>
     </div>
     <div class="filings">
       <a class="f-link" href="${c.irUrl}" target="_blank" rel="noopener noreferrer">Quarterly &amp; Annual Reports ↗</a>
@@ -181,144 +346,165 @@ function renderCompanyCard(c,sectorBadge){
 }
 
 function renderHome(){
-  const needsHtml=DB.india_needs.map(n=>`<a class="need-card" href="#/metric/${n.id}">
-    <div>
-      <div class="need-top"><span class="need-tag">${n.urgency}</span><span class="mono" style="font-size:.7rem;color:var(--muted)">METRIC</span></div>
-      <div class="need-metric mono">${n.metric}</div>
-      <div class="need-cur">${n.current}</div>
-      <h3 class="need-title">${n.title}</h3>
-      <p class="need-desc">${n.summary}</p>
-    </div>
-    <div class="need-foot"><span>Open Metric &amp; Policy Brief</span><span>→</span></div>
-  </a>`).join("");
+  const need=DB.india_needs[activeNeedIdx]||DB.india_needs[0];
+  const tabsHtml=DB.india_needs.map((n,idx)=>`<button class="need-tab ${idx===activeNeedIdx?"active":""}" data-need="${idx}" type="button">
+    <div class="nt-metric mono">${n.metric}</div>
+    <div class="nt-name">${n.title}</div>
+  </button>`).join("");
 
-  const sectorsHtml=DB.sectors.map(s=>`<a class="sec-tile" href="#/sector/${s.id}">
-    <div>
-      <div class="st-top">
-        <span class="st-num mono">SECTOR ${s.num}</span>
-        <div>
-          <div class="st-metric mono">${s.metric}</div>
-          <div class="st-mlabel">${s.metricLabel}</div>
-        </div>
+  const sectorsHtml=DB.sectors.map((s,i)=>`<a class="sec-row anim-item" style="--d:${Math.min(i*22,420)}ms" href="#/sector/${s.id}">
+    <div class="sr-left" style="flex-direction:column;gap:2px">
+      <div style="display:flex;align-items:baseline;gap:12px">
+        <span class="sr-num mono">${s.num}</span>
+        <span class="sr-name">${s.name}</span>
       </div>
-      <h3 class="st-name" style="margin-top:10px">${s.name}</h3>
-      <p class="st-need">${s.needTag}</p>
+      <div class="sr-sub">${s.needTag}</div>
     </div>
-    <div class="st-foot"><span>${s.companies.length} Listed Leaders · Filings</span><span>→</span></div>
+    <div class="sr-right">
+      <div>
+        <div class="sr-metric mono">${s.metric}</div>
+        <div class="sr-mlabel">${s.metricLabel}</div>
+      </div>
+      <span class="sr-arr">→</span>
+    </div>
   </a>`).join("");
 
   app.innerHTML=`
-    <section class="hero-screen">
-      <div class="hero-head">
-        <div>
-          <div class="kicker">INDIA MACRO, CAPEX &amp; EQUITY INTELLIGENCE · ${DB.updated_at}</div>
-          <h1 class="hero-title">Invest India</h1>
-          <p class="hero-lead" style="margin-top:10px">Real-time view of India's six core structural bottlenecks, 24 industrial &amp; service sectors, and direct links to quarterly and annual financial reports of listed leaders.</p>
+    <div class="view-enter">
+      <section class="landing-hero">
+        <div class="hero-top">
+          <div>
+            <div class="kicker">INVEST INDIA · MACRO PRIORITIES, 24 SECTORS &amp; EQUITY FILINGS · ${DB.updated_at}</div>
+            <h1 class="hero-title">Invest India</h1>
+            <p class="hero-sub">Focused capital view of what India needs right now, 24 core growth sectors, and direct quarterly/annual report access for listed companies.</p>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-cell"><div class="kpi-val mono">24</div><div class="kpi-lbl">Core Sectors</div></div>
+            <div class="kpi-cell"><div class="kpi-val mono">$94.5B</div><div class="kpi-lbl">FY26 FDI Inflow</div></div>
+            <div class="kpi-cell"><div class="kpi-val mono">₹17.1L Cr</div><div class="kpi-lbl">Effective Capex</div></div>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div class="hstat"><div class="hstat-v mono">24</div><div class="hstat-l">Core Sectors</div></div>
-          <div class="hstat"><div class="hstat-v mono">$94.5B</div><div class="hstat-l">FY26 FDI Inflow</div></div>
-          <div class="hstat"><div class="hstat-v mono">₹17.1L Cr</div><div class="hstat-l">Effective Capex</div></div>
-        </div>
-      </div>
 
-      <div>
-        <div class="sec-bar">
-          <span class="sec-label">01 · What India Needs Right Now (Structural Metrics)</span>
-          <a class="nav-link" href="#/metrics">All Metrics Index →</a>
+        <div class="needs-panel">
+          <div class="sec-head">
+            <span class="sec-title">What India Needs at This Current Time — Select a Priority Metric</span>
+            <a class="nav-link" href="#/metrics">All 6 Metric Pages →</a>
+          </div>
+          <div class="needs-tabs" id="needsTabs">${tabsHtml}</div>
+          <div class="spotlight">
+            <div>
+              <span class="sp-badge">${need.urgency}</span>
+              <div class="sp-big mono">${need.metric}</div>
+              <div class="sp-cur">${need.current}</div>
+              <h2 class="sp-title">${need.title}</h2>
+              <p class="sp-sum">${need.summary}</p>
+            </div>
+            <div class="sp-side">
+              <p class="sp-cap"><strong>Capital &amp; Execution Need:</strong> ${need.capital_need}</p>
+              <a class="btn-cta" href="#/metric/${need.id}"><span>Open Dedicated Metric Page</span><span>→</span></a>
+            </div>
+          </div>
         </div>
-        <div class="needs-grid">${needsHtml}</div>
-      </div>
-    </section>
+      </section>
 
-    <section class="sectors-wrap">
-      <div class="sec-bar">
-        <span class="sec-label">02 · All 24 Indian Sectors</span>
-        <a class="nav-link" href="#/invest">All Companies &amp; Financial Reports →</a>
-      </div>
-      <div class="sectors-grid">${sectorsHtml}</div>
-    </section>
+      <section class="sec-section">
+        <div class="sec-head">
+          <span class="sec-title">24 Indian Sectors</span>
+          <a class="nav-link" href="#/invest">Filter Companies by Stock Index →</a>
+        </div>
+        <div class="sector-list">${sectorsHtml}</div>
+      </section>
+    </div>
   `;
+
+  document.querySelectorAll("#needsTabs .need-tab").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      activeNeedIdx=Number(btn.dataset.need)||0;
+      renderHome();
+    });
+  });
 }
 
 function renderMetricsIndex(){
-  const cards=DB.india_needs.map(n=>`<a class="need-card" href="#/metric/${n.id}">
+  const cards=DB.india_needs.map((n,i)=>`<a class="glow-surface anim-item" style="padding:22px;--d:${i*60}ms;display:flex;flex-direction:column;justify-content:space-between;gap:14px" href="#/metric/${n.id}">
     <div>
-      <div class="need-top"><span class="need-tag">${n.urgency}</span></div>
-      <div class="need-metric mono">${n.metric}</div>
-      <div class="need-cur">${n.current}</div>
-      <h2 class="need-title">${n.title}</h2>
-      <p class="need-desc">${n.summary}</p>
-      <p class="need-desc" style="color:var(--ink);margin-top:8px"><strong>Capital Requirement:</strong> ${n.capital_need}</p>
+      <span class="sp-badge">${n.urgency}</span>
+      <div class="sp-big mono">${n.metric}</div>
+      <div class="sp-cur">${n.current}</div>
+      <h2 class="sp-title">${n.title}</h2>
+      <p class="sp-sum">${n.summary}</p>
+      <p class="sp-cap" style="margin-top:10px"><strong>Capital Need:</strong> ${n.capital_need}</p>
     </div>
-    <div class="need-foot"><span>Open Dedicated Metric Page</span><span>→</span></div>
+    <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)">
+      <span>Dedicated Metric Page</span><span>→</span>
+    </div>
   </a>`).join("");
 
-  app.innerHTML=`<div class="page-wrap">
+  app.innerHTML=`<div class="page-wrap view-enter">
     <a class="back-btn" href="#/">← Overview</a>
     <div class="page-hero">
       <div>
         <div class="kicker">NATIONAL PRIORITY METRICS</div>
-        <h1 class="page-title">What India Needs at This Current Time</h1>
-        <p class="page-desc">Dedicated breakdown of India's infrastructure, power grid, sovereign compute, private capex, critical mineral, and port-logistics targets.</p>
+        <h1 class="page-title">What India Needs Right Now</h1>
+        <p class="page-desc">Dedicated pages for each structural metric, capital gap, policy framework, and linked investable sector.</p>
       </div>
-      <div class="kpi-box"><div class="kpi-box-v mono">2026–2047</div><div class="kpi-box-l">Viksit Bharat Horizon</div></div>
+      <div class="kpi-box"><div class="kpi-box-v mono">6 METRICS</div><div class="kpi-box-l">Dedicated Priority Views</div></div>
     </div>
-    <div class="needs-grid">${cards}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">${cards}</div>
   </div>`;
 }
 
 function renderMetricDetail(id){
   const n=DB.india_needs.find(x=>x.id===id)||DB.india_needs[0];
-  const benches=n.benchmarks.map(b=>`<div class="bench"><div class="bench-v mono">${b.value}</div><div class="bench-l">${b.label}</div></div>`).join("");
+  const widths=["88%","74%","94%"];
+  const benches=n.benchmarks.map((b,i)=>`<div class="bench glow-surface anim-item" style="--d:${i*70}ms">
+    <div class="bench-v mono">${b.value}</div>
+    <div class="bench-l">${b.label}</div>
+    <div class="meter"><i style="--w:${widths[i%widths.length]}"></i></div>
+  </div>`).join("");
   const policies=n.key_policies.map(p=>`<span class="chip">${p}</span>`).join("");
-  const relatedSectors=DB.sectors.filter(s=>n.linked_sectors.includes(s.id));
-  const secHtml=relatedSectors.map(s=>`<a class="sec-tile" href="#/sector/${s.id}">
-    <div>
-      <div class="st-top"><span class="st-num mono">SECTOR ${s.num}</span><div class="st-metric mono">${s.metric}</div></div>
-      <h3 class="st-name" style="margin-top:8px">${s.name}</h3>
-      <p class="st-need">${s.needTag}</p>
-    </div>
-    <div class="st-foot"><span>View Sector &amp; Reports</span><span>→</span></div>
+  const linked=DB.sectors.filter(s=>n.linked_sectors.includes(s.id)).map((s,i)=>`<a class="sec-row anim-item" style="--d:${i*45}ms" href="#/sector/${s.id}">
+    <div class="sr-left"><span class="sr-num mono">${s.num}</span><span class="sr-name">${s.name}</span></div>
+    <div class="sr-right"><span class="sr-metric mono">${s.metric}</span><span class="sr-arr">→</span></div>
   </a>`).join("");
 
-  app.innerHTML=`<div class="page-wrap">
+  app.innerHTML=`<div class="page-wrap view-enter">
     <a class="back-btn" href="#/metrics">← All Metrics</a>
     <div class="page-hero">
       <div>
-        <span class="need-tag">${n.urgency}</span>
+        <span class="sp-badge">${n.urgency}</span>
         <h1 class="page-title">${n.title}</h1>
         <p class="page-desc">${n.summary}</p>
-        <p class="page-desc" style="color:var(--accent)"><strong>Capital &amp; Execution Need:</strong> ${n.capital_need}</p>
+        <p class="page-desc" style="color:var(--accent)"><strong>Capital &amp; Execution Requirement:</strong> ${n.capital_need}</p>
       </div>
       <div class="kpi-box"><div class="kpi-box-v mono">${n.metric}</div><div class="kpi-box-l">${n.current}</div></div>
     </div>
 
     <div class="bench-grid">${benches}</div>
 
-    <div class="sec-bar"><span class="sec-label">Active Policy &amp; Funding Enablers</span></div>
+    <div class="sec-head"><span class="sec-title">Key Policy &amp; Funding Enablers</span></div>
     <div class="chip-row">${policies}</div>
 
-    <div class="sec-bar"><span class="sec-label">Linked Investable Sectors</span></div>
-    <div class="sectors-grid">${secHtml}</div>
+    <div class="sec-head"><span class="sec-title">Linked Sectors</span></div>
+    <div class="sector-list">${linked}</div>
   </div>`;
 }
 
 function renderSector(id){
   const s=DB.sectors.find(x=>x.id===id)||DB.sectors[0];
+  const idx=DB.sectors.indexOf(s);
+  const prev=DB.sectors[(idx-1+DB.sectors.length)%DB.sectors.length];
+  const next=DB.sectors[(idx+1)%DB.sectors.length];
   const cards=s.companies.map(c=>renderCompanyCard(c,null)).join("");
-  const prevIdx=(DB.sectors.indexOf(s)-1+DB.sectors.length)%DB.sectors.length;
-  const nextIdx=(DB.sectors.indexOf(s)+1)%DB.sectors.length;
 
-  app.innerHTML=`<div class="page-wrap">
+  app.innerHTML=`<div class="page-wrap view-enter">
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <a class="back-btn" href="#/">← All 24 Sectors</a>
       <div style="display:flex;gap:8px">
-        <a class="back-btn" href="#/sector/${DB.sectors[prevIdx].id}">← ${DB.sectors[prevIdx].num}</a>
-        <a class="back-btn" href="#/sector/${DB.sectors[nextIdx].id}">${DB.sectors[nextIdx].num} →</a>
+        <a class="back-btn" href="#/sector/${prev.id}">← ${prev.num}</a>
+        <a class="back-btn" href="#/sector/${next.id}">${next.num} →</a>
       </div>
     </div>
-
     <div class="page-hero">
       <div>
         <div class="kicker">SECTOR ${s.num} OF 24</div>
@@ -326,11 +512,6 @@ function renderSector(id){
         <p class="page-desc">${s.needTag}</p>
       </div>
       <div class="kpi-box"><div class="kpi-box-v mono">${s.metric}</div><div class="kpi-box-l">${s.metricLabel}</div></div>
-    </div>
-
-    <div class="sec-bar">
-      <span class="sec-label">Listed Companies &amp; Official Financial Filings</span>
-      <span class="sec-sub">Direct links to Investor Relations &amp; NSE Integrated Filings</span>
     </div>
     <div class="co-grid">${cards}</div>
   </div>`;
@@ -341,40 +522,68 @@ function renderInvest(){
   const seen=new Set();
   DB.sectors.forEach(s=>{
     s.companies.forEach(c=>{
-      const key=c.ticker+"_"+s.id;
+      const key=`${c.ticker}_${s.id}`;
       if(!seen.has(key)){
         seen.add(key);
         all.push({...c,sector:{id:s.id,name:s.name}});
       }
     });
   });
-  const q=query.trim().toLowerCase();
-  const filtered=q?all.filter(c=>c.name.toLowerCase().includes(q)||c.ticker.toLowerCase().includes(q)||c.sector.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q)):all;
+
+  const q=searchText.trim().toLowerCase();
+  const filtered=all.filter(c=>{
+    const idxOk=activeIndexFilter==="ALL"||(c.indices||[]).includes(activeIndexFilter);
+    const qOk=!q||c.name.toLowerCase().includes(q)||c.ticker.toLowerCase().includes(q)||c.sector.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q);
+    return idxOk&&qOk;
+  });
+
+  const indexButtons=["ALL",...(DB.indices||[])].map(ix=>{
+    const label=ix==="ALL"?"ALL INDICES":ix;
+    return `<button class="idx-btn ${activeIndexFilter===ix?"active":""}" data-idx="${ix}" type="button">${label}</button>`;
+  }).join("");
+
   const cards=filtered.map(c=>renderCompanyCard(c,c.sector)).join("");
 
-  app.innerHTML=`<div class="page-wrap">
+  app.innerHTML=`<div class="page-wrap view-enter">
     <a class="back-btn" href="#/">← Overview</a>
     <div class="page-hero">
       <div>
-        <div class="kicker">EQUITY RESEARCH &amp; PRIMARY FILINGS</div>
-        <h1 class="page-title">Invest in Current Indian Companies</h1>
-        <p class="page-desc">Directory of key listed operators across all 24 sectors with direct links to quarterly results, annual reports, and NSE corporate filings.</p>
+        <div class="kicker">INDEX-SEGREGATED EQUITY DIRECTORY &amp; FINANCIAL FILINGS</div>
+        <h1 class="page-title">Invest in Listed Companies</h1>
+        <p class="page-desc">Segregate companies directly by NSE stock market index and open official quarterly/annual financial reports or NSE corporate filings.</p>
       </div>
-      <div class="kpi-box"><div class="kpi-box-v mono">${filtered.length}</div><div class="kpi-box-l">Company Entries</div></div>
+      <div class="kpi-box"><div class="kpi-box-v mono">${filtered.length}</div><div class="kpi-box-l">${activeIndexFilter==="ALL"?"All Matched Entries":activeIndexFilter}</div></div>
     </div>
 
-    <div class="sec-bar">
-      <input class="search-bar" id="qInput" type="search" placeholder="Filter by company, NSE ticker, or sector..." value="${query.replace(/"/g,'&quot;')}" />
-      <span class="sec-sub">Opens official IR portals &amp; NSE filings in new tab</span>
+    <div class="controls-box">
+      <div class="controls-top">
+        <span class="sec-title">Filter by Indian Stock Market Index</span>
+        <input class="search-bar" id="coSearch" type="search" placeholder="Search company, ticker, or sector..." value="${searchText.replace(/"/g,'&quot;')}" />
+      </div>
+      <div class="index-pills" id="indexPills">${indexButtons}</div>
     </div>
-    <div class="co-grid">${cards}</div>
+
+    <div class="co-grid" id="coGrid">${cards||`<p style="color:var(--muted);padding:16px">No companies match "${searchText}" inside ${activeIndexFilter}.</p>`}</div>
   </div>`;
 
-  const inp=document.getElementById("qInput");
+  document.querySelectorAll("#indexPills .idx-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      activeIndexFilter=btn.dataset.idx||"ALL";
+      renderInvest();
+    });
+  });
+
+  const inp=document.getElementById("coSearch");
   if(inp){
-    inp.focus();
-    inp.setSelectionRange(inp.value.length,inp.value.length);
-    inp.addEventListener("input",e=>{query=e.target.value;renderInvest();});
+    inp.addEventListener("input",e=>{
+      searchText=e.target.value;
+      renderInvest();
+      const nextInp=document.getElementById("coSearch");
+      if(nextInp){
+        nextInp.focus();
+        nextInp.setSelectionRange(nextInp.value.length,nextInp.value.length);
+      }
+    });
   }
 }
 
