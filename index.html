@@ -41,6 +41,13 @@ button,select,input{font:inherit;color:inherit}
 button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
 
+/* Scroll Progress Gauge */
+.scroll-gauge{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:1100;
+  background:linear-gradient(90deg,var(--accent),var(--emerald),var(--sky));
+  pointer-events:none;transition:width .08s linear;
+}
+
 /* Pinned Top Bar */
 .topbar{
   position:fixed;top:0;left:0;right:0;z-index:1000;
@@ -54,7 +61,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.brand-mark{width:9px;height:9px;background:var(--accent);flex-shrink:0}
+.brand-mark{width:9px;height:9px;background:var(--accent);flex-shrink:0;box-shadow:0 0 12px rgba(45,212,191,.55)}
 .nav-wrap{position:relative;display:flex;align-items:center}
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nav-link{
@@ -71,7 +78,11 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 /* Design-Driven Editorial IMF Infographic */
 .imf-hero{
   position:relative;
-  background:radial-gradient(120% 100% at 100% 0%, rgba(16,185,129,.12) 0%, rgba(16,21,32,1) 48%, #0a0d14 100%);
+  --mx:50%;
+  --my:18%;
+  background:
+    radial-gradient(560px circle at var(--mx) var(--my), rgba(45,212,191,.13), transparent 55%),
+    radial-gradient(120% 100% at 100% 0%, rgba(16,185,129,.12) 0%, rgba(16,21,32,1) 48%, #0a0d14 100%);
   border:1px solid var(--line-hi);
   padding:32px;
   display:flex;
@@ -127,7 +138,9 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   grid-template-columns:1fr auto;
   gap:16px;
   align-items:center;
+  transition:border-color .25s var(--ease),box-shadow .25s var(--ease);
 }
+.india-plate:hover{border-color:rgba(45,212,191,.65);box-shadow:0 12px 32px rgba(0,0,0,.35)}
 @media(max-width:520px){.india-plate{grid-template-columns:1fr}}
 .plate-tag{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald)}
 .plate-big{font-size:clamp(2.35rem,3.5vw,3.15rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin:8px 0 4px}
@@ -169,21 +182,27 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   justify-content:space-between;
   gap:8px;
   min-width:0;
-  transition:transform .2s var(--ease),border-color .2s var(--ease);
+  transition:transform .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease);
 }
-.pillar:hover{transform:translateY(-3px);border-color:var(--line-hi)}
+.pillar:hover,.pillar.is-focused{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+  background:var(--surface-2);
+}
 .pillar.is-india{
   border-color:var(--emerald);
   background:linear-gradient(180deg, rgba(16,185,129,.18) 0%, rgba(10,13,20,.95) 100%);
 }
+.pillar.is-india:hover,.pillar.is-india.is-focused{border-color:var(--accent)}
 .pl-top{display:flex;justify-content:space-between;align-items:center;font-size:.66rem;color:var(--muted)}
 .pillar.is-india .pl-top{color:var(--emerald);font-weight:800}
 .pl-bar-stage{height:96px;display:flex;align-items:flex-end;justify-content:center;background:rgba(255,255,255,.03);padding:3px}
 .pl-bar{
   width:100%;
-  background:linear-gradient(180deg, rgba(148,163,184,.72), rgba(148,163,184,.25));
-  transition:height .4s var(--ease);
+  background:linear-gradient(180deg, rgba(148,163,184,.78), rgba(148,163,184,.24));
+  transition:height .42s var(--ease),filter .22s var(--ease);
 }
+.pillar:hover .pl-bar,.pillar.is-focused .pl-bar{filter:brightness(1.18)}
 .pillar.is-india .pl-bar{
   background:linear-gradient(180deg, var(--emerald), var(--sky));
 }
@@ -202,9 +221,9 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .sector-btn{
   width:100%;text-align:left;padding:15px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  transition:background .2s var(--ease);
+  transition:background .2s var(--ease),padding-left .2s var(--ease);
 }
-.sector-btn:hover{background:var(--surface-2)}
+.sector-btn:hover{background:var(--surface-2);padding-left:22px}
 .sector-btn.open{background:var(--surface-2);border-left:3px solid var(--accent)}
 .s-left{display:flex;align-items:baseline;gap:14px;min-width:0}
 .s-num{font-size:.74rem;color:var(--muted);flex-shrink:0}
@@ -233,10 +252,10 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .sec-tile{
   text-align:left;background:var(--surface);border:1px solid var(--line);padding:18px;
   display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-  transition:border-color .2s var(--ease),background .2s var(--ease);
+  transition:border-color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease);
 }
-.sec-tile:hover{border-color:var(--line-hi);background:var(--surface-2)}
-.sec-tile.selected{border-color:var(--accent);background:var(--surface-2)}
+.sec-tile:hover{border-color:var(--line-hi);background:var(--surface-2);transform:translateY(-2px)}
+.sec-tile.selected{border-color:var(--accent);background:var(--surface-2);box-shadow:0 0 0 1px rgba(45,212,191,.25)}
 .tile-num{font-size:.7rem;color:var(--accent);font-weight:800}
 .tile-name{font-size:1rem;font-weight:800;margin-top:4px}
 .tile-desc{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:6px}
@@ -257,6 +276,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   gap:16px;
 }
 .gp-priority-card{
+  position:relative;
   grid-column:span 3;
   background:linear-gradient(180deg, rgba(23,30,46,.96) 0%, rgba(16,21,32,.98) 100%);
   border:1px solid rgba(45,212,191,.36);
@@ -266,9 +286,13 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   justify-content:space-between;
   gap:18px;
   min-width:0;
-  transition:border-color .2s var(--ease),transform .2s var(--ease);
+  transition:border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease);
 }
-.gp-priority-card:hover{border-color:var(--emerald);transform:translateY(-2px)}
+.gp-priority-card:hover,.gp-priority-card.is-expanded{
+  border-color:var(--emerald);
+  transform:translateY(-2px);
+  box-shadow:0 14px 32px rgba(0,0,0,.35);
+}
 .gp-priority-card.featured{
   grid-column:span 6;
   background:radial-gradient(110% 120% at 100% 0%, rgba(16,185,129,.14) 0%, rgba(16,21,32,.98) 55%);
@@ -311,7 +335,11 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 }
 .gp-action-box .gp-box-lbl{color:var(--emerald)}
 .gp-actions{list-style:none;display:flex;flex-direction:column;gap:8px}
-.gp-actions li{font-size:.82rem;line-height:1.45;color:#f1f5f9;display:flex;gap:8px;align-items:flex-start}
+.gp-actions li{
+  font-size:.82rem;line-height:1.45;color:#f1f5f9;display:flex;gap:8px;align-items:flex-start;
+  padding:4px 6px;border-radius:4px;transition:background .18s var(--ease);
+}
+.gp-actions li:hover{background:rgba(255,255,255,.04)}
 .gp-role-tag{
   flex-shrink:0;padding:1px 6px;border:1px solid rgba(56,189,248,.4);color:var(--sky);
   font-size:.62rem;font-weight:800;text-transform:uppercase;margin-top:2px;
@@ -320,6 +348,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   padding-top:12px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted);
 }
+.gp-foot-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 .gp-all-grid{
   display:grid;
@@ -331,8 +360,9 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .gp-mini-tile{
   background:var(--surface);border:1px solid var(--line);padding:16px;
   display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-  min-width:0;
+  min-width:0;transition:border-color .2s var(--ease),transform .2s var(--ease);
 }
+.gp-mini-tile:hover{border-color:var(--line-hi);transform:translateY(-2px)}
 .gp-mini-tile.is-top5{
   border-color:rgba(16,185,129,.45);
   background:linear-gradient(180deg, rgba(16,185,129,.08) 0%, var(--surface) 100%);
@@ -355,9 +385,10 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .controls-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .filter-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .search-bar{width:240px;max-width:100%;padding:7px 12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.8rem}
+.search-bar:focus,.sort-select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
 .sort-select{padding:7px 11px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.72rem;font-weight:700;text-transform:uppercase}
 .index-pills{display:flex;gap:6px;flex-wrap:wrap}
-.idx-btn{padding:6px 11px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:.68rem;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.idx-btn{padding:6px 11px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:.68rem;font-weight:700;text-transform:uppercase;color:var(--muted);transition:all .18s var(--ease)}
 .idx-btn:hover{color:var(--ink);border-color:var(--line-hi)}
 .idx-btn.active{color:var(--bg);background:var(--accent);border-color:var(--accent)}
 
@@ -365,7 +396,9 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .rank-row{
   background:var(--surface);border:1px solid var(--line);padding:15px 18px;
   display:grid;grid-template-columns:56px 1.4fr 1.15fr auto;gap:14px;align-items:center;
+  transition:border-color .2s var(--ease),background .2s var(--ease);
 }
+.rank-row:hover{border-color:var(--line-hi);background:var(--surface-2)}
 @media(max-width:980px){.rank-row{grid-template-columns:52px 1fr;gap:10px}}
 .rk-box{height:48px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .rk-n{font-size:1rem;font-weight:800;color:var(--accent)}
@@ -379,7 +412,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .m-v{font-size:.82rem;font-weight:800;color:var(--emerald)}
 .m-v.score{color:var(--sky)}
 .m-l{font-size:.58rem;text-transform:uppercase;color:var(--muted);margin-top:2px}
-.link-btn{padding:7px 11px;border:1px solid var(--ink);font-size:.68rem;font-weight:700;text-transform:uppercase;display:inline-block}
+.link-btn{padding:7px 11px;border:1px solid var(--ink);font-size:.68rem;font-weight:700;text-transform:uppercase;display:inline-block;transition:all .18s var(--ease)}
 .link-btn:hover{background:var(--ink);color:var(--bg)}
 
 /* Phone & Small-Screen Polish (<= 640px) */
@@ -443,6 +476,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   .pl-growth{font-size:.56rem;text-align:center}
 
   .sector-btn{padding:13px 13px;gap:10px;align-items:flex-start}
+  .sector-btn:hover{padding-left:13px}
   .s-left{gap:10px}
   .s-num{font-size:.68rem;padding-top:2px}
   .s-name{font-size:.88rem;line-height:1.25}
@@ -488,6 +522,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 </style>
 </head>
 <body>
+<div class="scroll-gauge" id="scrollGauge"></div>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#/"><span class="brand-mark"></span><span>INVEST INDIA</span></a>
@@ -504,9 +539,20 @@ let selectedGlobalSectorId = null;
 let activeIndexFilter = "NIFTY 50";
 let sortBy = "perfScore";
 let searchText = "";
+let expandedPriorityId = null;
 
 const app = document.getElementById("app");
 const nav = document.getElementById("nav");
+const scrollGauge = document.getElementById("scrollGauge");
+
+function updateScrollGauge() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+  if (scrollGauge) scrollGauge.style.width = pct.toFixed(1) + "%";
+}
+
+window.addEventListener("scroll", updateScrollGauge, { passive: true });
+window.addEventListener("resize", updateScrollGauge, { passive: true });
 
 function getRoute() {
   const p = (location.hash || "#/").replace(/^#/, "").split("/").filter(Boolean);
@@ -629,7 +675,7 @@ function renderImfHero() {
     const subMetric = isGrowthMode ? `$${Number(e.gdp_trillion).toFixed(2)}T GDP` : `${Number(e.growth_pct).toFixed(2)}% YoY`;
 
     return `
-      <div class="pillar ${e.is_india ? "is-india" : ""}">
+      <div class="pillar ${e.is_india ? "is-india" : ""}" data-country="${e.country}" tabindex="0">
         <div class="pl-top mono">
           <span>#${displayRank}</span>
           <span>${e.is_india ? "INDIA" : ""}</span>
@@ -647,7 +693,7 @@ function renderImfHero() {
   }).join("");
 
   return `
-    <section class="imf-hero">
+    <section class="imf-hero" id="imfHero">
       <div class="imf-top">
         <div class="imf-lead">
           <div>
@@ -700,10 +746,38 @@ function renderImfHero() {
           <span class="pillars-lbl">${isGrowthMode ? "5 Economies Sorted by Real GDP Growth (%)" : "5 Economies Sorted by Nominal GDP ($ Trillion)"}</span>
           <span class="pillars-lbl mono" style="color:var(--emerald)">India Highlighted</span>
         </div>
-        <div class="pillars-grid">${pillarsHtml}</div>
+        <div class="pillars-grid" id="pillarsGrid">${pillarsHtml}</div>
       </div>
     </section>
   `;
+}
+
+function attachImfInteractions() {
+  const hero = document.getElementById("imfHero");
+  if (hero) {
+    hero.addEventListener("pointermove", e => {
+      const rect = hero.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      hero.style.setProperty("--mx", x.toFixed(1) + "%");
+      hero.style.setProperty("--my", y.toFixed(1) + "%");
+    });
+  }
+
+  document.querySelectorAll("#pillarsGrid .pillar").forEach(card => {
+    card.addEventListener("click", () => {
+      const wasFocused = card.classList.contains("is-focused");
+      document.querySelectorAll("#pillarsGrid .pillar").forEach(c => c.classList.remove("is-focused"));
+      if (!wasFocused) card.classList.add("is-focused");
+    });
+  });
+
+  document.querySelectorAll("#imfModeSwitch .mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      imfMetricMode = btn.dataset.mode === "growth" ? "growth" : "gdp";
+      renderHome();
+    });
+  });
 }
 
 function renderSectorDropdownHtml(s) {
@@ -766,12 +840,7 @@ function renderHome() {
     </div>
   `;
 
-  document.querySelectorAll("#imfModeSwitch .mode-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      imfMetricMode = btn.dataset.mode === "growth" ? "growth" : "gdp";
-      renderHome();
-    });
-  });
+  attachImfInteractions();
 
   document.querySelectorAll("#homeSectors .sector-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -780,6 +849,7 @@ function renderHome() {
       renderHome();
     });
   });
+  updateScrollGauge();
 }
 
 function renderSectorsPage() {
@@ -852,6 +922,7 @@ function renderSectorsPage() {
       renderSectorsPage();
     });
   }
+  updateScrollGauge();
 }
 
 function renderGrowthPathPage() {
@@ -928,6 +999,7 @@ function renderGrowthPathPage() {
 
   const priorityCardsHtml = top5Priorities.map(p => {
     const s = sectorById.get(p.id) || { num: "0" + p.priorityRank, name: p.id, metric: "Priority" };
+    const isExp = expandedPriorityId === p.id;
     const actionsHtml = p.howToHelp.map(a => `
       <li>
         <span class="gp-role-tag mono">${a.role}</span>
@@ -936,7 +1008,7 @@ function renderGrowthPathPage() {
     `).join("");
 
     return `
-      <article class="gp-priority-card ${p.featured ? "featured" : ""}">
+      <article class="gp-priority-card ${p.featured ? "featured" : ""} ${isExp ? "is-expanded" : ""}" data-prio="${p.id}">
         <div>
           <div class="gp-card-top">
             <div class="gp-badge-row">
@@ -962,7 +1034,10 @@ function renderGrowthPathPage() {
 
         <div class="gp-card-foot">
           <span class="mono">Focus: Capex · Indigenous IP · Execution Speed</span>
-          <a class="link-btn" href="#/sectors">Explore Global Tech Roadmap →</a>
+          <div class="gp-foot-actions">
+            <button class="idx-btn ${isExp ? "active" : ""}" data-pin="${p.id}" type="button">${isExp ? "Pinned ✓" : "Pin Focus"}</button>
+            <a class="link-btn" href="#/sectors" data-open-tech="${p.id}">Explore Global Tech Roadmap →</a>
+          </div>
         </div>
       </article>
     `;
@@ -982,7 +1057,7 @@ function renderGrowthPathPage() {
         </div>
         <div class="tile-foot">
           <span class="mono">${s.metricLabel || s.metric}</span>
-          <a href="#/sectors" style="color:var(--sky)">Tech Gap →</a>
+          <a href="#/sectors" data-open-tech="${s.id}" style="color:var(--sky)">Tech Gap →</a>
         </div>
       </div>
     `;
@@ -1007,7 +1082,7 @@ function renderGrowthPathPage() {
           <span class="sec-title">Top 5 Urgent Sectors — Funding, Need-of-the-Hour Tech &amp; How You Can Contribute</span>
           <span class="mono" style="font-size:.72rem;color:var(--emerald)">Ranked by Strategic &amp; Capital Urgency</span>
         </div>
-        <div class="gp-hero-grid">${priorityCardsHtml}</div>
+        <div class="gp-hero-grid" id="priorityGrid">${priorityCardsHtml}</div>
       </section>
 
       <section>
@@ -1019,6 +1094,23 @@ function renderGrowthPathPage() {
       </section>
     </div>
   `;
+
+  document.querySelectorAll("[data-pin]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const id = btn.dataset.pin;
+      expandedPriorityId = expandedPriorityId === id ? null : id;
+      renderGrowthPathPage();
+    });
+  });
+
+  document.querySelectorAll("[data-open-tech]").forEach(link => {
+    link.addEventListener("click", () => {
+      selectedGlobalSectorId = link.dataset.openTech || null;
+    });
+  });
+
+  updateScrollGauge();
 }
 
 function renderInvestPage() {
@@ -1117,6 +1209,8 @@ function renderInvestPage() {
       }
     });
   }
+
+  updateScrollGauge();
 }
 
 function render() {
