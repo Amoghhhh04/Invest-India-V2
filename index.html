@@ -236,8 +236,98 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
   display:flex;flex-direction:column;gap:16px;
 }
 .global-copy{font-size:.88rem;line-height:1.58;color:#e2e8f0}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.kicker{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 
-/* India's Growth Path & Ranked Company Rows */
+/* India's Growth Path (#/indias-growth-path) Priority Tiles & All Sectors */
+.gp-hero-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:16px;
+}
+.gp-priority-card{
+  grid-column:span 3;
+  background:linear-gradient(180deg, rgba(23,30,46,.96) 0%, rgba(16,21,32,.98) 100%);
+  border:1px solid rgba(45,212,191,.36);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  transition:border-color .2s var(--ease),transform .2s var(--ease);
+}
+.gp-priority-card:hover{border-color:var(--emerald);transform:translateY(-2px)}
+.gp-priority-card.featured{
+  grid-column:span 6;
+  background:radial-gradient(110% 120% at 100% 0%, rgba(16,185,129,.14) 0%, rgba(16,21,32,.98) 55%);
+  border-color:var(--emerald);
+}
+@media(max-width:980px){
+  .gp-priority-card,.gp-priority-card.featured{grid-column:span 6}
+}
+.gp-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.gp-badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gp-rank-pill{
+  padding:4px 10px;background:var(--emerald);color:var(--bg);
+  font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+}
+.gp-outlay-pill{
+  padding:4px 10px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.08);color:var(--amber);
+  font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.gp-card-title{font-size:clamp(1.25rem,2vw,1.6rem);font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.gp-urgency{font-size:.88rem;line-height:1.55;color:#e2e8f0;margin-top:8px}
+
+.gp-split{
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:14px;
+}
+.gp-priority-card.featured .gp-split{grid-template-columns:1fr 1.45fr}
+@media(max-width:760px){.gp-split,.gp-priority-card.featured .gp-split{grid-template-columns:1fr}}
+
+.gp-gap-box{
+  background:var(--bg);border:1px solid var(--line);padding:15px 16px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.gp-box-lbl{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--amber)}
+.gp-gap-text{font-size:.82rem;line-height:1.5;color:#cbd5e1}
+
+.gp-action-box{
+  background:rgba(10,13,20,.92);border:1px solid rgba(16,185,129,.35);padding:15px 16px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.gp-action-box .gp-box-lbl{color:var(--emerald)}
+.gp-actions{list-style:none;display:flex;flex-direction:column;gap:8px}
+.gp-actions li{font-size:.82rem;line-height:1.45;color:#f1f5f9;display:flex;gap:8px;align-items:flex-start}
+.gp-role-tag{
+  flex-shrink:0;padding:1px 6px;border:1px solid rgba(56,189,248,.4);color:var(--sky);
+  font-size:.62rem;font-weight:800;text-transform:uppercase;margin-top:2px;
+}
+.gp-card-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding-top:12px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted);
+}
+
+.gp-all-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+@media(max-width:980px){.gp-all-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.gp-all-grid{grid-template-columns:1fr}}
+.gp-mini-tile{
+  background:var(--surface);border:1px solid var(--line);padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.gp-mini-tile.is-top5{
+  border-color:rgba(16,185,129,.45);
+  background:linear-gradient(180deg, rgba(16,185,129,.08) 0%, var(--surface) 100%);
+}
+.gp-mini-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gp-mini-badge{font-size:.62rem;font-weight:800;color:var(--emerald);text-transform:uppercase;letter-spacing:.08em}
+
+/* Ranked Company Rows & Controls */
 .page-hero{
   background:var(--surface);border:1px solid var(--line);padding:22px;
   display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;
@@ -646,64 +736,167 @@ function renderSectorsPage() {
 }
 
 function renderGrowthPathPage() {
-  const top10 = sortCompanies(getAllCompaniesWithSector()).slice(0, 10);
+  const top5Priorities = [
+    {
+      id: "semicon",
+      priorityRank: 1,
+      featured: true,
+      outlayTag: "ISM 2.0 ₹1.27L Cr + ₹40,000 Cr ECMS",
+      urgencyReason: "90%+ chip and high-value component import dependence creates a strategic chokepoint across AI data centres, EVs, telecom, and defence—requiring rapid execution in packaging, fabless IP, and ultra-pure materials.",
+      gapSummary: "Cleanroom specialty gases/chemicals, FC-BGA/chiplet OSAT yields, domestic EDA/IP, and fab-ready process engineers.",
+      howToHelp: [
+        { role: "Build", text: "Develop indigenous EDA verification tools, RISC-V / power-IC IP blocks, or automated optical/X-ray inspection software for OSAT lines." },
+        { role: "Supply", text: "Launch B2B ventures supplying ultra-pure solvents, specialty gases, precision substrates, or cleanroom consumables to upcoming fabs." },
+        { role: "Skill / Invest", text: "Upskill in DFT, physical design, or semiconductor process engineering—or back deep-tech fabless & equipment startups." }
+      ]
+    },
+    {
+      id: "renewables-storage",
+      priorityRank: 2,
+      featured: false,
+      outlayTag: "₹14,500 Cr BESS VGF · 92 GWh Target",
+      urgencyReason: "Rapid solar/wind additions face peak-hour curtailment and grid-balancing risk unless upstream wafer/cell manufacturing and utility-scale Battery Energy Storage Systems (BESS) scale immediately.",
+      gapSummary: "Upstream ingot/wafer/TOPCon cell lines, long-duration BESS chemistry/BMS, and grid-forming inverter controls.",
+      howToHelp: [
+        { role: "Build", text: "Create thermal-runaway safety firmware, cell-level BMS analytics, or AI energy-dispatch software for C&I microgrids." },
+        { role: "Operate", text: "Deploy solar-plus-storage EPC, industrial heat-pump decarbonization, or balance-of-plant components (trackers, encapsulants)." },
+        { role: "Capital", text: "Channel patient debt/equity into C&I battery leasing, green hydrogen balance-of-plant, or domestic cell supply chains." }
+      ]
+    },
+    {
+      id: "steel-metals",
+      priorityRank: 3,
+      featured: false,
+      outlayTag: "₹2,814 Cr Critical Mineral Processing + REPM",
+      urgencyReason: "EV motors, grid batteries, wind turbines, and defence alloys rely on refined lithium, nickel, cobalt, and rare-earth permanent magnets where global processing is heavily concentrated.",
+      gapSummary: "Hydrometallurgical refining, sintered rare-earth magnet plants, electrical-grade steel, and low-carbon scrap metallurgy.",
+      howToHelp: [
+        { role: "Build", text: "Engineer sensor-based scrap sorting, hydrometallurgical extraction processes, or AI kiln/furnace energy optimization." },
+        { role: "Supply", text: "Build midstream mineral beneficiation, battery-grade precursor refining, or specialty alloy casting for EV and aero OEMs." },
+        { role: "Partner", text: "Form global off-take/tech JVs or back mineral-recovery R&D bridging lab extraction to commercial pilot plants." }
+      ]
+    },
+    {
+      id: "defence",
+      priorityRank: 4,
+      featured: false,
+      outlayTag: "₹7.85L Cr Defence Budget · ₹2.19L Cr Capex",
+      urgencyReason: "Modern asymmetric warfare demands sovereign autonomy in counter-UAS, electronic warfare, autonomous drones, and aero-engines—where 25% of defence R&D is now open to private industry and startups.",
+      gapSummary: "Indigenous gas-turbine propulsion, GaN/AESA radar modules, swarm autonomy, and ruggedized tactical comms.",
+      howToHelp: [
+        { role: "Build", text: "Solve iDEX / ADITI problem statements in edge-AI target recognition, GNSS-denied navigation, and cognitive electronic warfare." },
+        { role: "Manufacture", text: "Set up AS9100-certified precision machining, composite aerostructures, or ruggedized MIL-STD electronics assembly." },
+        { role: "Collaborate", text: "Partner with DRDO test ranges and DPSUs as a Tier-2/Tier-3 subsystem vendor to compress prototype-to-field cycles." }
+      ]
+    },
+    {
+      id: "capital-goods",
+      priorityRank: 5,
+      featured: false,
+      outlayTag: "₹12.2L Cr Public Capex · 36% Import Gap",
+      urgencyReason: "India still imports over a third of its industrial machinery—meaning every rupee spent on chip fabs, data centres, and factories leaks abroad unless domestic 5-axis CNC, robotics, and grid gear scale.",
+      gapSummary: "High-precision 5-axis spindles/controllers, HVDC transformers, liquid-cooled data-centre gear, and factory robotics.",
+      howToHelp: [
+        { role: "Build", text: "Develop indigenous CNC motion controllers, industrial digital twins, or vision-guided cobots for MSME shop floors." },
+        { role: "Retrofit", text: "Launch industrial IoT & predictive maintenance services that raise OEE and cut power waste in legacy clusters." },
+        { role: "Scale", text: "Manufacture import-substitute precision tooling, ball screws, heavy switchgear, or modular data-centre cooling units." }
+      ]
+    }
+  ];
 
-  const top10Html = top10.map((c, i) => `
-    <article class="rank-row">
-      <div class="rk-box"><span class="rk-n mono">#${i + 1}</span><span class="rk-t">Top 10</span></div>
-      <div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="co-name">${c.name}</span>
-          <span class="ticker mono">${c.ticker}</span>
+  const sectorById = new Map((DB.sectors || []).map(s => [s.id, s]));
+  const priorityMap = new Map(top5Priorities.map(p => [p.id, p]));
+
+  const priorityCardsHtml = top5Priorities.map(p => {
+    const s = sectorById.get(p.id) || { num: "0" + p.priorityRank, name: p.id, metric: "Priority" };
+    const actionsHtml = p.howToHelp.map(a => `
+      <li>
+        <span class="gp-role-tag mono">${a.role}</span>
+        <span>${a.text}</span>
+      </li>
+    `).join("");
+
+    return `
+      <article class="gp-priority-card ${p.featured ? "featured" : ""}">
+        <div>
+          <div class="gp-card-top">
+            <div class="gp-badge-row">
+              <span class="gp-rank-pill mono">PRIORITY #0${p.priorityRank} · SECTOR ${s.num}</span>
+              <span class="gp-outlay-pill mono">${p.outlayTag}</span>
+            </div>
+            <span class="s-badge mono">${s.metric}</span>
+          </div>
+          <h2 class="gp-card-title">${s.name}</h2>
+          <p class="gp-urgency">${p.urgencyReason}</p>
         </div>
-        <div class="co-sub">${c.sectorName} · ${c.role}</div>
-      </div>
-      <div class="metrics-3">
-        <div class="m-cell"><div class="m-v score mono">${(c.perfScore || 0).toFixed(1)}</div><div class="m-l">Perf Score</div></div>
-        <div class="m-cell"><div class="m-v mono">${c.yoyPat || "-"}</div><div class="m-l">PAT YoY</div></div>
-        <div class="m-cell"><div class="m-v mono">${c.yoyRev || "-"}</div><div class="m-l">Rev YoY</div></div>
-      </div>
-      <div>${c.irUrl ? `<a class="link-btn" href="${c.irUrl}" target="_blank" rel="noopener noreferrer">Filings ↗</a>` : ""}</div>
-    </article>
-  `).join("");
 
-  const allSectorsHtml = (DB.sectors || []).map(s => `
-    <div class="sector-item">
-      <div class="sector-btn" style="cursor:default">
-        <div class="s-left">
-          <span class="s-num mono">${s.num}</span>
-          <div>
-            <div class="s-name">${s.name}</div>
-            <div class="s-tag">${s.needTag}</div>
+        <div class="gp-split">
+          <div class="gp-gap-box">
+            <div class="gp-box-lbl">Need-of-the-Hour Tech &amp; Capital Gap</div>
+            <p class="gp-gap-text">${p.gapSummary}</p>
+          </div>
+          <div class="gp-action-box">
+            <div class="gp-box-lbl">How You Can Help Tackle This</div>
+            <ul class="gp-actions">${actionsHtml}</ul>
           </div>
         </div>
-        <span class="s-badge mono">${s.metric}</span>
+
+        <div class="gp-card-foot">
+          <span class="mono">Focus: Capex · Indigenous IP · Execution Speed</span>
+          <a class="link-btn" href="#/sectors">Explore Global Tech Roadmap →</a>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  const allSectorsTilesHtml = (DB.sectors || []).map(s => {
+    const p = priorityMap.get(s.id);
+    return `
+      <div class="gp-mini-tile ${p ? "is-top5" : ""}">
+        <div>
+          <div class="gp-mini-top">
+            <span class="tile-num mono">SECTOR ${s.num}</span>
+            ${p ? `<span class="gp-mini-badge mono">Top 5 Urgent · #0${p.priorityRank}</span>` : `<span class="mono" style="font-size:.66rem;color:var(--muted)">${s.metric}</span>`}
+          </div>
+          <div class="tile-name">${s.name}</div>
+          <p class="tile-desc">${s.needTag}</p>
+        </div>
+        <div class="tile-foot">
+          <span class="mono">${s.metricLabel || s.metric}</span>
+          <a href="#/sectors" style="color:var(--sky)">Tech Gap →</a>
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 
   app.innerHTML = `
     <div class="wrap">
       <div class="page-hero">
         <div>
-          <div class="kicker">NATIONAL PRIORITIES &amp; TOP PERFORMERS</div>
+          <div class="kicker">CRITICAL BOTTLENECKS · FUNDING · ACTIONABLE CONTRIBUTION</div>
           <h1 class="page-title">India's Growth Path</h1>
-          <p class="sub">All 24 sectors and the top 10 companies ranked by performance score.</p>
+          <p class="sub">The top 5 sectors requiring urgent capital, technology leapfrogging, and builder/investor action right now—followed by all 24 sectors.</p>
         </div>
         <div class="kpi-box">
-          <div class="kpi-v mono">TOP 10 / 24</div>
-          <div class="kpi-l">Ranked Leaders &amp; Sectors</div>
+          <div class="kpi-v mono">TOP 5 / 24</div>
+          <div class="kpi-l">Highest-Urgency Focus Areas</div>
         </div>
       </div>
 
       <section>
-        <div class="sec-head"><span class="sec-title">Top 10 Companies by Performance</span></div>
-        <div class="rank-list">${top10Html}</div>
+        <div class="sec-head">
+          <span class="sec-title">Top 5 Urgent Sectors — Funding, Need-of-the-Hour Tech &amp; How You Can Contribute</span>
+          <span class="mono" style="font-size:.72rem;color:var(--emerald)">Ranked by Strategic &amp; Capital Urgency</span>
+        </div>
+        <div class="gp-hero-grid">${priorityCardsHtml}</div>
       </section>
 
       <section>
-        <div class="sec-head"><span class="sec-title">All 24 Sectors</span></div>
-        <div class="sectors-stack">${allSectorsHtml}</div>
+        <div class="sec-head">
+          <span class="sec-title">All 24 Sectors on India's Growth Path</span>
+          <a class="nav-link" href="#/invest">View Ranked Companies →</a>
+        </div>
+        <div class="gp-all-grid">${allSectorsTilesHtml}</div>
       </section>
     </div>
   `;
