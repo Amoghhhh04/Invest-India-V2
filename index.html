@@ -55,6 +55,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 }
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .brand-mark{width:9px;height:9px;background:var(--accent);flex-shrink:0}
+.nav-wrap{position:relative;display:flex;align-items:center}
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nav-link{
   padding:6px 13px;border:1px solid transparent;border-radius:999px;
@@ -152,17 +153,17 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .pillars-lbl{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pillars-grid{
   display:grid;
-  grid-template-columns:repeat(10,minmax(0,1fr));
-  gap:8px;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
   align-items:end;
 }
-@media(max-width:1060px){.pillars-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:560px){.pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pillars-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media(max-width:520px){.pillars-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
 
 .pillar{
   background:var(--bg);
   border:1px solid var(--line);
-  padding:10px 8px;
+  padding:12px 10px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -177,7 +178,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 }
 .pl-top{display:flex;justify-content:space-between;align-items:center;font-size:.66rem;color:var(--muted)}
 .pillar.is-india .pl-top{color:var(--emerald);font-weight:800}
-.pl-bar-stage{height:96px;display:flex;align-items:flex-end;background:rgba(255,255,255,.03);padding:3px}
+.pl-bar-stage{height:96px;display:flex;align-items:flex-end;justify-content:center;background:rgba(255,255,255,.03);padding:3px}
 .pl-bar{
   width:100%;
   background:linear-gradient(180deg, rgba(148,163,184,.72), rgba(148,163,184,.25));
@@ -386,13 +387,34 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   body{padding-top:94px}
   .topbar-in{padding:8px 14px;gap:8px}
   .brand{font-size:.86rem;letter-spacing:.06em}
+  .nav-wrap{width:100%}
+  .nav-wrap::before,.nav-wrap::after{
+    content:"";
+    position:sticky;
+    top:0;
+    bottom:0;
+    width:20px;
+    pointer-events:none;
+    z-index:2;
+    flex-shrink:0;
+  }
+  .nav-wrap::before{
+    position:absolute;
+    left:0;
+    background:linear-gradient(90deg, rgba(10,13,20,.96) 0%, rgba(10,13,20,0) 100%);
+  }
+  .nav-wrap::after{
+    position:absolute;
+    right:0;
+    background:linear-gradient(270deg, rgba(10,13,20,.96) 0%, rgba(10,13,20,0) 100%);
+  }
   .nav{
     width:100%;
     flex-wrap:nowrap;
     overflow-x:auto;
     -webkit-overflow-scrolling:touch;
     scrollbar-width:none;
-    padding-bottom:2px;
+    padding:0 16px 2px;
     gap:5px;
   }
   .nav::-webkit-scrollbar{display:none}
@@ -411,12 +433,14 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   .gauge-cap{text-align:left}
 
   .pillars-wrap{padding-top:16px;gap:10px}
-  .pillars-grid{gap:7px}
-  .pillar{padding:9px 7px;gap:6px}
-  .pl-bar-stage{height:72px}
-  .pl-val{font-size:.76rem}
-  .pl-name{font-size:.68rem}
-  .pl-growth{font-size:.62rem}
+  .pillars-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .pillar{padding:8px 4px;gap:6px}
+  .pl-top{font-size:.58rem}
+  .pl-bar-stage{height:76px;padding:3px 2px}
+  .pl-bar{width:10px;max-width:100%;border-radius:999px}
+  .pl-val{font-size:.68rem;text-align:center}
+  .pl-name{font-size:.62rem;text-align:center}
+  .pl-growth{font-size:.56rem;text-align:center}
 
   .sector-btn{padding:13px 13px;gap:10px;align-items:flex-start}
   .s-left{gap:10px}
@@ -467,7 +491,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#/"><span class="brand-mark"></span><span>INVEST INDIA</span></a>
-    <nav class="nav" id="nav"></nav>
+    <div class="nav-wrap"><nav class="nav" id="nav"></nav></div>
   </div>
 </header>
 <main id="app"></main>
@@ -573,22 +597,24 @@ function getCompaniesForIndex(indexName) {
 }
 
 function renderImfHero() {
-  const list = DB.imf_top_economies || [];
-  const india = list.find(e => e.is_india) || { rank: 6, country: "India", gdp_trillion: 4.06, growth_pct: 7.01 };
+  const allList = DB.imf_top_economies || [];
+  const india = allList.find(e => e.is_india) || { rank: 6, country: "India", gdp_trillion: 4.06, growth_pct: 7.01 };
+  const nonIndia = allList.filter(e => !e.is_india).sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99));
+  const fiveCountries = [...nonIndia.slice(0, 4), india].sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99)).slice(0, 5);
   const isGrowthMode = imfMetricMode === "growth";
 
   const sorted = isGrowthMode
-    ? [...list].sort((a, b) => (Number(b.growth_pct) || 0) - (Number(a.growth_pct) || 0))
-    : list;
+    ? [...fiveCountries].sort((a, b) => (Number(b.growth_pct) || 0) - (Number(a.growth_pct) || 0))
+    : fiveCountries;
 
   const maxVal = Math.max(
     1,
     ...sorted.map(e => Number(isGrowthMode ? e.growth_pct : e.gdp_trillion) || 0)
   );
 
-  const avgGrowth = list.length
-    ? (list.reduce((acc, e) => acc + (Number(e.growth_pct) || 0), 0) / list.length).toFixed(2)
-    : "2.13";
+  const avgGrowth = fiveCountries.length
+    ? (fiveCountries.reduce((acc, e) => acc + (Number(e.growth_pct) || 0), 0) / fiveCountries.length).toFixed(2)
+    : "3.62";
 
   const radius = 38;
   const circ = 2 * Math.PI * radius;
@@ -625,9 +651,9 @@ function renderImfHero() {
       <div class="imf-top">
         <div class="imf-lead">
           <div>
-            <div class="imf-eyebrow">IMF WORLD ECONOMIC OUTLOOK · TOP 10 ECONOMIES</div>
+            <div class="imf-eyebrow">IMF WORLD ECONOMIC OUTLOOK · 5 KEY ECONOMIES</div>
             <h1 class="imf-display">Global Scale.<br/><em>Indian Pace.</em></h1>
-            <p class="imf-deck">Nominal GDP hierarchy across the top 10 IMF economies compared with real expansion speed — ${DB.updated_at}.</p>
+            <p class="imf-deck">Nominal GDP hierarchy across 5 key IMF economies compared with real expansion speed — ${DB.updated_at}.</p>
           </div>
           <div class="mode-switch" id="imfModeSwitch">
             <button class="mode-btn ${!isGrowthMode ? "active" : ""}" data-mode="gdp" type="button">Nominal GDP ($T)</button>
@@ -639,7 +665,7 @@ function renderImfHero() {
           <div>
             <div class="plate-tag">India Benchmark · Rank #${india.rank}</div>
             <div class="plate-big mono" style="color:var(--emerald)">$${Number(india.gdp_trillion).toFixed(2)}T</div>
-            <div class="plate-sub">Nominal GDP · Fastest in Top 10 at ${Number(india.growth_pct).toFixed(2)}%</div>
+            <div class="plate-sub">Nominal GDP · Fastest in Peer Set at ${Number(india.growth_pct).toFixed(2)}%</div>
             <div class="plate-stats">
               <div>
                 <div class="ps-v mono" style="color:var(--accent)">+${Number(india.growth_pct).toFixed(2)}%</div>
@@ -647,7 +673,7 @@ function renderImfHero() {
               </div>
               <div>
                 <div class="ps-v mono" style="color:var(--amber)">${avgGrowth}%</div>
-                <div class="ps-l">Top-10 Avg Growth</div>
+                <div class="ps-l">5-Country Avg Growth</div>
               </div>
             </div>
           </div>
@@ -671,7 +697,7 @@ function renderImfHero() {
 
       <div class="pillars-wrap">
         <div class="pillars-meta">
-          <span class="pillars-lbl">${isGrowthMode ? "Top 10 Sorted by Real GDP Growth (%)" : "Top 10 Sorted by Nominal GDP ($ Trillion)"}</span>
+          <span class="pillars-lbl">${isGrowthMode ? "5 Economies Sorted by Real GDP Growth (%)" : "5 Economies Sorted by Nominal GDP ($ Trillion)"}</span>
           <span class="pillars-lbl mono" style="color:var(--emerald)">India Highlighted</span>
         </div>
         <div class="pillars-grid">${pillarsHtml}</div>
