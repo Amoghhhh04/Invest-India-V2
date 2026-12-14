@@ -108,7 +108,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   display:flex;flex-direction:column;gap:28px;
 }
 
-/* 3/4-Page Frameless Hero Landing */
+/* 3/4-Page Frameless Hero Landing (Stacked Left-Aligned) */
 .imf-hero{
   position:relative;
   min-height:75svh;
@@ -118,47 +118,54 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   justify-content:space-between;
   gap:28px;
 }
-.imf-top{
-  display:grid;
-  grid-template-columns:.78fr 1.45fr;
-  gap:36px;
-  align-items:center;
+.imf-stage{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:22px;
   flex:1;
+  width:100%;
+  max-width:1080px;
 }
-@media(max-width:1024px){
+@media(max-width:960px){
   .imf-hero{min-height:auto}
-  .imf-top{grid-template-columns:1fr;gap:24px}
 }
 
 .imf-lead{
   background:transparent;
   border:0;
   border-radius:0;
-  padding:6px 0;
+  padding:0;
   display:flex;
   flex-direction:column;
-  justify-content:center;
-  gap:18px;
-  box-shadow:none;
+  align-items:flex-start;
+  gap:6px;
+  text-align:left;
 }
 
 .imf-eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  font-size:.66rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);
+  font-size:.64rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);
 }
-.imf-eyebrow::before{content:"";width:20px;height:1px;background:var(--accent);flex-shrink:0}
+.imf-eyebrow::before{content:"";width:18px;height:1px;background:var(--accent);flex-shrink:0}
 .imf-display{
-  font-size:clamp(1.65rem,2.6vw,2.3rem);
+  font-size:clamp(1.35rem,2vw,1.75rem);
   font-weight:800;
-  line-height:1.08;
-  letter-spacing:-.03em;
-  margin-top:8px;
+  line-height:1.1;
+  letter-spacing:-.025em;
   color:var(--ink);
 }
-.imf-deck{font-size:.86rem;line-height:1.55;color:#94a3b8;max-width:38ch;margin-top:10px}
+
+.hero-controls-bar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
 
 .mode-switch{
-  display:inline-flex;align-self:flex-start;
+  display:inline-flex;
   background:rgba(13,18,28,.95);border:1px solid rgba(148,163,184,.24);padding:4px;border-radius:999px;
   box-shadow:0 10px 26px rgba(0,0,0,.38);
 }
@@ -175,31 +182,29 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 }
 .imf-ext-pill{
   display:inline-flex;align-items:center;gap:6px;
-  padding:6px 11px;border-radius:8px;
+  padding:7px 12px;border-radius:999px;
   background:rgba(14,20,32,.85);border:1px solid var(--line);
-  font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;
   transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease);
 }
 .imf-ext-pill:hover{border-color:var(--emerald);color:var(--emerald);background:rgba(16,185,129,.08)}
 
-/* Prominent Frameless Benchmark Graphic */
+/* Prominent Left-Center Frameless Benchmark Graphic */
 .india-benchmark{
+  width:100%;
   background:transparent;
   border:0;
   border-left:2px solid rgba(16,185,129,.55);
   border-radius:0;
-  padding:12px 0 12px 36px;
+  padding:8px 0 8px 28px;
   display:grid;
   grid-template-columns:1fr auto;
-  gap:32px;
+  gap:36px;
   align-items:center;
   box-shadow:none;
 }
-@media(max-width:1024px){
-  .india-benchmark{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
-}
-@media(max-width:580px){
-  .india-benchmark{grid-template-columns:1fr;gap:18px}
+@media(max-width:680px){
+  .india-benchmark{grid-template-columns:1fr;gap:18px;padding-left:18px}
 }
 .bench-header-row{
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
@@ -221,8 +226,8 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 
 .plate-big-btn{
   display:block;text-align:left;
-  font-size:clamp(4.2rem,7.8vw,6.8rem);
-  font-weight:800;line-height:.95;letter-spacing:-.045em;
+  font-size:clamp(4.4rem,8.4vw,7.2rem);
+  font-weight:800;line-height:.94;letter-spacing:-.045em;
   margin:12px 0 10px;
   transition:transform .22s var(--ease),filter .22s var(--ease);
 }
@@ -542,12 +547,11 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 
   .wrap{padding:14px 14px 56px;gap:18px}
   .imf-hero{padding:6px 0;gap:18px}
-  .imf-lead{padding:4px 2px;gap:14px}
-  .imf-deck{font-size:.82rem;line-height:1.5;margin-top:8px}
+  .imf-stage{gap:16px}
   .mode-switch{width:100%}
   .mode-btn{flex:1;padding:9px 10px;font-size:.66rem;text-align:center}
 
-  .india-benchmark{padding:18px 0 0;gap:14px}
+  .india-benchmark{padding:12px 0 12px 14px;gap:14px}
   .gauge-col{align-items:flex-start;width:100%}
   .gauge-btn{flex-direction:row;justify-content:flex-start;gap:12px;padding-top:10px;border-top:1px solid var(--line);width:100%}
   .gauge-btn svg{width:84px;height:84px;flex-shrink:0}
@@ -867,21 +871,10 @@ function renderImfHero() {
 
   return `
     <section class="imf-hero" id="imfHero">
-      <div class="imf-top">
+      <div class="imf-stage">
         <div class="imf-lead">
-          <div>
-            <div class="imf-eyebrow">IMF WORLD ECONOMIC OUTLOOK</div>
-            <h1 class="imf-display">Invest India</h1>
-            <p class="imf-deck">Nominal GDP hierarchy across 5 key IMF economies compared with real expansion speed — ${DB.updated_at}.</p>
-          </div>
-          <div class="mode-switch" id="imfModeSwitch">
-            <button class="mode-btn ${!isGrowthMode ? "active" : ""}" data-mode="gdp" type="button">Nominal GDP ($T)</button>
-            <button class="mode-btn ${isGrowthMode ? "active" : ""}" data-mode="growth" type="button">Growth Pace (%)</button>
-          </div>
-          <div class="imf-source-links">
-            <a class="imf-ext-pill mono" href="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/IND" target="_blank" rel="noopener noreferrer">IMF India Growth Data ↗</a>
-            <a class="imf-ext-pill mono" href="https://www.imf.org/en/Countries/IND" target="_blank" rel="noopener noreferrer">IMF Country Brief ↗</a>
-          </div>
+          <div class="imf-eyebrow">IMF WORLD ECONOMIC OUTLOOK · ${DB.updated_at}</div>
+          <h1 class="imf-display">Invest India</h1>
         </div>
 
         <div class="india-benchmark">
@@ -917,20 +910,31 @@ function renderImfHero() {
 
           <div class="gauge-col">
             <button class="gauge-btn" id="cycleScaleBtn" type="button" title="Click to cycle gauge scale (10% / 8% / 6%)">
-              <svg width="132" height="132" viewBox="0 0 132 132" aria-label="Growth Velocity Gauge">
-                <circle cx="66" cy="66" r="${radius}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9" />
+              <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Growth Velocity Gauge">
+                <circle cx="68" cy="68" r="${radius}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9" />
                 <circle
                   class="ring-progress"
-                  cx="66" cy="66" r="${radius}" fill="none"
+                  cx="68" cy="68" r="${radius}" fill="none"
                   stroke="${isIndiaSelected ? "#10b981" : "#38bdf8"}" stroke-width="9" stroke-linecap="round"
                   stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}"
-                  transform="rotate(-90 66 66)"
+                  transform="rotate(-90 68 68)"
                 />
-                <text x="66" y="62" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800" font-family="monospace">${activeGrowthNum.toFixed(1)}%</text>
-                <text x="66" y="79" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">GROWTH</text>
+                <text x="68" y="64" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800" font-family="monospace">${activeGrowthNum.toFixed(1)}%</text>
+                <text x="68" y="81" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">GROWTH</text>
               </svg>
               <div class="gauge-cap mono">VS ${gaugeScaleTarget}% SCALE ↻</div>
             </button>
+          </div>
+        </div>
+
+        <div class="hero-controls-bar">
+          <div class="mode-switch" id="imfModeSwitch">
+            <button class="mode-btn ${!isGrowthMode ? "active" : ""}" data-mode="gdp" type="button">Nominal GDP ($T)</button>
+            <button class="mode-btn ${isGrowthMode ? "active" : ""}" data-mode="growth" type="button">Growth Pace (%)</button>
+          </div>
+          <div class="imf-source-links">
+            <a class="imf-ext-pill mono" href="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/IND" target="_blank" rel="noopener noreferrer">IMF India Growth Data ↗</a>
+            <a class="imf-ext-pill mono" href="https://www.imf.org/en/Countries/IND" target="_blank" rel="noopener noreferrer">IMF Country Brief ↗</a>
           </div>
         </div>
       </div>
