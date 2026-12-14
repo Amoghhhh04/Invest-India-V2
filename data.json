@@ -1,194 +1,76 @@
 {
   "site_title": "INVEST INDIA",
-  "updated_at": "DEC 2026",
-  "daily_metric_rotations": [
-    {
-      "dayKey": "MON",
-      "metricName": "Real GDP Growth Pace",
-      "unit": "% YoY",
-      "india": 7.5,
-      "world": 3.2,
-      "peers": [
-        { "label": "India", "value": 7.5, "highlight": true },
-        { "label": "Vietnam", "value": 6.4 },
-        { "label": "Indonesia", "value": 5.0 },
-        { "label": "World Avg", "value": 3.2 },
-        { "label": "US", "value": 2.4 }
-      ],
-      "takeaway": "India leads major economies in headline growth momentum."
-    },
-    {
-      "dayKey": "TUE",
-      "metricName": "Manufacturing Output Expansion",
-      "unit": "% YoY",
-      "india": 9.3,
-      "world": 2.8,
-      "peers": [
-        { "label": "India", "value": 9.3, "highlight": true },
-        { "label": "Vietnam", "value": 7.1 },
-        { "label": "South Korea", "value": 3.9 },
-        { "label": "World Avg", "value": 2.8 },
-        { "label": "Germany", "value": -0.6 }
-      ],
-      "takeaway": "Industrial incentives and domestic demand lift factory output above global pace."
-    },
-    {
-      "dayKey": "WED",
-      "metricName": "Gross Fixed Capital Formation (Capex)",
-      "unit": "% YoY",
-      "india": 11.9,
-      "world": 3.5,
-      "peers": [
-        { "label": "India", "value": 11.9, "highlight": true },
-        { "label": "Indonesia", "value": 5.4 },
-        { "label": "World Avg", "value": 3.5 },
-        { "label": "US", "value": 3.1 },
-        { "label": "Japan", "value": 1.2 }
-      ],
-      "takeaway": "Infrastructure and private capex drive investment growth ahead of global peers."
-    },
-    {
-      "dayKey": "THU",
-      "metricName": "Digital Public Payments Volume Share",
-      "unit": "Index (0-100)",
-      "india": 92.0,
-      "world": 58.0,
-      "peers": [
-        { "label": "India", "value": 92.0, "highlight": true },
-        { "label": "Brazil", "value": 76.0 },
-        { "label": "World Avg", "value": 58.0 },
-        { "label": "UK", "value": 64.0 },
-        { "label": "US", "value": 52.0 }
-      ],
-      "takeaway": "Real-time digital payment rails put India ahead of global benchmarks."
-    },
-    {
-      "dayKey": "FRI",
-      "metricName": "Renewable Capacity Addition Momentum",
-      "unit": "Scale Index",
-      "india": 84.0,
-      "world": 62.0,
-      "peers": [
-        { "label": "India", "value": 84.0, "highlight": true },
-        { "label": "US", "value": 71.0 },
-        { "label": "World Avg", "value": 62.0 },
-        { "label": "Brazil", "value": 59.0 },
-        { "label": "Japan", "value": 45.0 }
-      ],
-      "takeaway": "Clean energy and grid buildout outpace global averages while storage scales up."
-    },
-    {
-      "dayKey": "SAT",
-      "metricName": "Working-Age Demographic Share",
-      "unit": "% of Pop",
-      "india": 65.2,
-      "world": 64.8,
-      "peers": [
-        { "label": "India", "value": 65.2, "highlight": true },
-        { "label": "Vietnam", "value": 68.1 },
-        { "label": "World Avg", "value": 64.8 },
-        { "label": "US", "value": 64.4 },
-        { "label": "Japan", "value": 58.5 }
-      ],
-      "takeaway": "Working-age demographics support long-term labor supply and consumption."
-    },
-    {
-      "dayKey": "SUN",
-      "metricName": "Manufacturing Share of GDP",
-      "unit": "% of GDP",
-      "india": 17.0,
-      "world": 16.0,
-      "peers": [
-        { "label": "South Korea", "value": 25.4 },
-        { "label": "India (Now)", "value": 17.0, "highlight": true },
-        { "label": "India (Goal)", "value": 25.0 },
-        { "label": "World Avg", "value": 16.0 },
-        { "label": "US", "value": 10.2 }
-      ],
-      "takeaway": "India sits around the world average (~17%) with room toward its 25% target."
-    }
+  "updated_at": "DEC 2026 · IMF OCT 2026 WEO",
+  "imf_top_economies": [
+    { "rank": 1, "country": "United States", "gdp_trillion": 32.64, "growth_pct": 2.33, "is_india": false },
+    { "rank": 2, "country": "China", "gdp_trillion": 21.55, "growth_pct": 4.47, "is_india": false },
+    { "rank": 3, "country": "Germany", "gdp_trillion": 5.47, "growth_pct": 1.32, "is_india": false },
+    { "rank": 4, "country": "Japan", "gdp_trillion": 4.34, "growth_pct": 0.75, "is_india": false },
+    { "rank": 5, "country": "United Kingdom", "gdp_trillion": 4.27, "growth_pct": 1.27, "is_india": false },
+    { "rank": 6, "country": "India", "gdp_trillion": 4.06, "growth_pct": 7.01, "is_india": true },
+    { "rank": 7, "country": "France", "gdp_trillion": 3.55, "growth_pct": 0.41, "is_india": false },
+    { "rank": 8, "country": "Russia", "gdp_trillion": 2.86, "growth_pct": 0.87, "is_india": false },
+    { "rank": 9, "country": "Italy", "gdp_trillion": 2.70, "growth_pct": 0.78, "is_india": false },
+    { "rank": 10, "country": "Brazil", "gdp_trillion": 2.65, "growth_pct": 2.18, "is_india": false }
   ],
-  "india_needs": [
-    {
-      "id": "manufacturing-gva",
-      "metric": "25% OF GDP",
-      "current": "~17% Today -> Long-Term Industrial Target",
-      "title": "Industrial & Manufacturing Scale",
-      "urgency": "CRITICAL PRIORITY",
-      "summary": "Scaling domestic manufacturing value-added, component localization, and MSME productivity.",
-      "capital_need": "Industrial capex, domestic supply chains, and precision manufacturing.",
-      "linked_sectors": ["semicon", "electronics", "capital-goods", "auto", "steel-metals"]
-    },
-    {
-      "id": "grid-energy-transition",
-      "metric": "GRID + CLEAN ENERGY",
-      "current": "Transmission, Storage & Upstream Supply",
-      "title": "Clean Energy & Grid Reliability",
-      "urgency": "HIGH PRIORITY",
-      "summary": "Expanding renewable capacity, transmission corridors, and battery storage for peak demand.",
-      "capital_need": "Grid substations, storage systems, and solar/energy supply chains.",
-      "linked_sectors": ["energy-grid", "renewables-storage", "oil-gas-transition"]
-    },
-    {
-      "id": "logistics-infra",
-      "metric": "LOWER LOGISTICS COST",
-      "current": "Rail, Ports, Roads & Warehousing",
-      "title": "Multimodal Freight & Infra",
-      "urgency": "HIGH PRIORITY",
-      "summary": "Reducing freight cost share via dedicated rail corridors, port turnaround, expressways, and warehousing.",
-      "capital_need": "Freight terminals, port capacity, and urban/highway infrastructure.",
-      "linked_sectors": ["rail-logistics", "roads-infra", "real-estate-reits"]
-    },
-    {
-      "id": "deep-tech-digital",
-      "metric": "AI + CHIP + SPACE",
-      "current": "Compute, Packaging, Telecom & Orbit",
-      "title": "Semiconductors, AI & Space",
-      "urgency": "STRATEGIC PRIORITY",
-      "summary": "Building chip design/packaging capabilities, enterprise AI adoption, telecom infra, and space ecosystems.",
-      "capital_need": "High-capex tech infrastructure, R&D, and specialized engineering talent.",
-      "linked_sectors": ["semicon", "telecom-digital", "it-ai", "aviation-space"]
-    },
-    {
-      "id": "credit-capital-markets",
-      "metric": "LONG-TENOR CAPEX",
-      "current": "Banks, NBFCs & Capital Markets",
-      "title": "Domestic Capital & Credit Depth",
-      "urgency": "CORE ENABLER",
-      "summary": "Channeling savings and capital markets into project finance and business expansion.",
-      "capital_need": "Strong bank balance sheets, corporate credit, and market depth.",
-      "linked_sectors": ["banking-finance", "real-estate-reits"]
-    },
-    {
-      "id": "human-capital-agri",
-      "metric": "SKILLS + FARM VALUE",
-      "current": "Healthcare, Skilling & Agri Value",
-      "title": "Productivity, Health & Agri Value",
-      "urgency": "FOUNDATIONAL",
-      "summary": "Strengthening workforce skills, healthcare access, cold chain, and food processing.",
-      "capital_need": "Skilling programs, care delivery, and post-harvest/processing infrastructure.",
-      "linked_sectors": ["agri-food", "fmcg-consumer", "pharma-biotech", "healthcare-education", "textiles-apparel", "chemicals", "water-waste-circular"]
-    }
+  "indices": [
+    "NIFTY 50",
+    "NIFTY NEXT 50",
+    "NIFTY 100",
+    "NIFTY BANK",
+    "NIFTY PRIVATE BANK",
+    "NIFTY PSU BANK",
+    "NIFTY FINANCIAL SERVICES",
+    "NIFTY IT",
+    "NIFTY AUTO",
+    "NIFTY PHARMA",
+    "NIFTY HEALTHCARE",
+    "NIFTY FMCG",
+    "NIFTY METAL",
+    "NIFTY REALTY",
+    "NIFTY ENERGY",
+    "NIFTY INFRA",
+    "NIFTY INDIA DEFENCE",
+    "NIFTY INDIA MANUFACTURING"
   ],
-  "indices": ["NIFTY 50", "NIFTY BANK", "NIFTY IT", "NIFTY INDIA DEFENCE"],
   "sectors": [
     {
       "id": "semicon",
       "num": "01",
       "name": "Semiconductors & OSAT",
       "metric": "Chip & OSAT",
-      "metricLabel": "Packaging & Design",
-      "needTag": "Domestic chip packaging, design talent, and specialty inputs.",
-      "companies": []
+      "metricLabel": "Packaging & Silicon",
+      "needTag": "Domestic OSAT/packaging, fabless design IP, and ultra-pure chemicals/gases.",
+      "new_business_top3": [
+        "Turnkey OSAT testing, burn-in, and flip-chip/fan-out packaging services for auto & industrial chips",
+        "Specialty electronic chemicals, ultra-high-purity gases, and wafer-handling consumables",
+        "ASIC verification, DFT, and power-management IC design houses targeting global fabless clients"
+      ],
+      "global_tech_detail": "To compete globally beyond front-end subsidies, India needs advanced packaging (FC-BGA, chiplets, SiP), automated metrology and reliability labs,EDA/verification depth, and localized cleanroom chemical/gas supply chains that meet international yield and contamination standards.",
+      "companies": [
+        { "name": "Tata Elxsi", "ticker": "TATAELXSI", "role": "Embedded & Silicon Design Services", "indices": ["NIFTY IT", "NIFTY INDIA MANUFACTURING"], "perfScore": 89.4, "yoyPat": "+9.2%", "yoyRev": "+11.4%", "irUrl": "https://www.tataelxsi.com/investors" },
+        { "name": "CG Power & Industrial Solutions", "ticker": "CGPOWER", "role": "Power & OSAT Packaging Initiative", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 91.8, "yoyPat": "+21.0%", "yoyRev": "+18.6%", "irUrl": "https://www.cgglobal.com/investors" },
+        { "name": "Kaynes Technology India", "ticker": "KAYNES", "role": "EMS & OSAT Execution", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 90.6, "yoyPat": "+34.5%", "yoyRev": "+38.2%", "irUrl": "https://www.kaynestechnology.co.in/investor-relations" }
+      ]
     },
     {
       "id": "electronics",
       "num": "02",
       "name": "Electronics & EMS",
       "metric": "EMS & Parts",
-      "metricLabel": "Localization Push",
-      "needTag": "Moving up the value chain into PCBs, sub-assemblies, and components.",
-      "companies": []
+      "metricLabel": "Component Depth",
+      "needTag": "High-value PCBs, display/camera sub-assemblies, and precision enclosures.",
+      "new_business_top3": [
+        "Multi-layer HDI/rigid-flex PCB fabrication and precision injection/die-cast enclosures",
+        "Camera modules, display sub-assemblies, and wire-harness localization for OEMs",
+        "Automated SMT line integration, X-ray inspection, and circular e-waste recovery"
+      ],
+      "global_tech_detail": "Global scale in electronics requires moving from box-build assembly to high-margin sub-assemblies and bare components—adopting automated high-speed SMT/AOI lines, precision tooling, supply-chain traceability, and global ESG/RoHS compliance.",
+      "companies": [
+        { "name": "Dixon Technologies", "ticker": "DIXON", "role": "Electronics Manufacturing Services", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY INDIA MANUFACTURING"], "perfScore": 94.1, "yoyPat": "+42.0%", "yoyRev": "+48.5%", "irUrl": "https://dixoninfo.com/investors" },
+        { "name": "Amber Enterprises", "ticker": "AMBER", "role": "HVAC & Electronics Components", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 88.9, "yoyPat": "+26.4%", "yoyRev": "+22.1%", "irUrl": "https://www.ambergroupindia.com/investors" },
+        { "name": "Syrma SGS Technology", "ticker": "SYRMA", "role": "Box-Build & PCBA Engineering", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 87.6, "yoyPat": "+18.3%", "yoyRev": "+24.0%", "irUrl": "https://www.syrmasgs.com/investor-relations" }
+      ]
     },
     {
       "id": "capital-goods",
@@ -196,19 +78,17 @@
       "name": "Capital Goods & Industrial Machinery",
       "metric": "Capex Cycle",
       "metricLabel": "Plant & Grid Gear",
-      "needTag": "Industrial machinery, electrical equipment, and automation.",
+      "needTag": "5-axis CNC/machine tools, heavy transformers/switchgear, and factory robotics.",
+      "new_business_top3": [
+        "5-axis CNC machining centers, precision ball screws, and industrial servo drives",
+        "Grid-scale transformers, GIS switchgear, and industrial heat-recovery systems",
+        "Turnkey PLC/SCADA retrofits and predictive maintenance sensors for mid-size factories"
+      ],
+      "global_tech_detail": "Competing with German, Japanese, and Chinese machinery makers requires tight spindle/motion tolerances, digital twin commissioning, thermal/electrical type-testing capability, and global field-service networks.",
       "companies": [
-        {
-          "name": "Larsen & Toubro",
-          "ticker": "LT",
-          "role": "EPC, Infra & Industrial Engineering",
-          "indices": ["NIFTY 50"],
-          "irUrl": "https://www.larsentoubro.com/corporate/investors/",
-          "perfScore": 91.2,
-          "yoyPat": "+15.4%",
-          "yoyRev": "+16.8%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "Larsen & Toubro", "ticker": "LT", "role": "EPC, Heavy Engineering & Projects", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY INFRA", "NIFTY INDIA MANUFACTURING"], "perfScore": 93.8, "yoyPat": "+15.4%", "yoyRev": "+16.8%", "irUrl": "https://www.larsentoubro.com/corporate/investors/" },
+        { "name": "Siemens India", "ticker": "SIEMENS", "role": "Grid, Automation & Mobility Systems", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY INDIA MANUFACTURING"], "perfScore": 92.2, "yoyPat": "+19.8%", "yoyRev": "+14.5%", "irUrl": "https://www.siemens.com/in/en/company/investor-relations.html" },
+        { "name": "ABB India", "ticker": "ABB", "role": "Electrification & Robotics Automation", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY INDIA MANUFACTURING"], "perfScore": 91.7, "yoyPat": "+23.1%", "yoyRev": "+15.2%", "irUrl": "https://new.abb.com/indian-subcontinent/investors" }
       ]
     },
     {
@@ -216,52 +96,37 @@
       "num": "04",
       "name": "Defence & Aerospace Manufacturing",
       "metric": "Indigenisation",
-      "metricLabel": "Systems & Platforms",
-      "needTag": "Domestic defence electronics, radars, aerospace systems, and MRO.",
+      "metricLabel": "Systems & Aero",
+      "needTag": "Counter-UAS/autonomous systems, aero-subsystems, and energetics/propellants.",
+      "new_business_top3": [
+        "Autonomous ISR/loitering drones, counter-drone RF/EO-IR sensors, and mission software",
+        "Aircraft aerostructures, wire harnesses, and composite/titanium machined parts",
+        "Indigenous propulsion/energetics materials and ruggedized tactical communications"
+      ],
+      "global_tech_detail": "Global defence and aerospace export competitiveness demands AS9100/CEMILAC quality discipline, GaN/AESA radar and EW subsystems, autonomous swarm/edge AI avionics, and scalable non-commoditized munitions and aero-structures.",
       "companies": [
-        {
-          "name": "Bharat Electronics",
-          "ticker": "BEL",
-          "role": "Defence Electronics & Radars",
-          "indices": ["NIFTY 50", "NIFTY INDIA DEFENCE"],
-          "irUrl": "https://bel-india.in/investors/",
-          "perfScore": 93.4,
-          "yoyPat": "+22.1%",
-          "yoyRev": "+18.5%",
-          "mcap": "Sample M-Cap"
-        },
-        {
-          "name": "Hindustan Aeronautics",
-          "ticker": "HAL",
-          "role": "Aircraft, Helicopters & Aero Engines",
-          "indices": ["NIFTY INDIA DEFENCE"],
-          "irUrl": "https://hal-india.co.in/Investor_Relations/M__173",
-          "perfScore": 90.8,
-          "yoyPat": "+17.2%",
-          "yoyRev": "+14.9%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "Bharat Electronics", "ticker": "BEL", "role": "Defence Radars, EW & Avionics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY INDIA DEFENCE", "NIFTY INDIA MANUFACTURING"], "perfScore": 95.1, "yoyPat": "+22.1%", "yoyRev": "+18.5%", "irUrl": "https://bel-india.in/investors/" },
+        { "name": "Hindustan Aeronautics", "ticker": "HAL", "role": "Aircraft, Helicopters & Engines", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY INDIA DEFENCE", "NIFTY INDIA MANUFACTURING"], "perfScore": 93.5, "yoyPat": "+17.2%", "yoyRev": "+14.9%", "irUrl": "https://hal-india.co.in/Investor_Relations/M__173" },
+        { "name": "Solar Industries India", "ticker": "SOLARINDS", "role": "Explosives, Munitions & Drones", "indices": ["NIFTY INDIA DEFENCE", "NIFTY INDIA MANUFACTURING"], "perfScore": 92.6, "yoyPat": "+27.4%", "yoyRev": "+21.0%", "irUrl": "https://www.solargroup.com/investor-relations" }
       ]
     },
     {
       "id": "energy-grid",
       "num": "05",
       "name": "Power, Grid & Transmission",
-      "metric": "Grid & Power",
-      "metricLabel": "Transmission & Load",
-      "needTag": "Upgrading transmission lines, substations, and grid reliability.",
+      "metric": "Grid & Load",
+      "metricLabel": "HVDC & Substations",
+      "needTag": "High-voltage transmission corridors, smart substations, and peak-load balancing.",
+      "new_business_top3": [
+        "Grid-forming inverters, FACTS/STATCOM power electronics, and substation monitoring",
+        "AI-based load forecasting, feeder automation, and commercial/industrial microgrids",
+        "High-ampacity reconductoring conductors and smart metering/grid-analytics platforms"
+      ],
+      "global_tech_detail": "Modernizing power grids at global scale requires HVDC/high-voltage power electronics, real-time synchrophasor/SCADA telemetry, automated fault isolation, and seamless integration of intermittent renewables without grid instability.",
       "companies": [
-        {
-          "name": "Power Grid Corporation",
-          "ticker": "POWERGRID",
-          "role": "Inter-State Power Transmission",
-          "indices": ["NIFTY 50"],
-          "irUrl": "https://www.powergrid.in/en/investors",
-          "perfScore": 88.5,
-          "yoyPat": "+11.2%",
-          "yoyRev": "+9.6%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "Power Grid Corporation", "ticker": "POWERGRID", "role": "Inter-State Transmission Backbone", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY ENERGY", "NIFTY INFRA"], "perfScore": 90.4, "yoyPat": "+11.2%", "yoyRev": "+9.6%", "irUrl": "https://www.powergrid.in/en/investors" },
+        { "name": "NTPC", "ticker": "NTPC", "role": "Base-Load & Renewable Generation", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY ENERGY"], "perfScore": 90.1, "yoyPat": "+12.8%", "yoyRev": "+10.4%", "irUrl": "https://ntpc.co.in/investors" },
+        { "name": "Tata Power", "ticker": "TATAPOWER", "role": "Generation, Distribution & EV Grid", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY ENERGY"], "perfScore": 88.7, "yoyPat": "+14.9%", "yoyRev": "+12.1%", "irUrl": "https://www.tatapower.com/investor-relations" }
       ]
     },
     {
@@ -269,101 +134,94 @@
       "num": "06",
       "name": "Solar, Green Energy & Storage",
       "metric": "Clean + BESS",
-      "metricLabel": "Renewables & Storage",
-      "needTag": "Solar/renewable capacity and utility-scale energy storage.",
-      "companies": []
+      "metricLabel": "Cells, Wafers & Storage",
+      "needTag": "Upstream solar ingots/wafers/cells, utility BESS, and green fuels.",
+      "new_business_top3": [
+        "Utility & C&I Battery Energy Storage Systems (BESS) with thermal/BMS safety software",
+        "Solar glass, EVA/POE encapsulants, backsheets, and tracker control systems",
+        "Green hydrogen electrolyzer balance-of-plant and industrial steam/heat decarbonization"
+      ],
+      "global_tech_detail": "Competing globally in clean energy requires backward integration into wafers, high-efficiency cells (TOPCon/HJT), long-duration storage chemistry/BMS, and bankable LCOE/cycle-life performance.",
+      "companies": [
+        { "name": "Waaree Energies", "ticker": "WAAREEENER", "role": "Solar Modules & Backward Integration", "indices": ["NIFTY INDIA MANUFACTURING", "NIFTY ENERGY"], "perfScore": 91.5, "yoyPat": "+31.0%", "yoyRev": "+29.4%", "irUrl": "https://www.waaree.com/investor-relations" },
+        { "name": "Adani Green Energy", "ticker": "ADANIGREEN", "role": "Utility Solar, Wind & Hybrid", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY ENERGY"], "perfScore": 87.9, "yoyPat": "+19.5%", "yoyRev": "+22.0%", "irUrl": "https://www.adanigreenenergy.com/investors" },
+        { "name": "Suzlon Energy", "ticker": "SUZLON", "role": "Wind Turbines & EPC", "indices": ["NIFTY ENERGY"], "perfScore": 88.2, "yoyPat": "+25.0%", "yoyRev": "+27.3%", "irUrl": "https://www.suzlon.com/investors" }
+      ]
     },
     {
       "id": "rail-logistics",
       "num": "07",
       "name": "Railways, Ports & Logistics",
       "metric": "Freight Flow",
-      "metricLabel": "Corridors & Ports",
-      "needTag": "Lowering logistics costs via rail, ports, and multimodal hubs.",
-      "companies": []
+      "metricLabel": "Corridors & Turnaround",
+      "needTag": "Port automation, multimodal container/cold hubs, and digital freight visibility.",
+      "new_business_top3": [
+        "Automated port yard/gate telemetry, customs/EXIM workflow automation, and bonded hubs",
+        "Wagon/rolling-stock components, rail signaling/safety systems, and container leasing",
+        "Middle-mile fleet route optimization, load consolidation, and palletized warehousing"
+      ],
+      "global_tech_detail": "Lowering logistics costs to global norms depends on port crane/yard automation, rail-to-port intermodal terminals, real-time IoT cargo tracking, and predictive asset health across fleets.",
+      "companies": [
+        { "name": "Adani Ports & SEZ", "ticker": "ADANIPORTS", "role": "Ports & Integrated Logistics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY INFRA"], "perfScore": 92.4, "yoyPat": "+20.5%", "yoyRev": "+16.7%", "irUrl": "https://www.adaniports.com/Investors" },
+        { "name": "Container Corp of India", "ticker": "CONCOR", "role": "Rail Container Logistics", "indices": ["NIFTY INFRA"], "perfScore": 86.8, "yoyPat": "+8.9%", "yoyRev": "+7.5%", "irUrl": "https://www.concorindia.co.in/investors.aspx" },
+        { "name": "Blue Dart Express", "ticker": "BLUEDART", "role": "Express Air & Ground Logistics", "indices": ["NIFTY INFRA"], "perfScore": 85.4, "yoyPat": "+10.2%", "yoyRev": "+9.1%", "irUrl": "https://www.bluedart.com/investor-relations" }
+      ]
     },
     {
       "id": "roads-infra",
       "num": "08",
       "name": "Roads, Highways & Urban Infra",
       "metric": "NH & Transit",
-      "metricLabel": "Highways & Urban",
-      "needTag": "Highway buildout, urban transit, and project execution.",
-      "companies": []
+      "metricLabel": "Highways & Metro",
+      "needTag": "Faster highway/urban execution, BIM/digital QA, and intelligent traffic systems.",
+      "new_business_top3": [
+        "Digital twin construction monitoring, drone/LiDAR survey, and structural health sensors",
+        "Precast concrete/bridge elements and polymer-modified/recycled road surfacing materials",
+        "Urban traffic management, smart parking, and commuter transit ticketing/analytics"
+      ],
+      "global_tech_detail": "Global-grade civil infrastructure relies on BIM/digital project controls, automated paving and compaction QA, durable materials, and lifecycle asset management to avoid premature maintenance.",
+      "companies": [
+        { "name": "GMR Airports", "ticker": "GMRAIRPORT", "role": "Airport Infrastructure & Ops", "indices": ["NIFTY INFRA"], "perfScore": 86.5, "yoyPat": "+15.1%", "yoyRev": "+14.2%", "irUrl": "https://www.gmrairport.com/investor-relations" },
+        { "name": "IRB Infrastructure Developers", "ticker": "IRB", "role": "Highway BOT & TOT Developer", "indices": ["NIFTY INFRA"], "perfScore": 85.9, "yoyPat": "+12.4%", "yoyRev": "+11.0%", "irUrl": "https://www.irb.co.in/investors/" },
+        { "name": "KNR Constructions", "ticker": "KNRCON", "role": "Roads & Irrigation EPC", "indices": ["NIFTY INFRA"], "perfScore": 84.7, "yoyPat": "+7.8%", "yoyRev": "+6.9%", "irUrl": "https://www.knrindia.com/investors.php" }
+      ]
     },
     {
       "id": "auto",
       "num": "09",
       "name": "Automobiles & EV Ecosystem",
       "metric": "EV + Auto",
-      "metricLabel": "Vehicles & Components",
-      "needTag": "EV components, powertrains, charging, and auto exports.",
+      "metricLabel": "Powertrains & Exports",
+      "needTag": "EV power electronics, cell/pack engineering, and export-ready auto components.",
+      "new_business_top3": [
+        "High-voltage inverters, DC-DC converters, OBCs, and BMS hardware/firmware for EVs",
+        "Lightweight aluminum/composite structural parts and precision drivetrain gears",
+        "Commercial fleet charging, battery swapping, and predictive diagnostics"
+      ],
+      "global_tech_detail": "Competing globally in mobility requires software-defined vehicle architectures, ADAS/functional safety (ISO 26262), high-efficiency e-axles and thermal management, and export-grade component reliability.",
       "companies": [
-        {
-          "name": "Mahindra & Mahindra",
-          "ticker": "M&M",
-          "role": "SUVs, Tractors & Electric Mobility",
-          "indices": ["NIFTY 50"],
-          "irUrl": "https://www.mahindra.com/investors",
-          "perfScore": 92.1,
-          "yoyPat": "+19.6%",
-          "yoyRev": "+15.3%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "Mahindra & Mahindra", "ticker": "M&M", "role": "SUVs, Tractors & Electric SUVs", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY AUTO", "NIFTY INDIA MANUFACTURING"], "perfScore": 94.3, "yoyPat": "+19.6%", "yoyRev": "+15.3%", "irUrl": "https://www.mahindra.com/investors" },
+        { "name": "Bajaj Auto", "ticker": "BAJAJ-AUTO", "role": "2W, 3W, EV & Global Exports", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY AUTO", "NIFTY INDIA MANUFACTURING"], "perfScore": 93.1, "yoyPat": "+18.4%", "yoyRev": "+16.1%", "irUrl": "https://www.bajajauto.com/investors" },
+        { "name": "TVS Motor Company", "ticker": "TVSMOTOR", "role": "Two-Wheelers & Electric Scooters", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY AUTO", "NIFTY INDIA MANUFACTURING"], "perfScore": 91.6, "yoyPat": "+22.7%", "yoyRev": "+17.4%", "irUrl": "https://www.tvsmotor.com/investors" }
       ]
     },
     {
       "id": "banking-finance",
       "num": "10",
       "name": "Banking, NBFCs & Capital Markets",
-      "metric": "Credit Growth",
-      "metricLabel": "Lending & Markets",
-      "needTag": "Mobilising project finance and credit while maintaining asset quality.",
+      "metric": "Credit Depth",
+      "metricLabel": "Capex & Risk Tech",
+      "needTag": "Long-tenor project/MSME finance, cash-flow underwriting, and market depth.",
+      "new_business_top3": [
+        "GST/account-aggregator cash-flow underwriting and supply-chain invoice finance for MSMEs",
+        "Climate/transition project finance structuring and corporate bond/credit analytics",
+        "Automated fraud detection, AML compliance, and wealth/treasury workflow software"
+      ],
+      "global_tech_detail": "Scaling financial intermediation to global standards requires real-time risk/liquidity analytics, API-first core banking integration, AI-driven underwriting and fraud controls, and transparent governance.",
       "companies": [
-        {
-          "name": "ICICI Bank",
-          "ticker": "ICICIBANK",
-          "role": "Private Sector Banking & Credit",
-          "indices": ["NIFTY 50", "NIFTY BANK"],
-          "irUrl": "https://www.icicibank.com/about-us/qfr",
-          "perfScore": 94.6,
-          "yoyPat": "+19.1%",
-          "yoyRev": "+17.4%",
-          "mcap": "Sample M-Cap"
-        },
-        {
-          "name": "State Bank of India",
-          "ticker": "SBIN",
-          "role": "Public Sector Banking & Infra Credit",
-          "indices": ["NIFTY 50", "NIFTY BANK"],
-          "irUrl": "https://sbi.co.in/web/investor-relations",
-          "perfScore": 92.8,
-          "yoyPat": "+21.4%",
-          "yoyRev": "+15.9%",
-          "mcap": "Sample M-Cap"
-        },
-        {
-          "name": "HDFC Bank",
-          "ticker": "HDFCBANK",
-          "role": "Private Sector Banking Leader",
-          "indices": ["NIFTY 50", "NIFTY BANK"],
-          "irUrl": "https://www.hdfcbank.com/personal/about-us/investor-relations",
-          "perfScore": 91.4,
-          "yoyPat": "+16.2%",
-          "yoyRev": "+14.8%",
-          "mcap": "Sample M-Cap"
-        },
-        {
-          "name": "Axis Bank",
-          "ticker": "AXISBANK",
-          "role": "Commercial & Retail Banking",
-          "indices": ["NIFTY 50", "NIFTY BANK"],
-          "irUrl": "https://www.axisbank.com/shareholders-corner",
-          "perfScore": 89.2,
-          "yoyPat": "+14.5%",
-          "yoyRev": "+13.7%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "ICICI Bank", "ticker": "ICICIBANK", "role": "Private Banking & Digital Lending", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY BANK", "NIFTY PRIVATE BANK", "NIFTY FINANCIAL SERVICES"], "perfScore": 94.8, "yoyPat": "+19.1%", "yoyRev": "+17.4%", "irUrl": "https://www.icicibank.com/about-us/qfr" },
+        { "name": "State Bank of India", "ticker": "SBIN", "role": "Large-Scale Banking & Infra Credit", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY BANK", "NIFTY PSU BANK", "NIFTY FINANCIAL SERVICES"], "perfScore": 93.2, "yoyPat": "+21.4%", "yoyRev": "+15.9%", "irUrl": "https://sbi.co.in/web/investor-relations" },
+        { "name": "HDFC Bank", "ticker": "HDFCBANK", "role": "Retail & Corporate Banking Leader", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY BANK", "NIFTY PRIVATE BANK", "NIFTY FINANCIAL SERVICES"], "perfScore": 91.9, "yoyPat": "+16.2%", "yoyRev": "+14.8%", "irUrl": "https://www.hdfcbank.com/personal/about-us/investor-relations" }
       ]
     },
     {
@@ -371,73 +229,56 @@
       "num": "11",
       "name": "Telecom, Cloud & Digital Infra",
       "metric": "5G + Cloud",
-      "metricLabel": "Connectivity & Data",
-      "needTag": "Expanding digital connectivity, fiber, and cloud/data infrastructure.",
+      "metricLabel": "Fiber & AI Data Centres",
+      "needTag": "High-density AI data centres, deep fiberization, and enterprise private 5G.",
+      "new_business_top3": [
+        "Liquid-cooled AI data-centre thermal/power management and colocation operations",
+        "Private 5G/industrial wireless solutions for ports, mines, and smart factories",
+        "Subsea/metro fiber trenching, edge CDN, and sovereign cloud security tooling"
+      ],
+      "global_tech_detail": "Global digital competitiveness requires energy-efficient high-density data centres, open/cloud-native telecom cores, edge compute low latency, and carrier-grade cybersecurity.",
       "companies": [
-        {
-          "name": "Bharti Airtel",
-          "ticker": "BHARTIARTL",
-          "role": "Telecom & Digital Services",
-          "indices": ["NIFTY 50"],
-          "irUrl": "https://www.airtel.in/about-bharti/equity/results",
-          "perfScore": 91.9,
-          "yoyPat": "+24.0%",
-          "yoyRev": "+15.2%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "Bharti Airtel", "ticker": "BHARTIARTL", "role": "Mobile, Broadband & Enterprise Digital", "indices": ["NIFTY 50", "NIFTY 100"], "perfScore": 92.7, "yoyPat": "+24.0%", "yoyRev": "+15.2%", "irUrl": "https://www.airtel.in/about-bharti/equity/results" },
+        { "name": "Indus Towers", "ticker": "INDUSTOWER", "role": "Telecom Tower Infrastructure", "indices": ["NIFTY NEXT 50", "NIFTY 100"], "perfScore": 87.2, "yoyPat": "+16.5%", "yoyRev": "+9.8%", "irUrl": "https://www.industowers.com/investors/" },
+        { "name": "Tata Communications", "ticker": "TATACOMM", "role": "Global Subsea Network & Cloud Fabric", "indices": ["NIFTY NEXT 50", "NIFTY 100"], "perfScore": 88.1, "yoyPat": "+12.0%", "yoyRev": "+11.3%", "irUrl": "https://www.tatacommunications.com/investors/" }
       ]
     },
     {
       "id": "it-ai",
       "num": "12",
       "name": "IT Services, SaaS & AI Systems",
-      "metric": "Cloud & AI",
-      "metricLabel": "Enterprise Tech",
-      "needTag": "Enterprise AI adoption, cloud modernization, and software platforms.",
+      "metric": "Cloud + AI",
+      "metricLabel": "AI Agents & SaaS",
+      "needTag": "Domain-specific AI products, verifiable enterprise agents, and IP-led SaaS.",
+      "new_business_top3": [
+        "Vertical AI agents for finance, healthcare, legal, and supply-chain operations",
+        "LLM evaluation, guardrails, data-privacy governance, and fine-tuning pipelines",
+        "Developer productivity, FinOps cloud-cost optimization, and API security tools"
+      ],
+      "global_tech_detail": "Moving beyond seat/hour outsourcing to global tech leadership requires proprietary AI/SaaS IP, deterministic evaluation and security guardrails, inference cost efficiency, and deep domain workflows.",
       "companies": [
-        {
-          "name": "Tata Consultancy Services",
-          "ticker": "TCS",
-          "role": "IT Services & Enterprise Solutions",
-          "indices": ["NIFTY 50", "NIFTY IT"],
-          "irUrl": "https://www.tcs.com/investor-relations",
-          "perfScore": 89.7,
-          "yoyPat": "+8.6%",
-          "yoyRev": "+7.9%",
-          "mcap": "Sample M-Cap"
-        },
-        {
-          "name": "Infosys",
-          "ticker": "INFY",
-          "role": "Digital Services & AI Platforms",
-          "indices": ["NIFTY 50", "NIFTY IT"],
-          "irUrl": "https://www.infosys.com/investors.html",
-          "perfScore": 88.4,
-          "yoyPat": "+7.8%",
-          "yoyRev": "+6.9%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "Tata Consultancy Services", "ticker": "TCS", "role": "Global IT & Enterprise AI Transformation", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY IT"], "perfScore": 90.5, "yoyPat": "+8.6%", "yoyRev": "+7.9%", "irUrl": "https://www.tcs.com/investor-relations" },
+        { "name": "Infosys", "ticker": "INFY", "role": "Digital Services & Topaz AI Platform", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY IT"], "perfScore": 89.3, "yoyPat": "+7.8%", "yoyRev": "+6.9%", "irUrl": "https://www.infosys.com/investors.html" },
+        { "name": "HCL Technologies", "ticker": "HCLTECH", "role": "Engineering R&D, Cloud & Software", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY IT"], "perfScore": 89.8, "yoyPat": "+10.1%", "yoyRev": "+8.4%", "irUrl": "https://www.hcltech.com/investors" }
       ]
     },
     {
       "id": "pharma-biotech",
       "num": "13",
       "name": "Pharmaceuticals, APIs & MedTech",
-      "metric": "Pharma & Devices",
-      "metricLabel": "Formulations & MedTech",
-      "needTag": "API/KSM self-reliance, biologics, and domestic medical devices.",
+      "metric": "CDMO + MedTech",
+      "metricLabel": "Biologics & Devices",
+      "needTag": "Complex generics/peptides, biologics/CDMO capacity, and precision med-devices.",
+      "new_business_top3": [
+        "Fermentation/biologics CDMO and continuous-flow synthesis for high-potency APIs",
+        "Diagnostic imaging/monitoring devices, surgical robotics consumables, and point-of-care kits",
+        "Automated regulatory/pharmacovigilance software and cold-chain biologics logistics"
+      ],
+      "global_tech_detail": "To lead globally in pharma and medtech, India needs biologics/biosimilar process development, sterile fill-finish automation, precision medical device engineering, and zero-defect global regulatory compliance.",
       "companies": [
-        {
-          "name": "Sun Pharmaceutical",
-          "ticker": "SUNPHARMA",
-          "role": "Specialty & Generic Pharmaceuticals",
-          "indices": ["NIFTY 50"],
-          "irUrl": "https://sunpharma.com/investors/",
-          "perfScore": 90.3,
-          "yoyPat": "+16.4%",
-          "yoyRev": "+12.5%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "Sun Pharmaceutical", "ticker": "SUNPHARMA", "role": "Specialty & Global Generics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY PHARMA", "NIFTY HEALTHCARE"], "perfScore": 91.6, "yoyPat": "+16.4%", "yoyRev": "+12.5%", "irUrl": "https://sunpharma.com/investors/" },
+        { "name": "Divi's Laboratories", "ticker": "DIVISLAB", "role": "APIs & Custom Synthesis CDMO", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY PHARMA", "NIFTY HEALTHCARE"], "perfScore": 90.2, "yoyPat": "+15.8%", "yoyRev": "+13.9%", "irUrl": "https://www.divislabs.com/investor-relations/" },
+        { "name": "Cipla", "ticker": "CIPLA", "role": "Respiratory, Complex Generics & Rx", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY PHARMA", "NIFTY HEALTHCARE"], "perfScore": 89.5, "yoyPat": "+14.2%", "yoyRev": "+10.7%", "irUrl": "https://www.cipla.com/investors" }
       ]
     },
     {
@@ -445,75 +286,133 @@
       "num": "14",
       "name": "Specialty Chemicals & Petrochem",
       "metric": "Specialty Chem",
-      "metricLabel": "Intermediates & Polymers",
-      "needTag": "Domestic specialty intermediates and compliant chemical capacity.",
-      "companies": []
+      "metricLabel": "Intermediates & Flow",
+      "needTag": "Fluorination/chiral/specialty intermediates, continuous flow, and effluent reuse.",
+      "new_business_top3": [
+        "Continuous-flow micro-reactor chemical synthesis for agro, pharma & polymer intermediates",
+        "Zero-liquid-discharge (ZLD) effluent recovery and solvent purification plants",
+        "Bio-based/recycled specialty polymers and flame-retardant/coating formulations"
+      ],
+      "global_tech_detail": "Global competitiveness in specialty chemicals requires continuous-flow chemistry, catalytic/process intensification, strict environmental/safety automation, and proprietary molecule synthesis.",
+      "companies": [
+        { "name": "SRF", "ticker": "SRF", "role": "Fluorochemicals, Packaging & Technicals", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY INDIA MANUFACTURING"], "perfScore": 87.4, "yoyPat": "+11.5%", "yoyRev": "+10.2%", "irUrl": "https://www.srf.com/investors" },
+        { "name": "Pidilite Industries", "ticker": "PIDILITIND", "role": "Adhesives, Sealants & Construction Chem", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY INDIA MANUFACTURING"], "perfScore": 90.0, "yoyPat": "+14.6%", "yoyRev": "+11.8%", "irUrl": "https://www.pidilite.com/investors" },
+        { "name": "Deepak Nitrite", "ticker": "DEEPAKNTR", "role": "Intermediates & Phenolics", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 85.8, "yoyPat": "+9.7%", "yoyRev": "+10.5%", "irUrl": "https://www.godeepak.com/investors/" }
+      ]
     },
     {
       "id": "steel-metals",
       "num": "15",
       "name": "Steel, Aluminium & Critical Minerals",
       "metric": "Metals & Inputs",
-      "metricLabel": "Steel, Alloys & Minerals",
-      "needTag": "Securing raw materials, metals capacity, and lower-emission processes.",
-      "companies": []
+      "metricLabel": "Special Alloys & Low-CO2",
+      "needTag": "Automotive/electrical steel grades, rare-earth/critical mineral refining, and low-carbon routes.",
+      "new_business_top3": [
+        "Critical mineral processing, battery-grade lithium/nickel/cobalt or rare-earth separation",
+        "Secondary/scrap electric-arc melting, alloy sorting sensors, and low-carbon steelmaking",
+        "High-grade aluminum rolled/extruded products for EVs, aerospace, and packaging"
+      ],
+      "global_tech_detail": "Competing in global metals requires advanced metallurgy (high-strength/electrical grades), critical mineral beneficiation/refining, scrap-sorting automation, and lower carbon intensity to meet trade border norms.",
+      "companies": [
+        { "name": "Tata Steel", "ticker": "TATASTEEL", "role": "Integrated Steel & Flat/Long Products", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY METAL", "NIFTY INDIA MANUFACTURING"], "perfScore": 88.6, "yoyPat": "+18.2%", "yoyRev": "+8.9%", "irUrl": "https://www.tatasteel.com/investors/" },
+        { "name": "Hindalco Industries", "ticker": "HINDALCO", "role": "Aluminium, Copper & Novelis Flat-Rolled", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY METAL", "NIFTY INDIA MANUFACTURING"], "perfScore": 90.3, "yoyPat": "+19.4%", "yoyRev": "+12.1%", "irUrl": "https://www.hindalco.com/investor-relations" },
+        { "name": "JSW Steel", "ticker": "JSWSTEEL", "role": "Flat Steel, Coated & Alloy Steels", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY METAL", "NIFTY INDIA MANUFACTURING"], "perfScore": 87.8, "yoyPat": "+13.5%", "yoyRev": "+9.4%", "irUrl": "https://www.jswsteel.in/investors" }
+      ]
     },
     {
       "id": "cement-materials",
       "num": "16",
       "name": "Cement & Building Materials",
       "metric": "Cement & Infra",
-      "metricLabel": "Housing & Construction",
-      "needTag": "Regional capacity and logistics efficiency for housing and infra.",
-      "companies": []
+      "metricLabel": "Low-Clinker & Green",
+      "needTag": "Supplementary cementitious materials, WHR/alternative fuels, and ready-mix precision.",
+      "new_business_top3": [
+        "LC3 / calcined-clay and slag/fly-ash blended cementitious formulations",
+        "Waste-heat recovery (WHR), RDF/biomass alternative fuel feeding, and kiln AI optimization",
+        "Precast modular building systems and low-carbon concrete admixtures"
+      ],
+      "global_tech_detail": "Global competitiveness in building materials centers on lowering clinker-to-cement ratios, kiln thermal/AI efficiency, waste-heat/alternative fuel utilization, and industrial precast quality.",
+      "companies": [
+        { "name": "UltraTech Cement", "ticker": "ULTRACEMCO", "role": "Grey Cement, White Cement & RMC", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY INFRA", "NIFTY INDIA MANUFACTURING"], "perfScore": 90.8, "yoyPat": "+14.0%", "yoyRev": "+11.2%", "irUrl": "https://www.ultratechcement.com/investors" },
+        { "name": "Ambuja Cements", "ticker": "AMBUJACEM", "role": "Cement & Integrated Building Materials", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY INFRA"], "perfScore": 87.5, "yoyPat": "+12.6%", "yoyRev": "+10.0%", "irUrl": "https://www.ambujacement.com/investors" },
+        { "name": "Shree Cement", "ticker": "SHREECEM", "role": "Cement & Green Power Generation", "indices": ["NIFTY NEXT 50", "NIFTY 100"], "perfScore": 86.2, "yoyPat": "+9.8%", "yoyRev": "+8.3%", "irUrl": "https://www.shreecement.com/investors" }
+      ]
     },
     {
       "id": "agri-food",
       "num": "17",
       "name": "Agri-Tech, Cold Chain & Food Processing",
-      "metric": "Agri & Cold Chain",
-      "metricLabel": "Processing & Storage",
-      "needTag": "Reducing post-harvest losses, cold storage, and food processing.",
-      "companies": []
+      "metric": "Agri & Cold",
+      "metricLabel": "Cold Chain & Value-Add",
+      "needTag": "Solar/low-energy cold storage, precision inputs/yield tech, and processed food exports.",
+      "new_business_top3": [
+        "Farm-gate solar/thermal cold storage, controlled-atmosphere ripening, and packhouses",
+        "Precision soil/crop analytics, biological crop inputs, and high-yield seed/trait R&D",
+        "Value-added food processing, freeze-drying, and traceable export packaging"
+      ],
+      "global_tech_detail": "Competing in global agri-food exports requires end-to-end cold-chain integrity, farm-to-fork traceability, food-safety/residue testing automation, and higher-margin processed/functional food formats.",
+      "companies": [
+        { "name": "Britannia Industries", "ticker": "BRITANNIA", "role": "Bakery & Packaged Foods", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY FMCG"], "perfScore": 88.4, "yoyPat": "+11.9%", "yoyRev": "+9.5%", "irUrl": "https://www.britannia.co.in/investors" },
+        { "name": "Godrej Agrovet", "ticker": "GODREJAGRO", "role": "Animal Feed, Palm Oil & Crop Care", "indices": ["NIFTY FMCG"], "perfScore": 85.6, "yoyPat": "+13.2%", "yoyRev": "+8.7%", "irUrl": "https://www.godrejagrovet.com/investors" },
+        { "name": "UPL", "ticker": "UPL", "role": "Crop Protection & Agri Solutions", "indices": ["NIFTY FMCG"], "perfScore": 83.9, "yoyPat": "+8.1%", "yoyRev": "+7.4%", "irUrl": "https://www.upl-ltd.com/investors" }
+      ]
     },
     {
       "id": "fmcg-consumer",
       "num": "18",
       "name": "FMCG & Consumer Staples",
-      "metric": "Consumer Staples",
-      "metricLabel": "Distribution & Demand",
-      "needTag": "Broadening distribution reach and category growth across households.",
+      "metric": "Consumer Core",
+      "metricLabel": "Omnichannel & Value",
+      "needTag": "Rural distribution efficiency, quick/modern retail execution, and affordable daily staples.",
+      "new_business_top3": [
+        "AI demand sensing, distributor beat/inventory automation, and kirana/B2B replenishment",
+        "Recyclable mono-material packaging and refill/concentrate format engineering",
+        "Targeted personal/home care formulations tailored to regional climate and price tiers"
+      ],
+      "global_tech_detail": "Modern consumer scale combines hyper-local route-to-market precision with demand forecasting, packaging sustainability, and fast product-cycle testing across digital and physical channels.",
       "companies": [
-        {
-          "name": "ITC",
-          "ticker": "ITC",
-          "role": "FMCG, Agri, Paper & Packaging",
-          "indices": ["NIFTY 50"],
-          "irUrl": "https://www.itcportal.com/investor/",
-          "perfScore": 87.9,
-          "yoyPat": "+9.4%",
-          "yoyRev": "+10.8%",
-          "mcap": "Sample M-Cap"
-        }
+        { "name": "ITC", "ticker": "ITC", "role": "FMCG, Agri, Paper & Packaging", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY FMCG"], "perfScore": 90.2, "yoyPat": "+10.4%", "yoyRev": "+11.2%", "irUrl": "https://www.itcportal.com/investor/" },
+        { "name": "Hindustan Unilever", "ticker": "HINDUNILVR", "role": "Home Care, Beauty & Foods", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY FMCG"], "perfScore": 88.9, "yoyPat": "+8.5%", "yoyRev": "+7.8%", "irUrl": "https://www.hul.co.in/investor-relations/" },
+        { "name": "Nestle India", "ticker": "NESTLEIND", "role": "Prepared Foods, Beverages & Nutrition", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY FMCG"], "perfScore": 88.1, "yoyPat": "+9.6%", "yoyRev": "+8.9%", "irUrl": "https://www.nestle.in/investors" }
       ]
     },
     {
       "id": "textiles-apparel",
       "num": "19",
       "name": "Textiles, Apparel & Technical Fabrics",
-      "metric": "Textiles & MMF",
+      "metric": "MMF & TechTex",
       "metricLabel": "Apparel & Technicals",
-      "needTag": "Scaling apparel, man-made fibres, and technical textiles.",
-      "companies": []
+      "needTag": "Man-made fibre (MMF) & technical textiles, automated garmenting, and circular fibres.",
+      "new_business_top3": [
+        "Technical textiles for medical, geotextile, automotive, and protective industrial uses",
+        "Textile-to-textile fibre recycling, waterless/low-water dyeing, and traceable supply chains",
+        "Automated cutting/sewing cells and fast-turnaround fashion/apparel manufacturing"
+      ],
+      "global_tech_detail": "To win global apparel and technical textile share, India needs high-speed MMF/technical fabric processing, automated garment manufacturing, fiber-level traceability, and low-water dyeing/finishing.",
+      "companies": [
+        { "name": "Trent", "ticker": "TRENT", "role": "Apparel & Lifestyle Retail", "indices": ["NIFTY 50", "NIFTY 100"], "perfScore": 94.5, "yoyPat": "+38.0%", "yoyRev": "+35.4%", "irUrl": "https://www.trentlimited.com/investors" },
+        { "name": "Page Industries", "ticker": "PAGEIND", "role": "Innerwear & Athleisure Apparel", "indices": ["NIFTY NEXT 50", "NIFTY 100"], "perfScore": 87.3, "yoyPat": "+11.2%", "yoyRev": "+9.6%", "irUrl": "https://www.pageindustries.com/investors" },
+        { "name": "KPR Mill", "ticker": "KPRMILL", "role": "Integrated Yarn, Knits & Garments", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 88.0, "yoyPat": "+15.1%", "yoyRev": "+13.4%", "irUrl": "https://www.kprmilllimited.com/investors.html" }
+      ]
     },
     {
       "id": "real-estate-reits",
       "num": "20",
       "name": "Real Estate, Warehousing & REITs",
-      "metric": "Real Estate & REITs",
-      "metricLabel": "Industrial & Commercial",
-      "needTag": "Institutional warehousing, commercial spaces, and housing.",
-      "companies": []
+      "metric": "Grade-A & REITs",
+      "metricLabel": "Industrial & Urban Space",
+      "needTag": "Institutional Grade-A warehousing/industrial parks, green buildings, and prop-tech.",
+      "new_business_top3": [
+        "Built-to-suit industrial/logistics parks with solar rooftops, EV docks, and high clear-heights",
+        "Building energy management, HVAC optimization, and net-zero commercial retrofits",
+        "Digital land/title verification, construction progress analytics, and facility management"
+      ],
+      "global_tech_detail": "Global institutional real estate and REIT scale demands LEED/net-zero building operations, smart energy/BMS telemetry, industrialized off-site construction, and transparent title/lease analytics.",
+      "companies": [
+        { "name": "DLF", "ticker": "DLF", "role": "Residential, Commercial & Retail Space", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY REALTY"], "perfScore": 90.1, "yoyPat": "+18.7%", "yoyRev": "+16.2%", "irUrl": "https://www.dlf.in/investor-relations.php" },
+        { "name": "Macrotech Developers (Lodha)", "ticker": "LODHA", "role": "Urban Housing & Industrial Parks", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY REALTY"], "perfScore": 89.6, "yoyPat": "+21.3%", "yoyRev": "+17.8%", "irUrl": "https://www.lodhagroup.com/investors" },
+        { "name": "Embassy Office Parks REIT", "ticker": "EMBASSY", "role": "Commercial Office REIT", "indices": ["NIFTY REALTY"], "perfScore": 87.0, "yoyPat": "+10.8%", "yoyRev": "+9.9%", "irUrl": "https://www.embassyofficeparks.com/investors/" }
+      ]
     },
     {
       "id": "oil-gas-transition",
@@ -521,35 +420,75 @@
       "name": "Oil, Gas & Energy Transition",
       "metric": "Energy Mix",
       "metricLabel": "Refining, Gas & Biofuels",
-      "needTag": "Balancing energy security, gas infrastructure, and transition fuels.",
-      "companies": []
+      "needTag": "Petrochemical integration, gas city/pipeline networks, and biofuels/SAF/CCUS.",
+      "new_business_top3": [
+        "2G/compressed biogas (CBG), ethanol, and sustainable aviation fuel (SAF) feedstock/processing",
+        "Refinery/petrochemical process automation, leak/methane detection, and energy efficiency",
+        "CNG/LNG refueling infrastructure and industrial transition-fuel supply"
+      ],
+      "global_tech_detail": "Navigating energy transition globally requires high-complexity refining-to-petrochem integration, fugitive methane/emissions monitoring, advanced biofuels/SAF scale-up, and carbon capture pathways.",
+      "companies": [
+        { "name": "Reliance Industries", "ticker": "RELIANCE", "role": "O2C, Refining, Digital & New Energy", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY ENERGY"], "perfScore": 92.5, "yoyPat": "+13.4%", "yoyRev": "+11.9%", "irUrl": "https://www.ril.com/InvestorRelations" },
+        { "name": "Oil & Natural Gas Corp", "ticker": "ONGC", "role": "Upstream Exploration & Production", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY ENERGY"], "perfScore": 87.7, "yoyPat": "+11.0%", "yoyRev": "+8.6%", "irUrl": "https://ongcindia.com/web/eng/investors" },
+        { "name": "GAIL (India)", "ticker": "GAIL", "role": "Natural Gas Transmission & Petrochem", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY ENERGY"], "perfScore": 86.4, "yoyPat": "+12.2%", "yoyRev": "+9.3%", "irUrl": "https://gailonline.com/IZInvestorRelation.html" }
+      ]
     },
     {
       "id": "aviation-space",
       "num": "22",
       "name": "Aviation, Space & Deep Tech",
-      "metric": "Aero & Space",
-      "metricLabel": "Aviation & Satellites",
-      "needTag": "Aviation capacity, commercial space ecosystems, and deep tech.",
-      "companies": []
+      "metric": "Aero & Orbital",
+      "metricLabel": "Aviation, Satellites & R&D",
+      "needTag": "Commercial space launch/payloads/sat-comms, aircraft MRO, and deep-tech hardware.",
+      "new_business_top3": [
+        "Small-sat payloads, optical/SAR earth-observation analytics, and sat-IoT ground stations",
+        "Aircraft MRO tooling, avionics repair, and airport ground-support automation",
+        "Deep-tech instrumentation, quantum/photonics sensing, and autonomous robotics platforms"
+      ],
+      "global_tech_detail": "Competing globally in space and deep tech requires reusable/high-cadence launch and satellite bus/payload engineering, space-grade radiation/thermal qualification, and sovereign earth/comms data platforms.",
+      "companies": [
+        { "name": "InterGlobe Aviation (IndiGo)", "ticker": "INDIGO", "role": "Commercial Aviation & Fleet Network", "indices": ["NIFTY 50", "NIFTY 100"], "perfScore": 91.2, "yoyPat": "+18.9%", "yoyRev": "+15.7%", "irUrl": "https://www.goindigo.in/investor-relations.html" },
+        { "name": "Data Patterns (India)", "ticker": "DATAPATTNS", "role": "Aerospace & Defence Electronics", "indices": ["NIFTY INDIA DEFENCE"], "perfScore": 88.8, "yoyPat": "+23.5%", "yoyRev": "+19.4%", "irUrl": "https://www.datapatternsindia.com/investors.php" },
+        { "name": "MTAR Technologies", "ticker": "MTARTECH", "role": "Space, Nuclear & Clean Energy Precision", "indices": ["NIFTY INDIA DEFENCE", "NIFTY INDIA MANUFACTURING"], "perfScore": 86.7, "yoyPat": "+16.0%", "yoyRev": "+14.1%", "irUrl": "https://www.mtar.in/investors/" }
+      ]
     },
     {
       "id": "water-waste-circular",
       "num": "23",
       "name": "Water, Waste & Circular Economy",
       "metric": "Circular Loop",
-      "metricLabel": "Water & Recycling",
-      "needTag": "Water management, effluent treatment, and material recycling.",
-      "companies": []
+      "metricLabel": "Water, Recycling & Reuse",
+      "needTag": "Industrial water recycling/ZLD, municipal water loss reduction, and battery/e-waste recovery.",
+      "new_business_top3": [
+        "Lithium-ion battery, solar panel, and electronics recycling with hydrometallurgical recovery",
+        "Non-revenue water (NRW) leak detection, smart water meters, and decentralized STP/ETP",
+        "Industrial waste-to-energy/RDF and circular material passport/EPR compliance software"
+      ],
+      "global_tech_detail": "Global circular-economy leadership depends on high-recovery hydrometallurgy/refining, membrane/desalination/ZLD efficiency, sensor-driven water loss control, and verifiable material recovery rates.",
+      "companies": [
+        { "name": "VA Tech Wabag", "ticker": "WABAG", "role": "Water Treatment & Desalination EPC", "indices": ["NIFTY INFRA"], "perfScore": 87.1, "yoyPat": "+17.6%", "yoyRev": "+13.8%", "irUrl": "https://www.wabag.com/investors/" },
+        { "name": "Gravita India", "ticker": "GRMOVER", "role": "Lead, Aluminium & Plastic Recycling", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 90.4, "yoyPat": "+25.8%", "yoyRev": "+21.5%", "irUrl": "https://www.gravitaindia.com/investors" },
+        { "name": "Ion Exchange (India)", "ticker": "IONEXCHANG", "role": "Water & Environment Management", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 86.9, "yoyPat": "+14.4%", "yoyRev": "+12.7%", "irUrl": "https://ionexchangeglobal.com/investors/" }
+      ]
     },
     {
       "id": "healthcare-education",
       "num": "24",
       "name": "Healthcare Delivery & Skill/EdTech",
-      "metric": "Health & Skills",
-      "metricLabel": "Care Access & Skilling",
-      "needTag": "Expanding healthcare delivery and practical workforce skilling.",
-      "companies": []
+      "metric": "Care & Skills",
+      "metricLabel": "Hospitals, Diagnostics & Skills",
+      "needTag": "Tier-2/3 hospital & diagnostic scaling, AI clinical workflows, and industrial skilling.",
+      "new_business_top3": [
+        "Tech-enabled diagnostics, remote/day-care specialty clinics, and hospital revenue/clinical AI",
+        "Hands-on industrial, EV, semiconductor, and healthcare skilling academies with placement",
+        "Digital health records, medical billing/claims automation, and affordable outpatient care"
+      ],
+      "global_tech_detail": "Scaling care and workforce readiness to global standards requires clinical/diagnostic AI decision support, electronic health interoperability, outcome-linked technical skilling, and standardized care protocols.",
+      "companies": [
+        { "name": "Apollo Hospitals Enterprise", "ticker": "APOLLOHOSP", "role": "Hospitals, Diagnostics & Pharmacy", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY HEALTHCARE"], "perfScore": 91.0, "yoyPat": "+20.2%", "yoyRev": "+15.6%", "irUrl": "https://www.apollohospitals.com/corporate/investors/" },
+        { "name": "Max Healthcare Institute", "ticker": "MAXHEALTH", "role": "Multi-Specialty Hospital Network", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY HEALTHCARE"], "perfScore": 90.7, "yoyPat": "+18.4%", "yoyRev": "+16.9%", "irUrl": "https://www.maxhealthcare.in/investors" },
+        { "name": "TeamLease Services", "ticker": "TEAMLEASE", "role": "Staffing, Apprenticeships & Skilling", "indices": ["NIFTY IT"], "perfScore": 84.8, "yoyPat": "+11.5%", "yoyRev": "+13.0%", "irUrl": "https://www.teamlease.com/investors" }
+      ]
     }
   ]
 }
