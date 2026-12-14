@@ -66,7 +66,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   pointer-events:none;transition:width .08s linear;
 }
 
-/* Top Bar with Pill Navigation */
+/* Top Bar with Individual Word Links */
 .topbar{
   position:fixed;top:0;left:0;right:0;z-index:1000;
   min-height:60px;
@@ -78,27 +78,42 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   max-width:1440px;min-height:60px;margin:0 auto;padding:8px 24px;
   display:flex;align-items:center;justify-content:center;gap:14px;
 }
-.nav-pill-bar{
+.nav-words{
   display:inline-flex;
   align-items:center;
-  gap:4px;
-  padding:4px;
-  background:rgba(13,18,28,.95);
-  border:1px solid rgba(148,163,184,.22);
-  border-radius:999px;
-  box-shadow:0 10px 28px rgba(0,0,0,.45);
+  gap:10px;
   max-width:100%;
   overflow-x:auto;
   scrollbar-width:none;
 }
-.nav-pill-bar::-webkit-scrollbar{display:none}
+.nav-words::-webkit-scrollbar{display:none}
 .nav-link{
-  padding:8px 18px;border:1px solid transparent;border-radius:999px;
-  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;
-  transition:all .2s var(--ease);white-space:nowrap;
+  padding:6px 12px;
+  border:1px solid rgba(226,232,240,.14);
+  border-radius:6px;
+  background:transparent;
+  font-size:.76rem;
+  font-weight:500;
+  letter-spacing:.03em;
+  color:#94a3b8;
+  transition:color .18s var(--ease),border-color .18s var(--ease),background .18s var(--ease),transform .18s var(--ease);
+  white-space:nowrap;
 }
-.nav-link:hover{color:#f1f5f9;background:rgba(255,255,255,.05)}
-.nav-link.active{color:#070a10;background:#f8fafc;border-color:#f8fafc;font-weight:800;box-shadow:0 2px 10px rgba(248,250,252,.18)}
+.nav-link:hover{
+  color:#f8fafc;
+  border-color:rgba(226,232,240,.34);
+  background:rgba(255,255,255,.03);
+  transform:translateY(-1px);
+}
+.nav-link:active{
+  transform:translateY(0);
+}
+.nav-link.active{
+  color:#f8fafc;
+  border-color:rgba(45,212,191,.55);
+  background:rgba(45,212,191,.07);
+  font-weight:600;
+}
 
 /* Container */
 .wrap{
@@ -123,7 +138,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   flex-direction:column;
   align-items:flex-start;
   justify-content:center;
-  gap:22px;
+  gap:20px;
   flex:1;
   width:100%;
   max-width:1080px;
@@ -157,38 +172,6 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   color:var(--ink);
 }
 
-.hero-controls-bar{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.mode-switch{
-  display:inline-flex;
-  background:rgba(13,18,28,.95);border:1px solid rgba(148,163,184,.24);padding:4px;border-radius:999px;
-  box-shadow:0 10px 26px rgba(0,0,0,.38);
-}
-.mode-btn{
-  padding:7px 14px;border-radius:999px;font-size:.66rem;font-weight:800;
-  letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;
-  transition:all .2s var(--ease);white-space:nowrap;
-}
-.mode-btn:hover{color:#f1f5f9}
-.mode-btn.active{background:#f8fafc;color:#070a10}
-
-.imf-source-links{
-  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-}
-.imf-ext-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:7px 12px;border-radius:999px;
-  background:rgba(14,20,32,.85);border:1px solid var(--line);
-  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;
-  transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease);
-}
-.imf-ext-pill:hover{border-color:var(--emerald);color:var(--emerald);background:rgba(16,185,129,.08)}
-
 /* Prominent Left-Center Frameless Benchmark Graphic */
 .india-benchmark{
   width:100%;
@@ -197,14 +180,13 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   border-left:2px solid rgba(16,185,129,.55);
   border-radius:0;
   padding:8px 0 8px 28px;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:36px;
-  align-items:center;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
   box-shadow:none;
 }
 @media(max-width:680px){
-  .india-benchmark{grid-template-columns:1fr;gap:18px;padding-left:18px}
+  .india-benchmark{gap:14px;padding-left:18px}
 }
 .bench-header-row{
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
@@ -224,18 +206,26 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 }
 .imf-direct-link:hover{background:var(--accent);color:#070a10;border-color:var(--accent)}
 
+.plate-hero-row{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  flex-wrap:wrap;
+  margin:8px 0 6px;
+}
 .plate-big-btn{
   display:block;text-align:left;
   font-size:clamp(4.4rem,8.4vw,7.2rem);
   font-weight:800;line-height:.94;letter-spacing:-.045em;
-  margin:12px 0 10px;
   transition:transform .22s var(--ease),filter .22s var(--ease);
 }
 .plate-big-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+
 .plate-sub{font-size:clamp(.92rem,1.25vw,1.08rem);color:#e2e8f0;line-height:1.45}
 .plate-stats{
+  width:100%;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
-  margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
+  margin-top:16px;padding-top:18px;border-top:1px solid var(--line);
 }
 @media(max-width:640px){.plate-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .stat-trigger{
@@ -249,17 +239,14 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .ps-v{font-size:clamp(1.25rem,1.9vw,1.55rem);font-weight:800;color:var(--ink)}
 .ps-l{font-size:.65rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-top:4px}
 
-.gauge-col{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-}
 .gauge-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   padding:10px;border-radius:16px;
   transition:transform .22s var(--ease),background .22s var(--ease);
 }
 .gauge-btn:hover{transform:scale(1.04);background:rgba(255,255,255,.03)}
 .gauge-btn circle.ring-progress{transition:stroke-dashoffset .45s var(--ease)}
-.gauge-cap{font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:center}
+.gauge-cap{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:center}
 .gauge-btn:hover .gauge-cap{color:var(--accent)}
 
 .pillars-wrap{
@@ -542,20 +529,16 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 @media(max-width:640px){
   body{padding-top:58px}
   .topbar-in{padding:6px 12px}
-  .nav-pill-bar{padding:3px;gap:2px}
-  .nav-link{padding:7px 11px;font-size:.64rem;min-height:32px;display:inline-flex;align-items:center}
+  .nav-words{gap:6px}
+  .nav-link{padding:6px 10px;font-size:.7rem;min-height:32px;display:inline-flex;align-items:center}
 
   .wrap{padding:14px 14px 56px;gap:18px}
   .imf-hero{padding:6px 0;gap:18px}
   .imf-stage{gap:16px}
-  .mode-switch{width:100%}
-  .mode-btn{flex:1;padding:9px 10px;font-size:.66rem;text-align:center}
 
   .india-benchmark{padding:12px 0 12px 14px;gap:14px}
-  .gauge-col{align-items:flex-start;width:100%}
-  .gauge-btn{flex-direction:row;justify-content:flex-start;gap:12px;padding-top:10px;border-top:1px solid var(--line);width:100%}
-  .gauge-btn svg{width:84px;height:84px;flex-shrink:0}
-  .gauge-cap{text-align:left}
+  .plate-hero-row{gap:18px}
+  .gauge-btn svg{width:88px;height:88px;flex-shrink:0}
 
   .pillars-wrap{gap:10px}
   .pillars-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
@@ -617,7 +600,7 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 <div class="scroll-gauge" id="scrollGauge"></div>
 <header class="topbar">
   <div class="topbar-in">
-    <nav class="nav-pill-bar" id="nav" aria-label="Primary sections"></nav>
+    <nav class="nav-words" id="nav" aria-label="Primary sections"></nav>
   </div>
 </header>
 <main id="app"></main>
@@ -878,63 +861,52 @@ function renderImfHero() {
         </div>
 
         <div class="india-benchmark">
-          <div>
-            <div class="bench-header-row">
-              <button class="plate-tag-btn mono" id="resetIndiaBtn" type="button" title="Click to reset benchmark to India">
-                <span>${activeCountryObj.country.toUpperCase()} BENCHMARK · RANK #${activeCountryObj.rank}</span>
-                ${!isIndiaSelected ? `<span style="color:var(--sky);font-size:.64rem">[RESET TO INDIA ↺]</span>` : ""}
-              </button>
-              <a class="imf-direct-link mono" href="${imfGrowthUrl}" target="_blank" rel="noopener noreferrer" title="Open ${activeCountryObj.country} Real GDP Growth on IMF DataMapper">
-                IMF WEO ${activeCountryObj.country} Growth ↗
-              </a>
-            </div>
+          <div class="bench-header-row">
+            <button class="plate-tag-btn mono" id="resetIndiaBtn" type="button" title="Click to reset benchmark to India">
+              <span>${activeCountryObj.country.toUpperCase()} BENCHMARK · RANK #${activeCountryObj.rank}</span>
+              ${!isIndiaSelected ? `<span style="color:var(--sky);font-size:.64rem">[RESET TO INDIA ↺]</span>` : ""}
+            </button>
+            <a class="imf-direct-link mono" href="${imfGrowthUrl}" target="_blank" rel="noopener noreferrer" title="Open ${activeCountryObj.country} Real GDP Growth on IMF DataMapper">
+              IMF WEO ${activeCountryObj.country} Growth ↗
+            </a>
+          </div>
+
+          <div class="plate-hero-row">
             <button class="plate-big-btn mono" id="toggleMetricBigBtn" type="button" style="color:${isIndiaSelected ? "var(--emerald)" : "var(--sky)"}" title="Click to toggle Nominal GDP / Growth Pace">
               ${bigDisplayValue}
             </button>
-            <div class="plate-sub">${subCaption}</div>
-            <div class="plate-stats">
-              <button class="stat-trigger" id="statGrowthTrigger" type="button" title="Switch to Growth Pace (%) view">
-                <div class="ps-v mono" style="color:var(--accent)">+${activeGrowthNum.toFixed(2)}%</div>
-                <div class="ps-l">${activeCountryObj.country} Real Growth</div>
-              </button>
-              <button class="stat-trigger" id="statGdpTrigger" type="button" title="Switch to Nominal GDP ($T) view">
-                <div class="ps-v mono" style="color:var(--amber)">${avgGrowth}%</div>
-                <div class="ps-l">5-Country Avg Growth</div>
-              </button>
-              <a class="stat-trigger" href="${imfGdpUrl}" target="_blank" rel="noopener noreferrer" title="Inspect ${activeCountryObj.country} GDP series on IMF.org">
-                <div class="ps-v mono" style="color:var(--sky)">${spreadLabel}</div>
-                <div class="ps-l">IMF WEO Series ↗</div>
-              </a>
-            </div>
-          </div>
-
-          <div class="gauge-col">
             <button class="gauge-btn" id="cycleScaleBtn" type="button" title="Click to cycle gauge scale (10% / 8% / 6%)">
-              <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Growth Velocity Gauge">
-                <circle cx="68" cy="68" r="${radius}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9" />
+              <svg width="132" height="132" viewBox="0 0 132 132" aria-label="Growth Velocity Gauge">
+                <circle cx="66" cy="66" r="${radius}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9" />
                 <circle
                   class="ring-progress"
-                  cx="68" cy="68" r="${radius}" fill="none"
+                  cx="66" cy="66" r="${radius}" fill="none"
                   stroke="${isIndiaSelected ? "#10b981" : "#38bdf8"}" stroke-width="9" stroke-linecap="round"
                   stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}"
-                  transform="rotate(-90 68 68)"
+                  transform="rotate(-90 66 66)"
                 />
-                <text x="68" y="64" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800" font-family="monospace">${activeGrowthNum.toFixed(1)}%</text>
-                <text x="68" y="81" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">GROWTH</text>
+                <text x="66" y="62" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800" font-family="monospace">${activeGrowthNum.toFixed(1)}%</text>
+                <text x="66" y="79" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">GROWTH</text>
               </svg>
               <div class="gauge-cap mono">VS ${gaugeScaleTarget}% SCALE ↻</div>
             </button>
           </div>
-        </div>
 
-        <div class="hero-controls-bar">
-          <div class="mode-switch" id="imfModeSwitch">
-            <button class="mode-btn ${!isGrowthMode ? "active" : ""}" data-mode="gdp" type="button">Nominal GDP ($T)</button>
-            <button class="mode-btn ${isGrowthMode ? "active" : ""}" data-mode="growth" type="button">Growth Pace (%)</button>
-          </div>
-          <div class="imf-source-links">
-            <a class="imf-ext-pill mono" href="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/IND" target="_blank" rel="noopener noreferrer">IMF India Growth Data ↗</a>
-            <a class="imf-ext-pill mono" href="https://www.imf.org/en/Countries/IND" target="_blank" rel="noopener noreferrer">IMF Country Brief ↗</a>
+          <div class="plate-sub">${subCaption}</div>
+
+          <div class="plate-stats">
+            <button class="stat-trigger" id="statGrowthTrigger" type="button" title="Switch to Growth Pace (%) view">
+              <div class="ps-v mono" style="color:var(--accent)">+${activeGrowthNum.toFixed(2)}%</div>
+              <div class="ps-l">${activeCountryObj.country} Real Growth</div>
+            </button>
+            <button class="stat-trigger" id="statGdpTrigger" type="button" title="Switch to Nominal GDP ($T) view">
+              <div class="ps-v mono" style="color:var(--amber)">${avgGrowth}%</div>
+              <div class="ps-l">5-Country Avg Growth</div>
+            </button>
+            <a class="stat-trigger" href="${imfGdpUrl}" target="_blank" rel="noopener noreferrer" title="Inspect ${activeCountryObj.country} GDP series on IMF.org">
+              <div class="ps-v mono" style="color:var(--sky)">${spreadLabel}</div>
+              <div class="ps-l">IMF WEO Series ↗</div>
+            </a>
           </div>
         </div>
       </div>
@@ -963,13 +935,6 @@ function attachImfInteractions() {
         e.preventDefault();
         activate();
       }
-    });
-  });
-
-  document.querySelectorAll("#imfModeSwitch .mode-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      imfMetricMode = btn.dataset.mode === "growth" ? "growth" : "gdp";
-      renderHome();
     });
   });
 
