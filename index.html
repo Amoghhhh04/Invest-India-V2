@@ -120,12 +120,12 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 }
 .imf-top{
   display:grid;
-  grid-template-columns:1.25fr 1fr;
+  grid-template-columns:.78fr 1.45fr;
   gap:36px;
   align-items:center;
   flex:1;
 }
-@media(max-width:960px){
+@media(max-width:1024px){
   .imf-hero{min-height:auto}
   .imf-top{grid-template-columns:1fr;gap:24px}
 }
@@ -134,28 +134,28 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   background:transparent;
   border:0;
   border-radius:0;
-  padding:10px 0;
+  padding:6px 0;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:24px;
+  gap:18px;
   box-shadow:none;
 }
 
 .imf-eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  font-size:.66rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);
 }
-.imf-eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);flex-shrink:0}
+.imf-eyebrow::before{content:"";width:20px;height:1px;background:var(--accent);flex-shrink:0}
 .imf-display{
-  font-size:clamp(3.2rem,7.2vw,6.1rem);
+  font-size:clamp(1.65rem,2.6vw,2.3rem);
   font-weight:800;
-  line-height:.98;
-  letter-spacing:-.045em;
-  margin-top:14px;
+  line-height:1.08;
+  letter-spacing:-.03em;
+  margin-top:8px;
   color:var(--ink);
 }
-.imf-deck{font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.6;color:#cbd5e1;max-width:52ch;margin-top:16px}
+.imf-deck{font-size:.86rem;line-height:1.55;color:#94a3b8;max-width:38ch;margin-top:10px}
 
 .mode-switch{
   display:inline-flex;align-self:flex-start;
@@ -163,70 +163,98 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
   box-shadow:0 10px 26px rgba(0,0,0,.38);
 }
 .mode-btn{
-  padding:8px 18px;border-radius:999px;font-size:.7rem;font-weight:800;
+  padding:7px 14px;border-radius:999px;font-size:.66rem;font-weight:800;
   letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;
   transition:all .2s var(--ease);white-space:nowrap;
 }
 .mode-btn:hover{color:#f1f5f9}
 .mode-btn.active{background:#f8fafc;color:#070a10}
 
-/* Frameless Benchmark Readout (No Tile/Box) */
+.imf-source-links{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+}
+.imf-ext-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:8px;
+  background:rgba(14,20,32,.85);border:1px solid var(--line);
+  font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;
+  transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease);
+}
+.imf-ext-pill:hover{border-color:var(--emerald);color:var(--emerald);background:rgba(16,185,129,.08)}
+
+/* Prominent Frameless Benchmark Graphic */
 .india-benchmark{
   background:transparent;
   border:0;
-  border-left:2px solid rgba(16,185,129,.45);
+  border-left:2px solid rgba(16,185,129,.55);
   border-radius:0;
-  padding:8px 0 8px 28px;
+  padding:12px 0 12px 36px;
   display:grid;
   grid-template-columns:1fr auto;
-  gap:24px;
+  gap:32px;
   align-items:center;
   box-shadow:none;
 }
-@media(max-width:960px){
-  .india-benchmark{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+@media(max-width:1024px){
+  .india-benchmark{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
 }
-@media(max-width:520px){
-  .india-benchmark{grid-template-columns:1fr;gap:16px}
+@media(max-width:580px){
+  .india-benchmark{grid-template-columns:1fr;gap:18px}
+}
+.bench-header-row{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
 }
 .plate-tag-btn{
   display:inline-flex;align-items:center;gap:8px;
-  font-size:.68rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--emerald);
+  font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald);
   transition:color .2s var(--ease),transform .2s var(--ease);
 }
 .plate-tag-btn:hover{color:var(--accent);transform:translateX(2px)}
+.imf-direct-link{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(45,212,191,.34);background:rgba(45,212,191,.07);
+  font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  transition:all .2s var(--ease);
+}
+.imf-direct-link:hover{background:var(--accent);color:#070a10;border-color:var(--accent)}
+
 .plate-big-btn{
   display:block;text-align:left;
-  font-size:clamp(3.1rem,5.4vw,4.7rem);
-  font-weight:800;line-height:.98;letter-spacing:-.045em;
-  margin:10px 0 8px;
+  font-size:clamp(4.2rem,7.8vw,6.8rem);
+  font-weight:800;line-height:.95;letter-spacing:-.045em;
+  margin:12px 0 10px;
   transition:transform .22s var(--ease),filter .22s var(--ease);
 }
 .plate-big-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.plate-sub{font-size:.88rem;color:#cbd5e1;line-height:1.45}
+.plate-sub{font-size:clamp(.92rem,1.25vw,1.08rem);color:#e2e8f0;line-height:1.45}
 .plate-stats{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
-  margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
 }
+@media(max-width:640px){.plate-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .stat-trigger{
   text-align:left;
-  padding:6px 8px;
-  margin:-6px -8px;
+  padding:8px 10px;
+  margin:-8px -10px;
   border-radius:8px;
   transition:background .2s var(--ease),transform .2s var(--ease);
 }
 .stat-trigger:hover{background:rgba(255,255,255,.04);transform:translateY(-1px)}
-.ps-v{font-size:1.3rem;font-weight:800;color:var(--ink)}
-.ps-l{font-size:.64rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-top:3px}
+.ps-v{font-size:clamp(1.25rem,1.9vw,1.55rem);font-weight:800;color:var(--ink)}
+.ps-l{font-size:.65rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-top:4px}
 
+.gauge-col{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+}
 .gauge-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  padding:8px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:10px;border-radius:16px;
   transition:transform .22s var(--ease),background .22s var(--ease);
 }
 .gauge-btn:hover{transform:scale(1.04);background:rgba(255,255,255,.03)}
 .gauge-btn circle.ring-progress{transition:stroke-dashoffset .45s var(--ease)}
-.gauge-cap{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
+.gauge-cap{font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:center}
 .gauge-btn:hover .gauge-cap{color:var(--accent)}
 
 .pillars-wrap{
@@ -514,14 +542,15 @@ button,select{background:none;border:0;cursor:pointer;touch-action:manipulation}
 
   .wrap{padding:14px 14px 56px;gap:18px}
   .imf-hero{padding:6px 0;gap:18px}
-  .imf-lead{padding:6px 2px;gap:18px}
-  .imf-deck{font-size:.86rem;line-height:1.55;margin-top:12px}
+  .imf-lead{padding:4px 2px;gap:14px}
+  .imf-deck{font-size:.82rem;line-height:1.5;margin-top:8px}
   .mode-switch{width:100%}
   .mode-btn{flex:1;padding:9px 10px;font-size:.66rem;text-align:center}
 
-  .india-benchmark{padding:16px 0 0;gap:14px}
+  .india-benchmark{padding:18px 0 0;gap:14px}
+  .gauge-col{align-items:flex-start;width:100%}
   .gauge-btn{flex-direction:row;justify-content:flex-start;gap:12px;padding-top:10px;border-top:1px solid var(--line);width:100%}
-  .gauge-btn svg{width:76px;height:76px;flex-shrink:0}
+  .gauge-btn svg{width:84px;height:84px;flex-shrink:0}
   .gauge-cap{text-align:left}
 
   .pillars-wrap{gap:10px}
@@ -600,6 +629,14 @@ let activeIndexFilter = "NIFTY 50";
 let sortBy = "perfScore";
 let searchText = "";
 let expandedPriorityId = null;
+
+const IMF_ISO3 = {
+  "India": "IND",
+  "United States": "USA",
+  "China": "CHN",
+  "Germany": "DEU",
+  "Japan": "JPN"
+};
 
 const app = document.getElementById("app");
 const nav = document.getElementById("nav");
@@ -746,6 +783,12 @@ function getCompaniesForIndex(indexName) {
   return matched;
 }
 
+function getImfCountryUrl(countryName, metricMode) {
+  const iso = IMF_ISO3[countryName] || "IND";
+  const indicator = metricMode === "growth" ? "NGDP_RPCH" : "NGDPD";
+  return `https://www.imf.org/external/datamapper/${indicator}@WEO/${iso}`;
+}
+
 function renderImfHero() {
   const allList = DB.imf_top_economies || [];
   const india = allList.find(e => e.is_india) || { rank: 6, country: "India", gdp_trillion: 4.06, growth_pct: 7.01 };
@@ -775,7 +818,10 @@ function renderImfHero() {
     : "0.0";
 
   const activeGrowthNum = Number(activeCountryObj.growth_pct) || 0;
-  const radius = 42;
+  const growthSpread = (activeGrowthNum - Number(avgGrowth)).toFixed(2);
+  const spreadLabel = Number(growthSpread) >= 0 ? `+${growthSpread}% vs Avg` : `${growthSpread}% vs Avg`;
+
+  const radius = 52;
   const circ = 2 * Math.PI * radius;
   const pctFill = Math.min(1, Math.max(0, activeGrowthNum / gaugeScaleTarget));
   const dashOffset = (circ * (1 - pctFill)).toFixed(1);
@@ -789,6 +835,9 @@ function renderImfHero() {
     : (isIndiaSelected
       ? `Nominal GDP · Fastest in Peer Set at ${activeGrowthNum.toFixed(2)}%`
       : `Nominal GDP · ${activeSharePct}% of 5-Nation Pool · Growth ${activeGrowthNum.toFixed(2)}%`);
+
+  const imfGrowthUrl = getImfCountryUrl(activeCountryObj.country, "growth");
+  const imfGdpUrl = getImfCountryUrl(activeCountryObj.country, "gdp");
 
   const pillarsHtml = sorted.map((e, idx) => {
     const val = Number(isGrowthMode ? e.growth_pct : e.gdp_trillion) || 0;
@@ -821,7 +870,7 @@ function renderImfHero() {
       <div class="imf-top">
         <div class="imf-lead">
           <div>
-            <div class="imf-eyebrow">IMF WORLD ECONOMIC OUTLOOK · 5 KEY ECONOMIES</div>
+            <div class="imf-eyebrow">IMF WORLD ECONOMIC OUTLOOK</div>
             <h1 class="imf-display">Invest India</h1>
             <p class="imf-deck">Nominal GDP hierarchy across 5 key IMF economies compared with real expansion speed — ${DB.updated_at}.</p>
           </div>
@@ -829,14 +878,23 @@ function renderImfHero() {
             <button class="mode-btn ${!isGrowthMode ? "active" : ""}" data-mode="gdp" type="button">Nominal GDP ($T)</button>
             <button class="mode-btn ${isGrowthMode ? "active" : ""}" data-mode="growth" type="button">Growth Pace (%)</button>
           </div>
+          <div class="imf-source-links">
+            <a class="imf-ext-pill mono" href="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/IND" target="_blank" rel="noopener noreferrer">IMF India Growth Data ↗</a>
+            <a class="imf-ext-pill mono" href="https://www.imf.org/en/Countries/IND" target="_blank" rel="noopener noreferrer">IMF Country Brief ↗</a>
+          </div>
         </div>
 
         <div class="india-benchmark">
           <div>
-            <button class="plate-tag-btn mono" id="resetIndiaBtn" type="button" title="Click to reset benchmark to India">
-              <span>${activeCountryObj.country.toUpperCase()} BENCHMARK · RANK #${activeCountryObj.rank}</span>
-              ${!isIndiaSelected ? `<span style="color:var(--sky);font-size:.62rem">[RESET TO INDIA ↺]</span>` : ""}
-            </button>
+            <div class="bench-header-row">
+              <button class="plate-tag-btn mono" id="resetIndiaBtn" type="button" title="Click to reset benchmark to India">
+                <span>${activeCountryObj.country.toUpperCase()} BENCHMARK · RANK #${activeCountryObj.rank}</span>
+                ${!isIndiaSelected ? `<span style="color:var(--sky);font-size:.64rem">[RESET TO INDIA ↺]</span>` : ""}
+              </button>
+              <a class="imf-direct-link mono" href="${imfGrowthUrl}" target="_blank" rel="noopener noreferrer" title="Open ${activeCountryObj.country} Real GDP Growth on IMF DataMapper">
+                IMF WEO ${activeCountryObj.country} Growth ↗
+              </a>
+            </div>
             <button class="plate-big-btn mono" id="toggleMetricBigBtn" type="button" style="color:${isIndiaSelected ? "var(--emerald)" : "var(--sky)"}" title="Click to toggle Nominal GDP / Growth Pace">
               ${bigDisplayValue}
             </button>
@@ -850,24 +908,30 @@ function renderImfHero() {
                 <div class="ps-v mono" style="color:var(--amber)">${avgGrowth}%</div>
                 <div class="ps-l">5-Country Avg Growth</div>
               </button>
+              <a class="stat-trigger" href="${imfGdpUrl}" target="_blank" rel="noopener noreferrer" title="Inspect ${activeCountryObj.country} GDP series on IMF.org">
+                <div class="ps-v mono" style="color:var(--sky)">${spreadLabel}</div>
+                <div class="ps-l">IMF WEO Series ↗</div>
+              </a>
             </div>
           </div>
 
-          <button class="gauge-btn" id="cycleScaleBtn" type="button" title="Click to cycle gauge scale (10% / 8% / 6%)">
-            <svg width="108" height="108" viewBox="0 0 108 108" aria-label="Growth Velocity Gauge">
-              <circle cx="54" cy="54" r="${radius}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8" />
-              <circle
-                class="ring-progress"
-                cx="54" cy="54" r="${radius}" fill="none"
-                stroke="${isIndiaSelected ? "#10b981" : "#38bdf8"}" stroke-width="8" stroke-linecap="round"
-                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}"
-                transform="rotate(-90 54 54)"
-              />
-              <text x="54" y="51" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="800" font-family="monospace">${activeGrowthNum.toFixed(1)}%</text>
-              <text x="54" y="66" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700" font-family="monospace">GROWTH</text>
-            </svg>
-            <div class="gauge-cap mono">VS ${gaugeScaleTarget}% SCALE ↻</div>
-          </button>
+          <div class="gauge-col">
+            <button class="gauge-btn" id="cycleScaleBtn" type="button" title="Click to cycle gauge scale (10% / 8% / 6%)">
+              <svg width="132" height="132" viewBox="0 0 132 132" aria-label="Growth Velocity Gauge">
+                <circle cx="66" cy="66" r="${radius}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9" />
+                <circle
+                  class="ring-progress"
+                  cx="66" cy="66" r="${radius}" fill="none"
+                  stroke="${isIndiaSelected ? "#10b981" : "#38bdf8"}" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}"
+                  transform="rotate(-90 66 66)"
+                />
+                <text x="66" y="62" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800" font-family="monospace">${activeGrowthNum.toFixed(1)}%</text>
+                <text x="66" y="79" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">GROWTH</text>
+              </svg>
+              <div class="gauge-cap mono">VS ${gaugeScaleTarget}% SCALE ↻</div>
+            </button>
+          </div>
         </div>
       </div>
 
