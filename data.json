@@ -455,3 +455,16 @@
     }
   ]
 }
+"daily_growth_infographic": {
+    "title": "INDIA GROWTH TRAJECTORY · DAILY REFRESH",
+    "subtitle": "Deterministic 24-hour cycle refresh (IST) across GVA Pace, GFCF Capex & Manufacturing Output",
+    "base_points": [
+      { "day": "D-6", "gva": 6.8, "mfg": 7.6, "capex": 10.4, "label": "Baseline" },
+      { "day": "D-5", "gva": 7.0, "mfg": 8.0, "capex": 10.8, "label": "PLI Ramp" },
+      { "day": "D-4", "gva": 7.1, "mfg": 8.3, "capex": 11.1, "label": "Grid & Rail" },
+      { "day": "D-3", "gva": 7.2, "mfg": 8.7, "capex": 11.4, "label": "OSAT & EMS" },
+      { "day": "D-2", "gva": 7.3, "mfg": 8.9, "capex": 11.6, "label": "Ports & FDI" },
+      { "day": "D-1", "gva": 7.4, "mfg": 9.1, "capex": 11.8, "label": "Credit Pulse" },
+      { "day": "TODAY", "gva": 7.5, "mfg": 9.3, "capex": 11.9, "label": "Live Cycle" }
+    ]
+  },
