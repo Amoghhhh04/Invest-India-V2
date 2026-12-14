@@ -1,313 +1,441 @@
 {
-  "generated_at": "2026-12-14",
-  "title": "Daily-Inv — Indian Tech & Industrial Intelligence",
-  "ratings": [
+  "site_title": "INVEST INDIA",
+  "updated_at": "DEC 2026",
+  "india_needs": [
     {
-      "id": "TIER-A",
-      "label": "Tier A · High Conviction",
-      "short": "Tier A",
-      "description": "Category leaders and active scale-ups with commercial milestones, strong order visibility, or structural policy tailwinds in 2026.",
-      "accent": "#10b981"
+      "id": "manufacturing-gva",
+      "metric": "25% OF GDP",
+      "current": "~17% Today → $7.5T Target by 2047",
+      "title": "Industrial & Manufacturing Scale",
+      "urgency": "CRITICAL PRIORITY",
+      "summary": "India must grow manufacturing value-added at 8.4% real CAGR from ~$0.5T to $7.5T by 2047 while raising medium/high-tech share beyond 46.3% and resolving MSME working-capital and productivity bottlenecks.",
+      "capital_need": "₹2.40 Lakh Cr+ PLI pipeline active; 13% annual firm-level productivity growth required across 70% of industrial enterprises.",
+      "linked_sectors": ["semicon", "capital-goods", "electronics", "auto", "steel-metals", "robotics"],
+      "key_policies": ["National Manufacturing Mission", "PLI Across 14 Key Sectors", "₹10,000 Cr SME Growth Fund (Budget 2026-27)"],
+      "benchmarks": [
+        {"label": "Target GDP Share (2047)", "value": "25.0%"},
+        {"label": "Q2 FY27 Mfg Expansion", "value": "+9.3% YoY"},
+        {"label": "Target Output (2047)", "value": "$7.5 Trillion"}
+      ]
     },
     {
-      "id": "TIER-B",
-      "label": "Tier B · Steady Execution",
-      "short": "Tier B",
-      "description": "Established operators delivering steady cash flows or capacity buildouts while navigating margin, capex, or integration phases.",
-      "accent": "#38bdf8"
+      "id": "grid-energy",
+      "metric": "440–500 GW",
+      "current": "~200 GW RE → 440 GW by 2030",
+      "title": "Clean Power, Grid Wires & BESS Storage",
+      "urgency": "INFRASTRUCTURE BOTTLENECK",
+      "summary": "Achieving 43% Renewable Purchase Obligation by 2030 requires more than doubling renewable capacity alongside 9 HVDC transmission corridors (33.25 GW) and 776,330 MVA of new transformer capacity.",
+      "capital_need": "₹3 Lakh Cr+ per year in renewable capex (ICRA) and $1,500B total energy transition investment between 2026 and 2035 (Wood Mackenzie).",
+      "linked_sectors": ["renewables", "power-grid", "ev-mobility", "chemicals"],
+      "key_policies": ["National Electricity Plan", "VGF for Grid-Scale BESS", "Green Hydrogen Mission"],
+      "benchmarks": [
+        {"label": "Annual RE Capex Needed", "value": "₹3.0+ Lakh Cr/yr"},
+        {"label": "2026–35 Transition Capex", "value": "$1,500 Billion"},
+        {"label": "Transformer Addition Need", "value": "776,330 MVA"}
+      ]
     },
     {
-      "id": "TIER-C",
-      "label": "Tier C · Watchlist & Transition",
-      "short": "Tier C",
-      "description": "Companies in early-stage execution, turnaround/consolidation phases, or facing valuation/AI/funding headwinds.",
-      "accent": "#f59e0b"
+      "id": "data-ai-compute",
+      "metric": "20% vs 2%",
+      "current": "20% Global Data Generated · Only 2% Data Centre Share",
+      "title": "Sovereign Data Centres, AI & Semiconductors",
+      "urgency": "STRATEGIC AUTONOMY",
+      "summary": "India generates roughly 20% of global data but holds only ~2% of global data-centre capacity. Closing the gap requires domestic fabs, OSAT packaging, sovereign GPU compute, and reliable green power.",
+      "capital_need": "₹1,27,500 Cr Semicon 2.0 outlay (Jul 2026) building on ₹1.64 Lakh Cr across 12 approved ISM semiconductor projects.",
+      "linked_sectors": ["semicon", "it-gcc", "telecom-digital", "electronics"],
+      "key_policies": ["Semicon 2.0 (₹1.275 Lakh Cr)", "IndiaAI Mission", "Data Centre Infrastructure Status"],
+      "benchmarks": [
+        {"label": "Global Data Share", "value": "20%"},
+        {"label": "Global DC Capacity Share", "value": "2%"},
+        {"label": "Semicon 2.0 Outlay", "value": "₹1,27,500 Cr"}
+      ]
+    },
+    {
+      "id": "private-capex",
+      "metric": "18.2% → 10.2%",
+      "current": "Private Corporate Capex % of GDP",
+      "title": "Private Capex & R&D Revival",
+      "urgency": "GROWTH MULTIPLIER",
+      "summary": "While public capex hit ₹12.22 Lakh Cr (₹17.1 Lakh Cr effective capex at 4.4% of GDP) and GFCF rose 11.9% in Q1 FY27, private corporate capex remains below its mid-2000s peak of 18.2% of GDP.",
+      "capital_need": "Sustained private industrial capex in deep tech, precision machinery, critical mineral refining, and logistics.",
+      "linked_sectors": ["banking-finance", "construction-infra", "logistics-ports", "capital-goods"],
+      "key_policies": ["Union Budget FY27 Capex Push", "100% Automatic FDI", "National Single Window System (8,186+ Approvals)"],
+      "benchmarks": [
+        {"label": "Centre Effective Capex", "value": "₹17.1 Lakh Cr"},
+        {"label": "Q1 FY27 GFCF Growth", "value": "+11.9% YoY"},
+        {"label": "FY26 Gross FDI Inflow", "value": "$94.50 Billion"}
+      ]
+    },
+    {
+      "id": "critical-minerals",
+      "metric": "~50% LOCAL",
+      "current": "Target Domestic Value Addition in Cleantech",
+      "title": "Critical Minerals, Refining & Supply Resilience",
+      "urgency": "IMPORT SUBSTITUTION",
+      "summary": "Solar cells, battery chemistries, permanent magnets, and wind nacelles still rely on imported upstream materials. India needs overseas mineral offtake, domestic refining, and specialty alloy capacity.",
+      "capital_need": "Dedicated mineral processing plants, battery cell gigafactories, and high-grade steel/aluminium downstream lines.",
+      "linked_sectors": ["mining-minerals", "steel-metals", "chemicals", "ev-mobility"],
+      "key_policies": ["National Critical Mineral Mission", "Basic Customs Duty Exemptions on Inputs", "24 Self-Reliant Sub-Sectors"],
+      "benchmarks": [
+        {"label": "Target Cleantech Localisation", "value": "~50%"},
+        {"label": "Wind Nacelle Import Cost Gap", "value": "10–30%"},
+        {"label": "Core Sector Oct 2026 Growth", "value": "+10.9% YoY"}
+      ]
+    },
+    {
+      "id": "logistics-maritime",
+      "metric": "1,668 MMT",
+      "current": "FY26 Port Cargo · 95% Trade Value by Sea",
+      "title": "Multimodal Logistics, Ports & Freight Speed",
+      "urgency": "EXPORT COMPETITIVENESS",
+      "summary": "With 95% of India's trade value moving by sea across 12 major and 217 non-major ports, cutting multimodal transit costs and expanding dedicated freight, rail, and cold-chain corridors is vital for export scale.",
+      "capital_need": "Port mechanization, coastal shipping, 350–400 airports by 2047 (up from 157), and industrial corridor connectivity.",
+      "linked_sectors": ["logistics-ports", "railways", "aviation", "construction-infra"],
+      "key_policies": ["PM Gati Shakti", "National Industrial Corridor Programme", "Bharat Marine Insurance Pool ($1.5B)"],
+      "benchmarks": [
+        {"label": "FY26 Port Cargo Volume", "value": "1,668 MMT"},
+        {"label": "Inland Waterways Network", "value": "14,500+ km"},
+        {"label": "Target Airports (2047)", "value": "350–400"}
+      ]
     }
   ],
   "sectors": [
     {
       "id": "semicon",
-      "name": "Semiconductors & Electronics",
-      "icon": "cpu",
-      "headlineMetric": "₹1,27,500 Cr",
-      "headlineLabel": "Semicon 2.0 Outlay (Jul 2026)",
-      "summary": "Phase 2 (Semicon 2.0) deepens design, equipment/materials, fabs, ATMP/OSAT, R&D, and talent after ISM's ₹76,000 Cr base, with Gujarat ATMP/OSAT plants entering commercial production in 2026.",
+      "num": "01",
+      "name": "Semiconductors & Fabs",
+      "metric": "₹1,27,500 Cr",
+      "metricLabel": "Semicon 2.0 Outlay",
+      "needTag": "90%+ chip import reliance; 12 ISM projects (₹1.64L Cr) scaling fabs & OSAT.",
       "companies": [
-        {
-          "name": "Micron Technology",
-          "rating": "TIER-A",
-          "segment": "Sanand ATMP (DRAM & NAND)",
-          "status": "Commercial Production (Feb 2026)",
-          "performance": "Commenced commercial assembly, packaging, and test operations in Sanand, Gujarat in late February 2026 on its $2.75B ATMP facility.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/MicronSanJose.png/250px-MicronSanJose.png"
-        },
-        {
-          "name": "Kaynes Semicon",
-          "rating": "TIER-A",
-          "segment": "Sanand OSAT",
-          "status": "Commercial Production (Mar 2026)",
-          "performance": "Reached commercial production in Sanand in March 2026 (~14 months after groundbreaking), scaling multi-chip module and packaging capacity."
-        },
-        {
-          "name": "CG Power (CG Semi)",
-          "rating": "TIER-A",
-          "segment": "Sanand OSAT (G1 & G2)",
-          "status": "Pilot & Commercial Rollout (2026)",
-          "performance": "Advanced OSAT operations in Gujarat following pilot line commissioning and July 2026 assembly/packaging/test ramp under ISM."
-        },
-        {
-          "name": "Tata Electronics (w/ PSMC)",
-          "rating": "TIER-B",
-          "segment": "Dholera Silicon Fab & Assam OSAT",
-          "status": "Under Construction",
-          "performance": "Building India's flagship silicon foundry at Dholera (₹91,526 Cr approved value) alongside packaging expansion, with commercial-scale output targeted later in the decade.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Tata_logo.svg/250px-Tata_logo.svg.png"
-        },
-        {
-          "name": "HCL–Foxconn JV ('India Chip')",
-          "rating": "TIER-C",
-          "segment": "YEIDA Jewar Packaging / OSAT",
-          "status": "Early Buildout",
-          "performance": "Broke ground at YEIDA, Jewar in Uttar Pradesh to establish a domestic chip packaging/OSAT footprint alongside newer ISM approvals."
-        }
-      ],
-      "image": "https://plus.unsplash.com/premium_photo-1664301926600-5d25b8af1fca?fm=jpg&q=60&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        {"name": "CG Power & Industrial Solutions", "ticker": "CGPOWER", "role": "Sanand OSAT (G1/G2)", "irUrl": "https://www.cgglobal.com/investors"},
+        {"name": "Kaynes Technology India", "ticker": "KAYNES", "role": "Sanand OSAT Commercial", "irUrl": "https://www.kaynestechnology.co.in/investors.html"},
+        {"name": "Dixon Technologies", "ticker": "DIXON", "role": "Display & Semiconductor Ecosystem", "irUrl": "https://www.dixoninfo.com/investor-relations.php"},
+        {"name": "Tata Elxsi", "ticker": "TATAELXSI", "role": "Chip Design & Embedded Systems", "irUrl": "https://www.tataelxsi.com/investors"}
+      ]
     },
     {
       "id": "defence",
-      "name": "Defence & Aerospace",
-      "icon": "shield",
-      "headlineMetric": "₹1.78 Lakh Cr",
-      "headlineLabel": "FY26 Production (+15.6% YoY)",
-      "summary": "India's defence output hit ₹1.78 lakh crore in FY26 and exports rose 62.66% to ₹38,424 crore, with three Indian PSUs in SIPRI's 2025 top 100 arms producers ranking.",
+      "num": "02",
+      "name": "Aerospace & Defence",
+      "metric": "₹1.78 Lakh Cr",
+      "metricLabel": "FY26 Domestic Output",
+      "needTag": "Indigenising aero-engines, missiles, radars & naval platforms; exports hit ₹38,424 Cr.",
       "companies": [
-        {
-          "name": "Hindustan Aeronautics (HAL)",
-          "rating": "TIER-A",
-          "segment": "Military Aircraft, Helicopters & Aero-Engines",
-          "status": "SIPRI #48 · $4.01B Arms Rev",
-          "performance": "Ranked #48 globally in SIPRI's 2025 arms list (+6.6% YoY) with multi-year fighter/helicopter backlog and execution milestones in focus.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hindustan_Aeronautics_Limited_Logo.png"
-        },
-        {
-          "name": "Bharat Electronics (BEL)",
-          "rating": "TIER-A",
-          "segment": "Defence Electronics & Radar/EW",
-          "status": "SIPRI #62 · $2.7B Arms Rev",
-          "performance": "Ranked #62 globally on SIPRI's 2025 list with ~11% YoY arms revenue expansion driven by indigenous defence electronics demand."
-        },
-        {
-          "name": "Mazagon Dock Shipbuilders",
-          "rating": "TIER-A",
-          "segment": "Warships & Submarines",
-          "status": "SIPRI #96 · Naval Shipbuilding",
-          "performance": "Entered SIPRI's 2025 top 100 at #96; maintains a high-moat naval warship and submarine build profile backed by maritime capex."
-        },
-        {
-          "name": "Bharat Dynamics (BDL)",
-          "rating": "TIER-B",
-          "segment": "Missiles & Underwater Weapons",
-          "status": "Core Munitions & Missile PSU",
-          "performance": "Benefits from elevated defence capex and missile/munitions demand while managing lumpy quarterly delivery schedules."
-        },
-        {
-          "name": "Data Patterns / Paras Defence",
-          "rating": "TIER-C",
-          "segment": "Avionics, RF, Space & Precision Systems",
-          "status": "High-Beta Private Tier",
-          "performance": "Captures private-sector defence/space electronics and subsystem growth, though high valuation multiples create sharper volatility."
-        }
-      ],
-      "image": "https://plus.unsplash.com/premium_photo-1664299030248-3c2852c3a8e1?fm=jpg&q=60&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        {"name": "Hindustan Aeronautics (HAL)", "ticker": "HAL", "role": "Fighter Aircraft & Helicopters", "irUrl": "https://hal-india.co.in/investor"},
+        {"name": "Bharat Electronics (BEL)", "ticker": "BEL", "role": "Radars, EW & Defence Electronics", "irUrl": "https://bel-india.in/investors/"},
+        {"name": "Mazagon Dock Shipbuilders", "ticker": "MAZDOCK", "role": "Destroyers, Frigates & Submarines", "irUrl": "https://mazagondock.in/English/pages/Financial"},
+        {"name": "Bharat Dynamics (BDL)", "ticker": "BDL", "role": "Missiles & Guided Weapons", "irUrl": "https://bdl-india.in/financial-results"},
+        {"name": "Solar Industries India", "ticker": "SOLARINDS", "role": "Ammunition, Propellants & UAVs", "irUrl": "https://solargroup.com/investor-relations/"}
+      ]
     },
     {
-      "id": "energy",
-      "name": "Renewable Energy & Storage",
-      "icon": "atom",
-      "headlineMetric": "10.14 GWh",
-      "headlineLabel": "AGEL Khavda BESS (Dec 2026)",
-      "summary": "India's grid-scale battery energy storage crossed rapid commissioning milestones in 2026 as utility solar-plus-storage and Khavda capacity scaled up.",
+      "id": "renewables",
+      "num": "03",
+      "name": "Renewable Energy & BESS",
+      "metric": "440 GW",
+      "metricLabel": "2030 Target (₹3L Cr/yr)",
+      "needTag": "Doubling ~200 GW RE capacity + grid-scale battery storage for round-the-clock power.",
       "companies": [
-        {
-          "name": "Adani Green Energy (AGEL)",
-          "rating": "TIER-A",
-          "segment": "Utility Solar, Wind, Hybrid & BESS",
-          "status": "10.14 GWh BESS · 20.76 GW RE",
-          "performance": "Commissioned 3,510 MWh at Khavda in Dec 2026 to reach 10,142 MWh operational BESS (~50% of India's grid storage) and 20,762.70 MW RE capacity.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Adani_Green_Energy_logo.svg/250px-Adani_Green_Energy_logo.svg.png"
-        },
-        {
-          "name": "NTPC / NTPC Green Energy",
-          "rating": "TIER-A",
-          "segment": "Utility Renewables & Khavda BESS",
-          "status": "Active Auction & Capacity Rollout",
-          "performance": "Announced winners for 1,100 MW / 3,300 MWh BESS across four Khavda blocks in Nov 2026 while scaling utility solar/hybrid assets."
-        },
-        {
-          "name": "Tata Power",
-          "rating": "TIER-B",
-          "segment": "Clean Generation, Grid & EPC",
-          "status": "Steady Utility & Transition Play",
-          "performance": "Balances regulated utility/grid stability with renewable generation and clean-energy project execution."
-        },
-        {
-          "name": "JSW Energy",
-          "rating": "TIER-B",
-          "segment": "Power Generation & Storage",
-          "status": "Capacity Expansion Phase",
-          "performance": "Expanding renewable and storage generation footprint alongside broader thermal/power portfolio transitions."
-        },
-        {
-          "name": "Sterling & Wilson / Pace Digitek",
-          "rating": "TIER-C",
-          "segment": "Turnkey BESS & Renewable EPC",
-          "status": "Order Execution / Watchlist",
-          "performance": "Won Khavda BESS turnkey blocks in Nov 2026; performance hinges on execution margins amid aggressive storage tariff competition."
-        }
-      ],
-      "image": "https://images.unsplash.com/photo-1589276534126-adef63a95e05?fm=jpg&q=60&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        {"name": "Adani Green Energy", "ticker": "ADANIGREEN", "role": "20.76 GW RE · 10.14 GWh BESS", "irUrl": "https://www.adanigreenenergy.com/investors/investor-downloads"},
+        {"name": "NTPC / NTPC Green", "ticker": "NTPC", "role": "Utility Solar, Wind & Khavda BESS", "irUrl": "https://ntpc.co.in/investors/financial-performance/financial-results"},
+        {"name": "Tata Power", "ticker": "TATAPOWER", "role": "Solar Mfg, Rooftop & Clean Grid", "irUrl": "https://www.tatapower.com/investor-resource-center"},
+        {"name": "Waaree Energies", "ticker": "WAAREEENER", "role": "Solar PV Modules & Cell Mfg", "irUrl": "https://waaree.com/investor-relations/"}
+      ]
     },
     {
-      "id": "banking",
-      "name": "Banking & Credit",
-      "icon": "landmark",
-      "headlineMetric": "19.54% YoY",
-      "headlineLabel": "SCB Credit Growth (Oct 31, 2026)",
-      "summary": "Scheduled commercial bank credit reached ₹231.82 lakh crore (+19.54% YoY) vs. ₹282.51 lakh crore deposits (+16.86% YoY) as of Oct 31, 2026, keeping CD ratios near ~82.1%.",
+      "id": "power-grid",
+      "num": "04",
+      "name": "Power Transmission & Grid",
+      "metric": "776,330 MVA",
+      "metricLabel": "Transformer Need by FY27",
+      "needTag": "9 HVDC corridors (33.25 GW) needed to evacuate Khavda & Rajasthan renewable power.",
       "companies": [
-        {
-          "name": "ICICI Bank",
-          "rating": "TIER-A",
-          "segment": "Private Banking · D-SIB",
-          "status": "Retained D-SIB (Nov 2026)",
-          "performance": "Retained in RBI's 2026 D-SIB list; maintains strong credit growth, asset quality discipline, and return ratios among large private peers."
-        },
-        {
-          "name": "HDFC Bank",
-          "rating": "TIER-A",
-          "segment": "Private Banking · D-SIB",
-          "status": "Retained D-SIB · LDR Rebalancing",
-          "performance": "Retained as a 2026 RBI D-SIB; continues scaling deposit mobilization and calibrating loan-to-deposit ratios post-merger."
-        },
-        {
-          "name": "State Bank of India (SBI)",
-          "rating": "TIER-A",
-          "segment": "Public Sector Banking · D-SIB",
-          "status": "Retained D-SIB (Nov 2026)",
-          "performance": "India's largest lender remains a 2026 RBI D-SIB, participating heavily in retail, MSME, and corporate credit expansion.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/State_Bank_of_India.svg/250px-State_Bank_of_India.svg.png"
-        },
-        {
-          "name": "Kotak Mahindra Bank",
-          "rating": "TIER-B",
-          "segment": "Private Banking & Wealth/Credit",
-          "status": "Steady Execution",
-          "performance": "Tracks retail and commercial loan growth alongside deposit competition and margin management across the cycle."
-        },
-        {
-          "name": "Axis Bank",
-          "rating": "TIER-B",
-          "segment": "Private Banking",
-          "status": "Core Large-Bank Peer",
-          "performance": "Competing across retail, SME, and corporate credit books while managing deposit costs and net interest margin pressures."
-        }
-      ],
-      "image": "https://plus.unsplash.com/premium_photo-1755147329367-5ca6f106b27b?fm=jpg&q=60&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        {"name": "Power Grid Corp of India", "ticker": "POWERGRID", "role": "Inter-State HVDC Transmission", "irUrl": "https://www.powergrid.in/en/investor-relations"},
+        {"name": "Adani Energy Solutions", "ticker": "ADANIENSOL", "role": "HVDC Links & Smart Metering", "irUrl": "https://www.adanienergysolutions.com/investors"},
+        {"name": "Hitachi Energy India", "ticker": "POWERINDIA", "role": "HVDC Converters & Grid Automation", "irUrl": "https://www.hitachienergy.com/in/en/investor-relations"},
+        {"name": "Transformers & Rectifiers (TARIL)", "ticker": "TARIL", "role": "EHV Power & Reactor Transformers", "irUrl": "https://transformerindia.com/investors/"}
+      ]
     },
     {
-      "id": "pharma",
-      "name": "Pharmaceuticals",
-      "icon": "pill",
-      "headlineMetric": "₹2,61,790 Cr",
-      "headlineLabel": "IPM Annual Value (Sep 2026, +10.9%)",
-      "summary": "Indian pharma expands across domestic chronic/specialty care, CDMO/APIs, and global generics (~40% of US generics supply), with zero-duty Canada CEPA access flagged in Dec 2026.",
+      "id": "capital-goods",
+      "num": "05",
+      "name": "Capital Goods & Machinery",
+      "metric": "21.5% GVA",
+      "metricLabel": "Share of Mfg GVA ($90B)",
+      "needTag": "Replacing imported CNC machine tools, turbines, process plant & industrial robotics.",
       "companies": [
-        {
-          "name": "Sun Pharmaceutical Industries",
-          "rating": "TIER-A",
-          "segment": "Specialty & Branded Generics",
-          "status": "#1 by Revenue & Market Cap",
-          "performance": "Leads Indian pharma scale (₹58,462 Cr FY26 revenue; ~₹4.52–4.62 lakh Cr market cap) anchored by specialty drugs and strong domestic market share.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Logo_Sun_Pharmaceutical.png/250px-Logo_Sun_Pharmaceutical.png"
-        },
-        {
-          "name": "Divi's Laboratories",
-          "rating": "TIER-A",
-          "segment": "APIs & Custom Synthesis / CDMO",
-          "status": "Strong Q2/Recent Growth",
-          "performance": "Benefiting from custom synthesis and API demand with strong quarterly revenue and profit expansion (~₹2.97–3.38 lakh Cr market cap)."
-        },
-        {
-          "name": "Lupin",
-          "rating": "TIER-A",
-          "segment": "Generics, Respiratory & Anti-TB/Specialty",
-          "status": "High ROE (~21.7%–30%) · Lower P/E",
-          "performance": "Stands out among large peers for strong return on equity and comparatively moderate valuation multiples."
-        },
-        {
-          "name": "Cipla",
-          "rating": "TIER-B",
-          "segment": "Respiratory, Chronic & Global Generics",
-          "status": "Net-Cash / Low Leverage",
-          "performance": "Maintains a virtually debt-free balance sheet and strong respiratory/chronic franchise despite recent quarterly profit fluctuations."
-        },
-        {
-          "name": "Dr. Reddy's / Zydus Lifesciences",
-          "rating": "TIER-B",
-          "segment": "Generics, Biosimilars & Specialty",
-          "status": "Diversified Global Peers",
-          "performance": "Both command ~₹1.14–1.25 lakh Cr market caps with broad US, emerging market, and domestic formulation footprints."
-        }
-      ],
-      "image": "https://plus.unsplash.com/premium_photo-1663011253265-9b5cb2b5ac92?fm=jpg&q=60&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        {"name": "Larsen & Toubro (L&T)", "ticker": "LT", "role": "Heavy Engineering & EPC", "irUrl": "https://investors.larsentoubro.com/"},
+        {"name": "Siemens India", "ticker": "SIEMENS", "role": "Industrial Automation & Electrification", "irUrl": "https://www.siemens.com/in/en/company/investor-relations.html"},
+        {"name": "ABB India", "ticker": "ABB", "role": "Robotics, Motion & Smart Power", "irUrl": "https://new.abb.com/indian-subcontinent/investors"},
+        {"name": "Cummins India", "ticker": "CUMMINSIND", "role": "Data Centre Backup & Powergens", "irUrl": "https://www.cummins.com/en/in/investors"}
+      ]
+    },
+    {
+      "id": "electronics",
+      "num": "06",
+      "name": "ESDM & Consumer Electronics",
+      "metric": "+34.9% YoY",
+      "metricLabel": "Optical & Electronic Growth",
+      "needTag": "Shifting from SKD smartphone/TV assembly to local PCBs, camera modules & components.",
+      "companies": [
+        {"name": "Dixon Technologies", "ticker": "DIXON", "role": "Mobile, IT Hardware & EMS", "irUrl": "https://www.dixoninfo.com/investor-relations.php"},
+        {"name": "Amber Enterprises India", "ticker": "AMBER", "role": "HVAC, PCBs & Railway Subsystems", "irUrl": "https://www.ambergroupindia.com/investor-relations/"},
+        {"name": "Syrma SGS Technology", "ticker": "SYRMA", "role": "Industrial & Auto EMS", "irUrl": "https://www.syrmasgs.com/investor-relations/"},
+        {"name": "Avalon Technologies", "ticker": "AVALON", "role": "Box-Build & Clean Energy PCBA", "irUrl": "https://www.avalontec.com/investors/"}
+      ]
+    },
+    {
+      "id": "auto",
+      "num": "07",
+      "name": "Automotive & Auto Components",
+      "metric": "+33.5% YoY",
+      "metricLabel": "Motor Vehicle Output Growth",
+      "needTag": "Export hub for precision powertrain, braking, forging & zero-duty Canada CEPA access.",
+      "companies": [
+        {"name": "Mahindra & Mahindra", "ticker": "M&M", "role": "SUVs, Tractors & EV Platforms", "irUrl": "https://www.mahindra.com/investor-relations"},
+        {"name": "Maruti Suzuki India", "ticker": "MARUTI", "role": "Passenger Vehicles & Exports", "irUrl": "https://www.marutisuzuki.com/corporate/investors"},
+        {"name": "Bajaj Auto", "ticker": "BAJAJ-AUTO", "role": "2W/3W Global Exports & Chetak EV", "irUrl": "https://www.bajajauto.com/investors"},
+        {"name": "Samvardhana Motherson", "ticker": "MOTHERSON", "role": "Global Wiring, Modules & Aerospace", "irUrl": "https://www.motherson.com/investors"}
+      ]
+    },
+    {
+      "id": "ev-mobility",
+      "num": "08",
+      "name": "EVs & Battery Ecosystem",
+      "metric": "25–40% EV",
+      "metricLabel": "FY30 2W/3W/Bus Share",
+      "needTag": "Localising LFP/NMC cell chemistry, traction motors, BMS & fast-charging corridors.",
+      "companies": [
+        {"name": "Tata Motors", "ticker": "TATAMOTORS", "role": "Passenger & Commercial EVs", "irUrl": "https://www.tatamotors.com/investors/"},
+        {"name": "Exide Industries", "ticker": "EXIDEIND", "role": "Li-Ion Cell Gigafactory (Bengaluru)", "irUrl": "https://www.exideindustries.com/investors/"},
+        {"name": "Amara Raja Energy & Mobility", "ticker": "ARE&M", "role": "Telangana Li-Ion Gigafactory", "irUrl": "https://www.amararaja.com/investors"},
+        {"name": "Olectra Greentech", "ticker": "OLECTRA", "role": "Electric Buses & State Fleet Electrification", "irUrl": "https://olectra.com/investor-relations/"}
+      ]
     },
     {
       "id": "it-gcc",
-      "name": "IT-BPM & GCCs",
-      "icon": "code-2",
-      "headlineMetric": "$315B",
-      "headlineLabel": "FY26 IT-BPM Rev · $98.4B GCCs",
-      "summary": "IT-BPM reached ~$315B in FY26 and India's 2,117 GCCs hit $98.4B, while AI automation pressures legacy seat-based billing and drives GCC carve-outs/acquisitions.",
+      "num": "09",
+      "name": "IT-BPM & Global Capability Centres",
+      "metric": "$315B / $98.4B",
+      "metricLabel": "FY26 IT Rev · 2,117 GCCs",
+      "needTag": "Transitioning from seat-based IT outsourcing to AI engineering, ER&D & sovereign cloud.",
       "companies": [
-        {
-          "name": "TCS",
-          "rating": "TIER-B",
-          "segment": "Enterprise IT, AI & GCC Deals",
-          "status": "Scale Leader · AI Lab & Carve-outs",
-          "performance": "Leads tier-1 operating profitability and scale while launching AI engineering hubs (including Bengaluru with NVIDIA) and acquiring GCC operations.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Tcs-logo-1.svg/250px-Tcs-logo-1.svg.png"
-        },
-        {
-          "name": "Infosys",
-          "rating": "TIER-B",
-          "segment": "Digital, AI Platforms & GCC Transformation",
-          "status": "AI-First GCC Push",
-          "performance": "Expanding AI and healthcare/GCC capabilities via acquisitions (Stratus.AI, Optimum Healthcare IT) amid selective discretionary IT budgets.",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Infosys_logo.svg/250px-Infosys_logo.svg.png"
-        },
-        {
-          "name": "HCLTech",
-          "rating": "TIER-B",
-          "segment": "ER&D, Software & Enterprise IT",
-          "status": "Steady ER&D & GCC M&A",
-          "performance": "Leverages engineering R&D and enterprise software alongside GCC acquisitions while managing headcount efficiency."
-        },
-        {
-          "name": "Wipro",
-          "rating": "TIER-C",
-          "segment": "IT Services, Cloud & GCC Acquisition",
-          "status": "Turnaround & Headcount Reset",
-          "performance": "Acquired Mindsprint for long-term revenue visibility while navigating subdued organic growth and workforce adjustments."
-        },
-        {
-          "name": "Tech Mahindra / LTIMindtree",
-          "rating": "TIER-C",
-          "segment": "Telecom, Enterprise Digital & AI Deals",
-          "status": "Selective Recovery / Watchlist",
-          "performance": "Focused on AI-led deal conversion and margin recovery amid cautious enterprise tech spending."
-        }
-      ],
-      "image": "https://images.unsplash.com/photo-1760623712988-d0fcb242ae64?fm=jpg&q=60&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        {"name": "Tata Consultancy Services (TCS)", "ticker": "TCS", "role": "Enterprise AI & Cloud Transformation", "irUrl": "https://www.tcs.com/investor-relations"},
+        {"name": "Infosys", "ticker": "INFY", "role": "Topaz AI & GCC Modernization", "irUrl": "https://www.infosys.com/investors/reports-filings.html"},
+        {"name": "HCLTech", "ticker": "HCLTECH", "role": "Engineering R&D & Software", "irUrl": "https://www.hcltech.com/investor-relations/financial-results"},
+        {"name": "LTIMindtree", "ticker": "LTIM", "role": "Data, Cloud & BFSI Digital", "irUrl": "https://www.ltimindtree.com/investors/"}
+      ]
+    },
+    {
+      "id": "banking-finance",
+      "num": "10",
+      "name": "Banking, NBFCs & Capital Markets",
+      "metric": "₹231.82L Cr",
+      "metricLabel": "Bank Credit (+19.54% YoY)",
+      "needTag": "Mobilising low-cost deposits & project finance for industrial capex while keeping GNPAs low.",
+      "companies": [
+        {"name": "HDFC Bank", "ticker": "HDFCBANK", "role": "D-SIB Private Banking Leader", "irUrl": "https://www.hdfc.bank.in/about-us/investor-relations"},
+        {"name": "ICICI Bank", "ticker": "ICICIBANK", "role": "D-SIB Corporate & Retail Credit", "irUrl": "https://www.icici.bank.in/about-us/qfr"},
+        {"name": "State Bank of India (SBI)", "ticker": "SBIN", "role": "D-SIB Infra & MSME Financing", "irUrl": "https://sbi.bank.in/web/investor-relations/annual-report"},
+        {"name": "Bajaj Finance", "ticker": "BAJFINANCE", "role": "Consumer & SME Digital Lending", "irUrl": "https://www.aboutbajajfinserv.com/finance-investor-relations"}
+      ]
+    },
+    {
+      "id": "pharma",
+      "num": "11",
+      "name": "Pharmaceuticals & APIs",
+      "metric": "₹2,61,790 Cr",
+      "metricLabel": "IPM Value (+10.9% YoY)",
+      "needTag": "60% global vaccine & 20% generic share; reducing key starting material (KSM/API) imports.",
+      "companies": [
+        {"name": "Sun Pharmaceutical Industries", "ticker": "SUNPHARMA", "role": "Specialty & Branded Formulations", "irUrl": "https://sunpharma.com/investors/"},
+        {"name": "Divi's Laboratories", "ticker": "DIVISLAB", "role": "Custom Synthesis & APIs", "irUrl": "https://www.divislabs.com/investor-relations/reports-and-filings/annual-reporting/"},
+        {"name": "Cipla", "ticker": "CIPLA", "role": "Respiratory, Chronic & US Generics", "irUrl": "https://www.cipla.com/investors"},
+        {"name": "Dr. Reddy's Laboratories", "ticker": "DRREDDY", "role": "Complex Generics & Biosimilars", "irUrl": "https://www.drreddys.com/investor"}
+      ]
+    },
+    {
+      "id": "healthcare-medtech",
+      "num": "12",
+      "name": "Healthcare & Medical Devices",
+      "metric": "70%+ Import",
+      "metricLabel": "High-End MedTech Import Gap",
+      "needTag": "Scaling Tier-2/3 hospital beds & domestic MRI, CT, diagnostic and surgical device plants.",
+      "companies": [
+        {"name": "Apollo Hospitals Enterprise", "ticker": "APOLLOHOSP", "role": "Quaternary Care & Diagnostics", "irUrl": "https://www.apollohospitals.com/corporate/investor-relations/"},
+        {"name": "Max Healthcare Institute", "ticker": "MAXHEALTH", "role": "Metro Hospital Network", "irUrl": "https://www.maxhealthcare.in/investors"},
+        {"name": "Poly Medicure", "ticker": "POLYMED", "role": "Indigenous Medical Devices & Exports", "irUrl": "https://www.polymedicure.com/investor-relations/"},
+        {"name": "Syngene International", "ticker": "SYNGENE", "role": "Biologics CDMO & Contract R&D", "irUrl": "https://www.syngeneintl.com/investors/"}
+      ]
+    },
+    {
+      "id": "chemicals",
+      "num": "13",
+      "name": "Chemicals & Petrochemicals",
+      "metric": "4.5x by 2040",
+      "metricLabel": "Projected Sector Expansion",
+      "needTag": "Import substitution in fluorochemicals, battery electrolytes, agro-intermediates & polymers.",
+      "companies": [
+        {"name": "Reliance Industries", "ticker": "RELIANCE", "role": "O2C, Polymers & New Energy Materials", "irUrl": "https://www.ril.com/investors/financial-reporting"},
+        {"name": "SRF", "ticker": "SRF", "role": "Fluorochemicals & Specialty Intermediates", "irUrl": "https://www.srf.com/investors/"},
+        {"name": "PI Industries", "ticker": "PIIND", "role": "Agchem CSM & Pharma Intermediates", "irUrl": "https://www.piindustries.com/investor-relations/"},
+        {"name": "Deepak Nitrite", "ticker": "DEEPAKNTR", "role": "Phenolics & Import-Substitute Intermediates", "irUrl": "https://www.godeepak.com/investors/"}
+      ]
+    },
+    {
+      "id": "steel-metals",
+      "num": "14",
+      "name": "Steel, Aluminium & Alloys",
+      "metric": "300 MTPA",
+      "metricLabel": "2030 Crude Steel Target",
+      "needTag": "Specialty electrical steel (CRGO), defence-grade alloys & low-carbon green steel capacity.",
+      "companies": [
+        {"name": "JSW Steel", "ticker": "JSWSTEEL", "role": "Flat/Long Steel & Coated Products", "irUrl": "https://www.jswsteel.in/investors"},
+        {"name": "Tata Steel", "ticker": "TATASTEEL", "role": "Integrated Steel & Kalinganagar Expansion", "irUrl": "https://www.tatasteel.com/investors/"},
+        {"name": "Hindalco Industries", "ticker": "HINDALCO", "role": "Aluminium, Copper & FRP Rolling", "irUrl": "https://www.hindalco.com/investors"},
+        {"name": "National Aluminium (NALCO)", "ticker": "NATIONALUM", "role": "Bauxite, Alumina & Smelting", "irUrl": "https://nalcoindia.com/investors/"}
+      ]
+    },
+    {
+      "id": "mining-minerals",
+      "num": "15",
+      "name": "Critical Minerals & Mining",
+      "metric": "+26.4% YoY",
+      "metricLabel": "Iron Ore Output (Oct 2026)",
+      "needTag": "Domestic refining of lithium, rare-earth NdFeB magnets, graphite & copper concentrates.",
+      "companies": [
+        {"name": "NMDC", "ticker": "NMDC", "role": "Iron Ore & Strategic Mineral Exploration", "irUrl": "https://www.nmdc.co.in/investors"},
+        {"name": "Coal India", "ticker": "COALINDIA", "role": "Baseload Fuel & Critical Mineral Bids", "irUrl": "https://www.coalindia.in/departments/investor-relations/"},
+        {"name": "Hindustan Copper", "ticker": "HINDCOPPER", "role": "Domestic Copper Ore & Cathodes", "irUrl": "https://www.hindustancopper.com/Page/InvestorRelation"},
+        {"name": "Vedanta", "ticker": "VEDL", "role": "Zinc, Aluminium, Silver & Oil/Gas", "irUrl": "https://www.vedantalimited.com/eng/investor-relations.php"}
+      ]
+    },
+    {
+      "id": "construction-infra",
+      "num": "16",
+      "name": "Construction, Cement & Urban Infra",
+      "metric": "+9.8% YoY",
+      "metricLabel": "Q2 FY27 Construction GVA",
+      "needTag": "1,000+ km metro rail, expressways, industrial smart cities & affordable urban housing.",
+      "companies": [
+        {"name": "UltraTech Cement", "ticker": "ULTRACEMCO", "role": "150+ MTPA Grey & Ready-Mix Cement", "irUrl": "https://www.ultratechcement.com/investors"},
+        {"name": "Larsen & Toubro (L&T)", "ticker": "LT", "role": "Metro, Expressways & Water Infra", "irUrl": "https://investors.larsentoubro.com/"},
+        {"name": "DLF", "ticker": "DLF", "role": "Grade-A Commercial & Urban Housing", "irUrl": "https://www.dlf.in/investor.php"},
+        {"name": "KEC International", "ticker": "KEC", "role": "Civil, T&D & Urban Transit EPC", "irUrl": "https://www.kecrpg.com/investors"}
+      ]
+    },
+    {
+      "id": "railways",
+      "num": "17",
+      "name": "Railways & Rolling Stock",
+      "metric": "40,000+",
+      "metricLabel": "Vande Bharat Coach Upgrades",
+      "needTag": "Dedicated freight corridors, Kavach ATP safety rollout, locomotives & metro coaches.",
+      "companies": [
+        {"name": "Indian Railway Finance Corp (IRFC)", "ticker": "IRFC", "role": "Rolling Stock & Rail Capex Financing", "irUrl": "https://irfc.co.in/investors"},
+        {"name": "Rail Vikas Nigam (RVNL)", "ticker": "RVNL", "role": "Track Doubling, Electrification & Metro", "irUrl": "https://rvnl.org/investor-corner"},
+        {"name": "Titagarh Rail Systems", "ticker": "TITAGARH", "role": "Freight Wagons, Vande Bharat & Metro", "irUrl": "https://www.titagarh.in/investors"},
+        {"name": "Jupiter Wagons", "ticker": "JWL", "role": "Railway Wagons, Wheelsets & Brakes", "irUrl": "https://jupiterwagons.com/investors/"}
+      ]
+    },
+    {
+      "id": "logistics-ports",
+      "num": "18",
+      "name": "Ports, Shipping & Logistics",
+      "metric": "1,668 MMT",
+      "metricLabel": "FY26 Cargo (12 Major + 217 Ports)",
+      "needTag": "Cutting logistics cost below 8% of GDP via coastal shipping, inland waterways & multimodal parks.",
+      "companies": [
+        {"name": "Adani Ports & SEZ", "ticker": "ADANIPORTS", "role": "450+ MMT Port & Multimodal Logistics", "irUrl": "https://www.adaniports.com/Investors"},
+        {"name": "Container Corp of India (CONCOR)", "ticker": "CONCOR", "role": "Rail-Linked Inland Container Depots", "irUrl": "https://concorindia.co.in/InvestorRelations.aspx"},
+        {"name": "Cochin Shipyard", "ticker": "COCHINSHIP", "role": "Commercial/Defence Shipbuilding & MRO", "irUrl": "https://cochinshipyard.in/investor"},
+        {"name": "Delhivery", "ticker": "DELHIVERY", "role": "Express Parcel & Supply Chain Tech", "irUrl": "https://www.delhivery.com/investor-relations"}
+      ]
+    },
+    {
+      "id": "aviation",
+      "num": "19",
+      "name": "Aviation & MRO Infrastructure",
+      "metric": "350–400",
+      "metricLabel": "2047 Airport Target (157 Today)",
+      "needTag": "Domestic airframe/engine MRO hubs so Indian carriers stop sending jets abroad for checks.",
+      "companies": [
+        {"name": "InterGlobe Aviation (IndiGo)", "ticker": "INDIGO", "role": "60%+ Domestic Share & International Hub", "irUrl": "https://www.goindigo.in/information/investor-relations.html"},
+        {"name": "GMR Airports", "ticker": "GMRAIRPORT", "role": "Delhi, Hyderabad & Goa Airport Hubs", "irUrl": "https://investor.gmrairports.com/"},
+        {"name": "Hindustan Aeronautics (HAL)", "ticker": "HAL", "role": "Civil/Defence MRO & Regional Transport", "irUrl": "https://hal-india.co.in/investor"},
+        {"name": "Dynamatic Technologies", "ticker": "DYNAMATIC", "role": "Airbus & Boeing Aerostructures", "irUrl": "https://www.dynamatics.com/investors/"}
+      ]
+    },
+    {
+      "id": "telecom-digital",
+      "num": "20",
+      "name": "Telecom, 5G & Digital Public Infra",
+      "metric": "185B+ UPI",
+      "metricLabel": "₹260.56T Annual UPI Volume",
+      "needTag": "Fiberising cell towers, satellite broadband, Indigenous 5G/6G stack & sovereign cloud.",
+      "companies": [
+        {"name": "Bharti Airtel", "ticker": "BHARTIARTL", "role": "5G, Nxtra Data Centres & Enterprise", "irUrl": "https://www.airtel.in/about-bharti/equity"},
+        {"name": "Reliance Industries (Jio)", "ticker": "RELIANCE", "role": "5G Core, Fiber & AI Cloud Infrastructure", "irUrl": "https://www.ril.com/investors/financial-reporting"},
+        {"name": "Indus Towers", "ticker": "INDUSTOWER", "role": "225,000+ Telecom Towers & Green Sites", "irUrl": "https://www.industowers.com/investor/"},
+        {"name": "Tejas Networks", "ticker": "TEJASNET", "role": "Indigenous 4G/5G RAN & Optical Gear", "irUrl": "https://www.tejasnetworks.com/investors/"}
+      ]
+    },
+    {
+      "id": "agri-food",
+      "num": "21",
+      "name": "Agri-Tech & Food Processing",
+      "metric": "2.3x by 2030",
+      "metricLabel": "Food Processing Demand Growth",
+      "needTag": "Reducing post-harvest cold-chain losses, precision irrigation & high-yield seed tech.",
+      "companies": [
+        {"name": "ITC", "ticker": "ITC", "role": "e-Choupal Agri Sourcing & Branded Foods", "irUrl": "https://www.itcportal.com/investor/index.aspx"},
+        {"name": "Coromandel International", "ticker": "COROMANDEL", "role": "Crop Nutrition, Nano-Fertilizers & Drones", "irUrl": "https://www.coromandel.biz/investors/"},
+        {"name": "UPL", "ticker": "UPL", "role": "Global Crop Protection & Biosolutions", "irUrl": "https://www.upl-ltd.com/investors"},
+        {"name": "Nestlé India", "ticker": "NESTLEIND", "role": "Packaged Nutrition & Dairy Processing", "irUrl": "https://www.nestle.in/investors"}
+      ]
+    },
+    {
+      "id": "textiles",
+      "num": "22",
+      "name": "Textiles, Apparel & Technical Fibres",
+      "metric": "0% Duty",
+      "metricLabel": "Canada CEPA ($15.89B Market)",
+      "needTag": "PM MITRA mega textile parks & man-made technical fibres (medical, defence, geotextiles).",
+      "companies": [
+        {"name": "Page Industries", "ticker": "PAGEIND", "role": "Apparel Manufacturing & Retail", "irUrl": "https://www.pageindustries.com/investor-relations"},
+        {"name": "K.P.R. Mill", "ticker": "KPRMILL", "role": "Integrated Yarn, Fabric & Garment Exports", "irUrl": "https://kprmilllimited.com/investors/"},
+        {"name": "Welspun Living", "ticker": "WELSPUNLIV", "role": "Home & Technical Textiles Exports", "irUrl": "https://www.welspunliving.com/investors"},
+        {"name": "Trident", "ticker": "TRIDENT", "role": "Vertically Integrated Terry & Yarn", "irUrl": "https://www.tridentindia.com/investors"}
+      ]
+    },
+    {
+      "id": "consumer-retail",
+      "num": "23",
+      "name": "Consumer Goods & E-Commerce",
+      "metric": "$325B by 2030",
+      "metricLabel": "E-Commerce Market (11% FMCG CAGR)",
+      "needTag": "Formalising rural distribution, quick-commerce supply chains & export-grade D2C brands.",
+      "companies": [
+        {"name": "Hindustan Unilever (HUL)", "ticker": "HINDUNILVR", "role": "Mass & Premium FMCG Distribution", "irUrl": "https://www.hul.co.in/investors/"},
+        {"name": "Titan Company", "ticker": "TITAN", "role": "Jewellery, Watches & Eyewear Retail", "irUrl": "https://www.titancompany.in/investors"},
+        {"name": "Eternal (Zomato / Blinkit)", "ticker": "ETERNAL", "role": "Quick-Commerce & Food Logistics", "irUrl": "https://www.eternal.com/investor-relations"},
+        {"name": "Trent", "ticker": "TRENT", "role": "Value Fashion & Grocery Retail Scale", "irUrl": "https://trentlimited.com/pages/investors"}
+      ]
+    },
+    {
+      "id": "robotics",
+      "num": "24",
+      "name": "Robotics, Drones & Space Tech",
+      "metric": "38th GII",
+      "metricLabel": "Global Innovation Rank (Up from 66)",
+      "needTag": "Industrial cobots, autonomous defence/agri drones & private orbital launch/satellite payloads.",
+      "companies": [
+        {"name": "Paras Defence & Space", "ticker": "PARAS", "role": "Space Optics, Drones & Quantum Systems", "irUrl": "https://parasdefence.com/investors"},
+        {"name": "ideaForge Technology", "ticker": "IDEAFORGE", "role": "Indigenous UAVs & Autonomous Mapping", "irUrl": "https://ideaforgetech.com/investor-relations"},
+        {"name": "Zen Technologies", "ticker": "ZENTEC", "role": "Counter-Drone Systems & Combat Simulators", "irUrl": "https://www.zentechnologies.com/investor-relations"},
+        {"name": "MTAR Technologies", "ticker": "MTARTECH", "role": "ISRO Liquid Propulsion & Clean Energy Precision", "irUrl": "https://mtar.in/investors/"}
+      ]
     }
   ]
 }
