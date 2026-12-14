@@ -17,8 +17,10 @@
   --sky:#38bdf8;
   --amber:#f59e0b;
   --emerald:#10b981;
-  --gx:50%;
-  --gy:22%;
+  --gx:50vw;
+  --gy:22vh;
+  --grad-r:220px;
+  --grad-a:.14;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -33,9 +35,7 @@ html{
 body{
   position:relative;
   min-height:100%;
-  background:
-    radial-gradient(640px circle at var(--gx) var(--gy), rgba(45,212,191,.11), rgba(16,185,129,.05) 38%, transparent 68%),
-    var(--bg);
+  background:var(--bg);
   color:var(--ink);
   font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
   padding-top:58px;
@@ -47,7 +47,12 @@ body::before{
   inset:0;
   pointer-events:none;
   z-index:0;
-  background:radial-gradient(520px circle at var(--gx) var(--gy), rgba(56,189,248,.07), transparent 65%);
+  background:radial-gradient(
+    var(--grad-r) circle at var(--gx) var(--gy),
+    rgba(45,212,191,var(--grad-a)),
+    rgba(16,185,129,calc(var(--grad-a) * .42)) 46%,
+    transparent 76%
+  );
 }
 a{color:inherit;text-decoration:none}
 button,select,input{font:inherit;color:inherit}
@@ -583,12 +588,49 @@ const app = document.getElementById("app");
 const nav = document.getElementById("nav");
 const scrollGauge = document.getElementById("scrollGauge");
 
+const MOVE_RADIUS = 175;
+const IDLE_RADIUS = 460;
+const MOVE_ALPHA = 0.19;
+const IDLE_DELAY_MS = 220;
+const FADE_DURATION_MS = 2600;
+
+let curRadius = MOVE_RADIUS;
+let curAlpha = MOVE_ALPHA;
+let lastMoveTime = performance.now();
+let lastFrameTime = performance.now();
+
 document.addEventListener("pointermove", e => {
-  const x = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1) + "%";
-  const y = ((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1) + "%";
-  document.documentElement.style.setProperty("--gx", x);
-  document.documentElement.style.setProperty("--gy", y);
+  document.documentElement.style.setProperty("--gx", Math.round(e.clientX) + "px");
+  document.documentElement.style.setProperty("--gy", Math.round(e.clientY) + "px");
+  lastMoveTime = performance.now();
 }, { passive: true });
+
+function tickCursorGradient(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+  lastFrameTime = now;
+
+  const elapsedIdle = now - lastMoveTime;
+  const moving = elapsedIdle <= IDLE_DELAY_MS;
+
+  if (moving) {
+    curRadius += (MOVE_RADIUS - curRadius) * Math.min(1, dt * 11);
+    curAlpha += (MOVE_ALPHA - curAlpha) * Math.min(1, dt * 12);
+  } else {
+    const idleProgress = Math.min(1, Math.max(0, (elapsedIdle - IDLE_DELAY_MS) / FADE_DURATION_MS));
+    const targetRadius = MOVE_RADIUS + (IDLE_RADIUS - MOVE_RADIUS) * idleProgress;
+    const targetAlpha = MOVE_ALPHA * (1 - idleProgress);
+
+    curRadius += (targetRadius - curRadius) * Math.min(1, dt * 3.2);
+    curAlpha += (targetAlpha - curAlpha) * Math.min(1, dt * 2.6);
+  }
+
+  document.documentElement.style.setProperty("--grad-r", curRadius.toFixed(1) + "px");
+  document.documentElement.style.setProperty("--grad-a", Math.max(0, curAlpha).toFixed(4));
+
+  requestAnimationFrame(tickCursorGradient);
+}
+
+requestAnimationFrame(tickCursorGradient);
 
 function updateScrollGauge() {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
