@@ -30,7 +30,7 @@
         { "label": "World Avg", "value": 2.8 },
         { "label": "Germany", "value": -0.6 }
       ],
-      "takeaway": "PLI incentives and domestic demand lift factory output well above global pace."
+      "takeaway": "Industrial incentives and domestic demand lift factory output above global pace."
     },
     {
       "dayKey": "WED",
@@ -45,7 +45,7 @@
         { "label": "US", "value": 3.1 },
         { "label": "Japan", "value": 1.2 }
       ],
-      "takeaway": "Public infra and private capex drive investment growth ahead of global peers."
+      "takeaway": "Infrastructure and private capex drive investment growth ahead of global peers."
     },
     {
       "dayKey": "THU",
@@ -60,12 +60,12 @@
         { "label": "UK", "value": 64.0 },
         { "label": "US", "value": 52.0 }
       ],
-      "takeaway": "Real-time retail digital rails put India far ahead of global benchmarks."
+      "takeaway": "Real-time digital payment rails put India ahead of global benchmarks."
     },
     {
       "dayKey": "FRI",
       "metricName": "Renewable Capacity Addition Momentum",
-      "unit": "GW Scale Index",
+      "unit": "Scale Index",
       "india": 84.0,
       "world": 62.0,
       "peers": [
@@ -75,7 +75,7 @@
         { "label": "Brazil", "value": 59.0 },
         { "label": "Japan", "value": 45.0 }
       ],
-      "takeaway": "Solar and grid buildout outpaces global averages while storage scales up."
+      "takeaway": "Clean energy and grid buildout outpace global averages while storage scales up."
     },
     {
       "dayKey": "SAT",
@@ -90,11 +90,11 @@
         { "label": "US", "value": 64.4 },
         { "label": "Japan", "value": 58.5 }
       ],
-      "takeaway": "Young workforce gives India a multi-decade labor and consumption edge."
+      "takeaway": "Working-age demographics support long-term labor supply and consumption."
     },
     {
       "dayKey": "SUN",
-      "metricName": "Manufacturing Share of GDP (Gap vs Goal)",
+      "metricName": "Manufacturing Share of GDP",
       "unit": "% of GDP",
       "india": 17.0,
       "world": 16.0,
@@ -105,132 +105,451 @@
         { "label": "World Avg", "value": 16.0 },
         { "label": "US", "value": 10.2 }
       ],
-      "takeaway": "India matches the world average today (~17%) with clear upside toward its 25% target."
+      "takeaway": "India sits around the world average (~17%) with room toward its 25% target."
     }
   ],
   "india_needs": [
     {
       "id": "manufacturing-gva",
       "metric": "25% OF GDP",
-      "current": "~17% Today -> $7.5T Target by 2047",
+      "current": "~17% Today -> Long-Term Industrial Target",
       "title": "Industrial & Manufacturing Scale",
       "urgency": "CRITICAL PRIORITY",
-      "summary": "India must scale manufacturing value-added from ~$0.5T to $7.5T by 2047 while lifting medium/high-tech share and MSME productivity.",
-      "capital_need": "PLI pipeline and industrial capex across electronics, components, and precision engineering.",
-      "linked_sectors": ["semicon", "electronics", "capital-goods", "auto", "steel-metals"],
-      "key_policies": ["National Manufacturing Mission", "PLI Across Key Sectors", "SME Growth Push"],
-      "benchmarks": [
-        { "label": "Long-Term GDP Share Goal", "value": "25.0%" },
-        { "label": "Manufacturing Output Pulse", "value": "+9.3% YoY" },
-        { "label": "Current Baseline", "value": "~17.0%" }
-      ]
+      "summary": "Scaling domestic manufacturing value-added, component localization, and MSME productivity.",
+      "capital_need": "Industrial capex, domestic supply chains, and precision manufacturing.",
+      "linked_sectors": ["semicon", "electronics", "capital-goods", "auto", "steel-metals"]
     },
     {
       "id": "grid-energy-transition",
-      "metric": "500 GW NON-FOSSIL",
-      "current": "Grid + Storage + Upstream Supply",
+      "metric": "GRID + CLEAN ENERGY",
+      "current": "Transmission, Storage & Upstream Supply",
       "title": "Clean Energy & Grid Reliability",
       "urgency": "HIGH PRIORITY",
-      "summary": "Scaling solar, wind, transmission corridors, and battery storage to meet rising industrial and peak power demand.",
-      "capital_need": "Transmission lines, BESS storage, and domestic solar cell/wafer localization.",
-      "linked_sectors": ["energy-grid", "renewables-storage", "oil-gas-transition"],
-      "key_policies": ["Green Energy Corridors", "Storage & Solar Incentives", "Grid Modernization"],
-      "benchmarks": [
-        { "label": "Grid Peak Readiness", "value": "High" },
-        { "label": "Storage Integration", "value": "Scaling" },
-        { "label": "Clean Transition", "value": "Core Pillar" }
-      ]
+      "summary": "Expanding renewable capacity, transmission corridors, and battery storage for peak demand.",
+      "capital_need": "Grid substations, storage systems, and solar/energy supply chains.",
+      "linked_sectors": ["energy-grid", "renewables-storage", "oil-gas-transition"]
     },
     {
       "id": "logistics-infra",
-      "metric": "<8-9% LOGISTICS COST",
+      "metric": "LOWER LOGISTICS COST",
       "current": "Rail, Ports, Roads & Warehousing",
       "title": "Multimodal Freight & Infra",
       "urgency": "HIGH PRIORITY",
-      "summary": "Lowering freight cost share via dedicated rail corridors, port turnaround speed, expressways, and Grade-A warehousing.",
-      "capital_need": "Port mechanization, freight terminals, and urban transit networks.",
-      "linked_sectors": ["rail-logistics", "roads-infra", "real-estate-reits"],
-      "key_policies": ["PM GatiShakti", "National Logistics Policy", "Dedicated Freight Corridors"],
-      "benchmarks": [
-        { "label": "Port Turnaround", "value": "Improving" },
-        { "label": "Rail Freight Share", "value": "Expanding" },
-        { "label": "Grade-A Logistics", "value": "Rising" }
-      ]
+      "summary": "Reducing freight cost share via dedicated rail corridors, port turnaround, expressways, and warehousing.",
+      "capital_need": "Freight terminals, port capacity, and urban/highway infrastructure.",
+      "linked_sectors": ["rail-logistics", "roads-infra", "real-estate-reits"]
     },
     {
       "id": "deep-tech-digital",
       "metric": "AI + CHIP + SPACE",
-      "current": "Sovereign Compute, OSAT & Orbit",
+      "current": "Compute, Packaging, Telecom & Orbit",
       "title": "Semiconductors, AI & Space",
       "urgency": "STRATEGIC PRIORITY",
-      "summary": "Building domestic chip packaging/design, enterprise AI workflows, telecom backbone, and commercial space capability.",
-      "capital_need": "High-capex fab/OSAT ecosystems, GPU clusters, and R&D talent.",
-      "linked_sectors": ["semicon", "telecom-digital", "it-ai", "aviation-space"],
-      "key_policies": ["India Semiconductor Mission", "Digital & AI Push", "Space Sector Reforms"],
-      "benchmarks": [
-        { "label": "OSAT & Design", "value": "Active" },
-        { "label": "Enterprise AI", "value": "Accelerating" },
-        { "label": "Commercial Space", "value": "Expanding" }
-      ]
+      "summary": "Building chip design/packaging capabilities, enterprise AI adoption, telecom infra, and space ecosystems.",
+      "capital_need": "High-capex tech infrastructure, R&D, and specialized engineering talent.",
+      "linked_sectors": ["semicon", "telecom-digital", "it-ai", "aviation-space"]
     },
     {
       "id": "credit-capital-markets",
       "metric": "LONG-TENOR CAPEX",
-      "current": "Banks, NBFCs, Debt & Equity",
+      "current": "Banks, NBFCs & Capital Markets",
       "title": "Domestic Capital & Credit Depth",
       "urgency": "CORE ENABLER",
-      "summary": "Channeling household savings and institutional capital into long-term industrial and infrastructure projects.",
-      "capital_need": "Deep corporate bond markets, project finance, and resilient bank balance sheets.",
-      "linked_sectors": ["banking-finance", "real-estate-reits"],
-      "key_policies": ["Prudential Credit Growth", "Capital Market Depth", "MSME Credit Access"],
-      "benchmarks": [
-        { "label": "Asset Quality", "value": "Strong" },
-        { "label": "Corporate Capex", "value": "Supported" },
-        { "label": "Retail Participation", "value": "Broadening" }
-      ]
+      "summary": "Channeling savings and capital markets into project finance and business expansion.",
+      "capital_need": "Strong bank balance sheets, corporate credit, and market depth.",
+      "linked_sectors": ["banking-finance", "real-estate-reits"]
     },
     {
       "id": "human-capital-agri",
-      "metric": "SKILLS + FARM YIELD",
+      "metric": "SKILLS + FARM VALUE",
       "current": "Healthcare, Skilling & Agri Value",
       "title": "Productivity, Health & Agri Value",
       "urgency": "FOUNDATIONAL",
-      "summary": "Improving workforce skills, tier-2/3 healthcare access, cold-chain storage, and food processing value addition.",
-      "capital_need": "Vocational training, hospital/diagnostic expansion, and cold-chain logistics.",
-      "linked_sectors": ["agri-food", "fmcg-consumer", "pharma-biotech", "healthcare-education", "textiles-apparel", "chemicals", "water-waste-circular"],
-      "key_policies": ["Skill India & Apprenticeship", "Agri Infrastructure & Cold Chain", "Ayushman & MedTech"],
-      "benchmarks": [
-        { "label": "Workforce Readiness", "value": "Key Focus" },
-        { "label": "Cold Chain & Processing", "value": "Expanding" },
-        { "label": "Care & Pharma Scale", "value": "Steady" }
-      ]
+      "summary": "Strengthening workforce skills, healthcare access, cold chain, and food processing.",
+      "capital_need": "Skilling programs, care delivery, and post-harvest/processing infrastructure.",
+      "linked_sectors": ["agri-food", "fmcg-consumer", "pharma-biotech", "healthcare-education", "textiles-apparel", "chemicals", "water-waste-circular"]
     }
   ],
   "indices": ["NIFTY 50", "NIFTY BANK", "NIFTY IT", "NIFTY INDIA DEFENCE"],
   "sectors": [
-    { "id": "semicon", "num": "01", "name": "Semiconductors & OSAT", "metric": "ISM / DLI", "metricLabel": "Fab & Packaging Push", "needTag": "Domestic chip packaging, design talent, and specialty gas/chemical supply chains.", "companies": [] },
-    { "id": "electronics", "num": "02", "name": "Electronics & EMS", "metric": "PLI Scale", "metricLabel": "Component Localization", "needTag": "Moving beyond assembly into high-value PCBs, display modules, and camera/sensor parts.", "companies": [] },
-    { "id": "capital-goods", "num": "03", "name": "Capital Goods & Industrial Machinery", "metric": "Capex Cycle", "metricLabel": "Plant & Grid Equipment", "needTag": "High-precision machine tools, transformers, switchgear, and industrial automation.", "companies": [] },
-    { "id": "defence", "num": "04", "name": "Defence & Aerospace Manufacturing", "metric": "Indigenisation", "metricLabel": "Systems & Avionics", "needTag": "Scaling domestic subsystems, radars, drones, propulsion, and MRO ecosystems.", "companies": [] },
-    { "id": "energy-grid", "num": "05", "name": "Power, Grid & Transmission", "metric": "Peak Load", "metricLabel": "HVDC & Substations", "needTag": "Upgrading transmission corridors, substations, and grid stability for rising demand.", "companies": [] },
-    { "id": "renewables-storage", "num": "06", "name": "Solar, Green Energy & Storage", "metric": "RE + BESS", "metricLabel": "Cells, Wafers & Storage", "needTag": "Upstream solar wafer/cell integration and utility-scale battery energy storage.", "companies": [] },
-    { "id": "rail-logistics", "num": "07", "name": "Railways, Ports & Logistics", "metric": "Freight Flow", "metricLabel": "Dedicated Corridors & Turnaround", "needTag": "Lowering logistics cost as a share of GDP via multimodal terminals and port capacity.", "companies": [] },
-    { "id": "roads-infra", "num": "08", "name": "Roads, Highways & Urban Infra", "metric": "NH & Metro", "metricLabel": "Expressways & Transit", "needTag": "High-quality execution, debt financing, and urban transit scaling.", "companies": [] },
-    { "id": "auto", "num": "09", "name": "Automobiles & EV Ecosystem", "metric": "EV + ICE", "metricLabel": "Powertrains & Auto Components", "needTag": "Localizing EV power electronics, motors, charging networks, and export-grade parts.", "companies": [] },
-    { "id": "banking-finance", "num": "10", "name": "Banking, NBFCs & Capital Markets", "metric": "Credit Growth", "metricLabel": "Capex & Retail Lending", "needTag": "Mobilising long-term project finance and working capital while keeping asset quality strong.", "companies": [] },
-    { "id": "telecom-digital", "num": "11", "name": "Telecom, Cloud & Digital Infra", "metric": "5G + Data", "metricLabel": "Fiber, Towers & Data Centres", "needTag": "Expanding sovereign cloud capacity, data centre power, and enterprise connectivity.", "companies": [] },
-    { "id": "it-ai", "num": "12", "name": "IT Services, SaaS & AI Systems", "metric": "Enterprise AI", "metricLabel": "Cloud & Applied AI", "needTag": "Transitioning from traditional outsourcing to AI-native workflows and product platforms.", "companies": [] },
-    { "id": "pharma-biotech", "num": "13", "name": "Pharmaceuticals, APIs & MedTech", "metric": "CDMO + MedTech", "metricLabel": "Complex Generics & Devices", "needTag": "Key starting material (KSM) self-reliance, biologics, and domestic medical devices.", "companies": [] },
-    { "id": "chemicals", "num": "14", "name": "Specialty Chemicals & Petrochem", "metric": "Value Chain", "metricLabel": "Intermediates & Polymers", "needTag": "Building import-substituting specialty intermediates with strict environmental compliance.", "companies": [] },
-    { "id": "steel-metals", "num": "15", "name": "Steel, Aluminium & Critical Minerals", "metric": "Raw Inputs", "metricLabel": "Flat Steel & Rare Earths", "needTag": "Securing coking coal, critical minerals, and low-carbon industrial inputs.", "companies": [] },
-    { "id": "cement-materials", "num": "16", "name": "Cement & Building Materials", "metric": "Housing + Infra", "metricLabel": "Clinker & Blended Cement", "needTag": "Sustaining regional capacity and logistics efficiency across housing and infra projects.", "companies": [] },
-    { "id": "agri-food", "num": "17", "name": "Agri-Tech, Cold Chain & Food Processing", "metric": "Post-Harvest", "metricLabel": "Storage, Processing & Yields", "needTag": "Cutting post-harvest losses, improving farm-gate realization, and scaling processed exports.", "companies": [] },
-    { "id": "fmcg-consumer", "num": "18", "name": "FMCG & Consumer Staples", "metric": "Rural + Urban", "metricLabel": "Volume & Distribution", "needTag": "Broadening rural penetration and premiumization across household categories.", "companies": [] },
-    { "id": "textiles-apparel", "num": "19", "name": "Textiles, Apparel & Technical Fabrics", "metric": "MMF + Exports", "metricLabel": "Integrated Mills & Technicals", "needTag": "Scaling man-made fibre, garment parks, and technical textiles for global trade.", "companies": [] },
-    { "id": "real-estate-reits", "num": "20", "name": "Real Estate, Warehousing & REITs", "metric": "Grade-A Space", "metricLabel": "Industrial Parks, Offices & Homes", "needTag": "Institutional capital formation in industrial warehousing, commercial hubs, and housing.", "companies": [] },
-    { "id": "oil-gas-transition", "num": "21", "name": "Oil, Gas & Energy Transition", "metric": "Energy Security", "metricLabel": "Refining, Gas & Biofuels", "needTag": "Balancing near-term energy security and refining with gas infrastructure and biofuels.", "companies": [] },
-    { "id": "aviation-space", "num": "22", "name": "Aviation, Space & Deep Tech", "metric": "Fleet + Orbital", "metricLabel": "Airports, Satellites & Launch", "needTag": "Growing domestic aviation capacity, space launch/payload ecosystems, and deep-tech R&D.", "companies": [] },
-    { "id": "water-waste-circular", "num": "23", "name": "Water, Waste & Circular Economy", "metric": "Resource Loop", "metricLabel": "Treatment, Recycling & Reuse", "needTag": "Urban water management, industrial effluent recycling, and e-waste/battery recovery.", "companies": [] },
-    { "id": "healthcare-education", "num": "24", "name": "Healthcare Delivery & Skill/EdTech", "metric": "Human Capital", "metricLabel": "Hospitals, Diagnostics & Skills", "needTag": "Expanding tier-2/tier-3 care access and job-ready industrial and technical skilling.", "companies": [] }
+    {
+      "id": "semicon",
+      "num": "01",
+      "name": "Semiconductors & OSAT",
+      "metric": "Chip & OSAT",
+      "metricLabel": "Packaging & Design",
+      "needTag": "Domestic chip packaging, design talent, and specialty inputs.",
+      "companies": []
+    },
+    {
+      "id": "electronics",
+      "num": "02",
+      "name": "Electronics & EMS",
+      "metric": "EMS & Parts",
+      "metricLabel": "Localization Push",
+      "needTag": "Moving up the value chain into PCBs, sub-assemblies, and components.",
+      "companies": []
+    },
+    {
+      "id": "capital-goods",
+      "num": "03",
+      "name": "Capital Goods & Industrial Machinery",
+      "metric": "Capex Cycle",
+      "metricLabel": "Plant & Grid Gear",
+      "needTag": "Industrial machinery, electrical equipment, and automation.",
+      "companies": [
+        {
+          "name": "Larsen & Toubro",
+          "ticker": "LT",
+          "role": "EPC, Infra & Industrial Engineering",
+          "indices": ["NIFTY 50"],
+          "irUrl": "https://www.larsentoubro.com/corporate/investors/",
+          "perfScore": 91.2,
+          "yoyPat": "+15.4%",
+          "yoyRev": "+16.8%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "defence",
+      "num": "04",
+      "name": "Defence & Aerospace Manufacturing",
+      "metric": "Indigenisation",
+      "metricLabel": "Systems & Platforms",
+      "needTag": "Domestic defence electronics, radars, aerospace systems, and MRO.",
+      "companies": [
+        {
+          "name": "Bharat Electronics",
+          "ticker": "BEL",
+          "role": "Defence Electronics & Radars",
+          "indices": ["NIFTY 50", "NIFTY INDIA DEFENCE"],
+          "irUrl": "https://bel-india.in/investors/",
+          "perfScore": 93.4,
+          "yoyPat": "+22.1%",
+          "yoyRev": "+18.5%",
+          "mcap": "Sample M-Cap"
+        },
+        {
+          "name": "Hindustan Aeronautics",
+          "ticker": "HAL",
+          "role": "Aircraft, Helicopters & Aero Engines",
+          "indices": ["NIFTY INDIA DEFENCE"],
+          "irUrl": "https://hal-india.co.in/Investor_Relations/M__173",
+          "perfScore": 90.8,
+          "yoyPat": "+17.2%",
+          "yoyRev": "+14.9%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "energy-grid",
+      "num": "05",
+      "name": "Power, Grid & Transmission",
+      "metric": "Grid & Power",
+      "metricLabel": "Transmission & Load",
+      "needTag": "Upgrading transmission lines, substations, and grid reliability.",
+      "companies": [
+        {
+          "name": "Power Grid Corporation",
+          "ticker": "POWERGRID",
+          "role": "Inter-State Power Transmission",
+          "indices": ["NIFTY 50"],
+          "irUrl": "https://www.powergrid.in/en/investors",
+          "perfScore": 88.5,
+          "yoyPat": "+11.2%",
+          "yoyRev": "+9.6%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "renewables-storage",
+      "num": "06",
+      "name": "Solar, Green Energy & Storage",
+      "metric": "Clean + BESS",
+      "metricLabel": "Renewables & Storage",
+      "needTag": "Solar/renewable capacity and utility-scale energy storage.",
+      "companies": []
+    },
+    {
+      "id": "rail-logistics",
+      "num": "07",
+      "name": "Railways, Ports & Logistics",
+      "metric": "Freight Flow",
+      "metricLabel": "Corridors & Ports",
+      "needTag": "Lowering logistics costs via rail, ports, and multimodal hubs.",
+      "companies": []
+    },
+    {
+      "id": "roads-infra",
+      "num": "08",
+      "name": "Roads, Highways & Urban Infra",
+      "metric": "NH & Transit",
+      "metricLabel": "Highways & Urban",
+      "needTag": "Highway buildout, urban transit, and project execution.",
+      "companies": []
+    },
+    {
+      "id": "auto",
+      "num": "09",
+      "name": "Automobiles & EV Ecosystem",
+      "metric": "EV + Auto",
+      "metricLabel": "Vehicles & Components",
+      "needTag": "EV components, powertrains, charging, and auto exports.",
+      "companies": [
+        {
+          "name": "Mahindra & Mahindra",
+          "ticker": "M&M",
+          "role": "SUVs, Tractors & Electric Mobility",
+          "indices": ["NIFTY 50"],
+          "irUrl": "https://www.mahindra.com/investors",
+          "perfScore": 92.1,
+          "yoyPat": "+19.6%",
+          "yoyRev": "+15.3%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "banking-finance",
+      "num": "10",
+      "name": "Banking, NBFCs & Capital Markets",
+      "metric": "Credit Growth",
+      "metricLabel": "Lending & Markets",
+      "needTag": "Mobilising project finance and credit while maintaining asset quality.",
+      "companies": [
+        {
+          "name": "ICICI Bank",
+          "ticker": "ICICIBANK",
+          "role": "Private Sector Banking & Credit",
+          "indices": ["NIFTY 50", "NIFTY BANK"],
+          "irUrl": "https://www.icicibank.com/about-us/qfr",
+          "perfScore": 94.6,
+          "yoyPat": "+19.1%",
+          "yoyRev": "+17.4%",
+          "mcap": "Sample M-Cap"
+        },
+        {
+          "name": "State Bank of India",
+          "ticker": "SBIN",
+          "role": "Public Sector Banking & Infra Credit",
+          "indices": ["NIFTY 50", "NIFTY BANK"],
+          "irUrl": "https://sbi.co.in/web/investor-relations",
+          "perfScore": 92.8,
+          "yoyPat": "+21.4%",
+          "yoyRev": "+15.9%",
+          "mcap": "Sample M-Cap"
+        },
+        {
+          "name": "HDFC Bank",
+          "ticker": "HDFCBANK",
+          "role": "Private Sector Banking Leader",
+          "indices": ["NIFTY 50", "NIFTY BANK"],
+          "irUrl": "https://www.hdfcbank.com/personal/about-us/investor-relations",
+          "perfScore": 91.4,
+          "yoyPat": "+16.2%",
+          "yoyRev": "+14.8%",
+          "mcap": "Sample M-Cap"
+        },
+        {
+          "name": "Axis Bank",
+          "ticker": "AXISBANK",
+          "role": "Commercial & Retail Banking",
+          "indices": ["NIFTY 50", "NIFTY BANK"],
+          "irUrl": "https://www.axisbank.com/shareholders-corner",
+          "perfScore": 89.2,
+          "yoyPat": "+14.5%",
+          "yoyRev": "+13.7%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "telecom-digital",
+      "num": "11",
+      "name": "Telecom, Cloud & Digital Infra",
+      "metric": "5G + Cloud",
+      "metricLabel": "Connectivity & Data",
+      "needTag": "Expanding digital connectivity, fiber, and cloud/data infrastructure.",
+      "companies": [
+        {
+          "name": "Bharti Airtel",
+          "ticker": "BHARTIARTL",
+          "role": "Telecom & Digital Services",
+          "indices": ["NIFTY 50"],
+          "irUrl": "https://www.airtel.in/about-bharti/equity/results",
+          "perfScore": 91.9,
+          "yoyPat": "+24.0%",
+          "yoyRev": "+15.2%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "it-ai",
+      "num": "12",
+      "name": "IT Services, SaaS & AI Systems",
+      "metric": "Cloud & AI",
+      "metricLabel": "Enterprise Tech",
+      "needTag": "Enterprise AI adoption, cloud modernization, and software platforms.",
+      "companies": [
+        {
+          "name": "Tata Consultancy Services",
+          "ticker": "TCS",
+          "role": "IT Services & Enterprise Solutions",
+          "indices": ["NIFTY 50", "NIFTY IT"],
+          "irUrl": "https://www.tcs.com/investor-relations",
+          "perfScore": 89.7,
+          "yoyPat": "+8.6%",
+          "yoyRev": "+7.9%",
+          "mcap": "Sample M-Cap"
+        },
+        {
+          "name": "Infosys",
+          "ticker": "INFY",
+          "role": "Digital Services & AI Platforms",
+          "indices": ["NIFTY 50", "NIFTY IT"],
+          "irUrl": "https://www.infosys.com/investors.html",
+          "perfScore": 88.4,
+          "yoyPat": "+7.8%",
+          "yoyRev": "+6.9%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "pharma-biotech",
+      "num": "13",
+      "name": "Pharmaceuticals, APIs & MedTech",
+      "metric": "Pharma & Devices",
+      "metricLabel": "Formulations & MedTech",
+      "needTag": "API/KSM self-reliance, biologics, and domestic medical devices.",
+      "companies": [
+        {
+          "name": "Sun Pharmaceutical",
+          "ticker": "SUNPHARMA",
+          "role": "Specialty & Generic Pharmaceuticals",
+          "indices": ["NIFTY 50"],
+          "irUrl": "https://sunpharma.com/investors/",
+          "perfScore": 90.3,
+          "yoyPat": "+16.4%",
+          "yoyRev": "+12.5%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "chemicals",
+      "num": "14",
+      "name": "Specialty Chemicals & Petrochem",
+      "metric": "Specialty Chem",
+      "metricLabel": "Intermediates & Polymers",
+      "needTag": "Domestic specialty intermediates and compliant chemical capacity.",
+      "companies": []
+    },
+    {
+      "id": "steel-metals",
+      "num": "15",
+      "name": "Steel, Aluminium & Critical Minerals",
+      "metric": "Metals & Inputs",
+      "metricLabel": "Steel, Alloys & Minerals",
+      "needTag": "Securing raw materials, metals capacity, and lower-emission processes.",
+      "companies": []
+    },
+    {
+      "id": "cement-materials",
+      "num": "16",
+      "name": "Cement & Building Materials",
+      "metric": "Cement & Infra",
+      "metricLabel": "Housing & Construction",
+      "needTag": "Regional capacity and logistics efficiency for housing and infra.",
+      "companies": []
+    },
+    {
+      "id": "agri-food",
+      "num": "17",
+      "name": "Agri-Tech, Cold Chain & Food Processing",
+      "metric": "Agri & Cold Chain",
+      "metricLabel": "Processing & Storage",
+      "needTag": "Reducing post-harvest losses, cold storage, and food processing.",
+      "companies": []
+    },
+    {
+      "id": "fmcg-consumer",
+      "num": "18",
+      "name": "FMCG & Consumer Staples",
+      "metric": "Consumer Staples",
+      "metricLabel": "Distribution & Demand",
+      "needTag": "Broadening distribution reach and category growth across households.",
+      "companies": [
+        {
+          "name": "ITC",
+          "ticker": "ITC",
+          "role": "FMCG, Agri, Paper & Packaging",
+          "indices": ["NIFTY 50"],
+          "irUrl": "https://www.itcportal.com/investor/",
+          "perfScore": 87.9,
+          "yoyPat": "+9.4%",
+          "yoyRev": "+10.8%",
+          "mcap": "Sample M-Cap"
+        }
+      ]
+    },
+    {
+      "id": "textiles-apparel",
+      "num": "19",
+      "name": "Textiles, Apparel & Technical Fabrics",
+      "metric": "Textiles & MMF",
+      "metricLabel": "Apparel & Technicals",
+      "needTag": "Scaling apparel, man-made fibres, and technical textiles.",
+      "companies": []
+    },
+    {
+      "id": "real-estate-reits",
+      "num": "20",
+      "name": "Real Estate, Warehousing & REITs",
+      "metric": "Real Estate & REITs",
+      "metricLabel": "Industrial & Commercial",
+      "needTag": "Institutional warehousing, commercial spaces, and housing.",
+      "companies": []
+    },
+    {
+      "id": "oil-gas-transition",
+      "num": "21",
+      "name": "Oil, Gas & Energy Transition",
+      "metric": "Energy Mix",
+      "metricLabel": "Refining, Gas & Biofuels",
+      "needTag": "Balancing energy security, gas infrastructure, and transition fuels.",
+      "companies": []
+    },
+    {
+      "id": "aviation-space",
+      "num": "22",
+      "name": "Aviation, Space & Deep Tech",
+      "metric": "Aero & Space",
+      "metricLabel": "Aviation & Satellites",
+      "needTag": "Aviation capacity, commercial space ecosystems, and deep tech.",
+      "companies": []
+    },
+    {
+      "id": "water-waste-circular",
+      "num": "23",
+      "name": "Water, Waste & Circular Economy",
+      "metric": "Circular Loop",
+      "metricLabel": "Water & Recycling",
+      "needTag": "Water management, effluent treatment, and material recycling.",
+      "companies": []
+    },
+    {
+      "id": "healthcare-education",
+      "num": "24",
+      "name": "Healthcare Delivery & Skill/EdTech",
+      "metric": "Health & Skills",
+      "metricLabel": "Care Access & Skilling",
+      "needTag": "Expanding healthcare delivery and practical workforce skilling.",
+      "companies": []
+    }
   ]
 }
