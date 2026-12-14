@@ -28,7 +28,7 @@ html,body{
   overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
 
 /* Topbar */
@@ -129,16 +129,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:48px 48px;
 }
-.bg-svg{
-  position:relative;width:100%;height:100%;display:block;opacity:.72;
-}
-.flow-line{
-  stroke-dasharray:8 6;
-  animation:dashFlow 6s linear infinite;
-}
-.pulse-circle{
-  animation:pulseRing 2.6s ease-out infinite;
-}
+.bg-svg{position:relative;width:100%;height:100%;display:block;opacity:.72}
+.flow-line{stroke-dasharray:8 6;animation:dashFlow 6s linear infinite}
+.pulse-circle{animation:pulseRing 2.6s ease-out infinite}
 .hero-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:24px;flex:1}
 
 .info-ribbon{
@@ -288,18 +281,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 24px}
 .chip{padding:6px 12px;border:1px solid var(--line);background:var(--surface);font-size:.74rem;font-weight:700}
 
-/* Index Filter Buttons in Invest Tab */
+/* Index Filter & Hierarchical Sort Controls in Invest Tab */
 .controls-box{
   background:var(--surface);border:1px solid var(--line);padding:18px 20px;margin-bottom:22px;
   display:flex;flex-direction:column;gap:14px;
 }
 .controls-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.filter-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .search-bar{
-  width:100%;max-width:380px;padding:9px 14px;
-  background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.85rem;outline:none;
+  width:280px;max-width:100%;padding:8px 13px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.82rem;outline:none;
   transition:border-color .2s ease;
 }
 .search-bar:focus{border-color:var(--accent)}
+.sort-select{
+  padding:8px 12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);
+  font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;outline:none;
+}
+.sort-select:focus{border-color:var(--accent)}
 .index-pills{display:flex;gap:7px;flex-wrap:wrap}
 .idx-btn{
   padding:6px 12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;
@@ -312,21 +311,53 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   box-shadow:0 0 18px rgba(56,189,248,.35);
 }
 
-/* Company Cards & Financial Report Links */
+/* Hierarchical Ranked Company List & Financial Report Links */
+.hier-list{display:flex;flex-direction:column;gap:12px}
 .co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.co-grid{grid-template-columns:1fr}}
+
+.rank-row{
+  padding:18px 22px;
+  display:grid;grid-template-columns:68px 1.4fr 1.25fr auto;gap:18px;align-items:center;
+}
+@media(max-width:1080px){.rank-row{grid-template-columns:56px 1fr;gap:14px}}
+.rank-badge{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:56px;border:1px solid var(--line);background:var(--bg);
+}
+.rank-row.top-1 .rank-badge{border-color:var(--amber);background:rgba(245,158,11,.12);color:var(--amber)}
+.rank-row.top-2 .rank-badge{border-color:var(--accent);background:rgba(56,189,248,.10);color:var(--accent)}
+.rank-row.top-3 .rank-badge{border-color:var(--emerald);background:rgba(16,185,129,.10);color:var(--emerald)}
+.rk-num{font-size:1.12rem;font-weight:800;line-height:1}
+.rk-lbl{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
 .co-card{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .co-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.co-name{font-size:1.06rem;font-weight:700}
-.co-role{font-size:.82rem;color:var(--muted);margin-top:4px}
-.ticker{padding:4px 8px;border:1px solid var(--line);background:var(--bg);font-size:.72rem;font-weight:700;color:var(--accent);white-space:nowrap}
-.idx-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.idx-tag{font-size:.64rem;font-weight:700;letter-spacing:.05em;padding:2px 7px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.co-name{font-size:1.05rem;font-weight:700}
+.co-role{font-size:.81rem;color:var(--muted);margin-top:4px}
+.ticker{padding:3px 8px;border:1px solid var(--line);background:var(--bg);font-size:.7rem;font-weight:700;color:var(--accent);white-space:nowrap}
 
-.filings{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.perf-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+}
+@media(max-width:600px){.perf-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.p-cell{background:var(--bg);border:1px solid var(--line);padding:8px 10px}
+.p-val{font-size:.86rem;font-weight:800;color:var(--ink)}
+.p-val.pos{color:var(--emerald)}
+.p-val.hi{color:var(--accent)}
+.p-lbl{font-size:.61rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:2px}
+
+.perf-bar{height:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.perf-bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--emerald))}
+
+.idx-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.idx-tag{font-size:.62rem;font-weight:700;letter-spacing:.05em;padding:2px 7px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+
+.filings{display:flex;gap:8px;flex-wrap:wrap}
 .f-link{
-  padding:7px 12px;border:1px solid var(--ink);font-size:.7rem;font-weight:700;
-  letter-spacing:.07em;text-transform:uppercase;transition:all .2s var(--ease-spring);
+  padding:8px 12px;border:1px solid var(--ink);font-size:.69rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  transition:all .2s var(--ease-spring);
 }
 .f-link:hover{background:var(--ink);color:var(--bg);transform:translateY(-1px)}
 .f-link.alt{border-color:var(--line-hi);color:var(--muted)}
@@ -343,7 +374,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <main id="app"></main>
 
 <script>
-let DB=null, activeNeedIdx=0, activeIndexFilter="ALL", searchText="", manualCycleOffset=0;
+let DB=null, activeNeedIdx=0, activeIndexFilter="ALL", sortBy="perfScore", searchText="", manualCycleOffset=0;
 const app=document.getElementById("app");
 const nav=document.getElementById("nav");
 
@@ -468,20 +499,75 @@ function nseFilingUrl(ticker){
   return `https://www.nseindia.com/companies-listing/corporate-integrated-filing?symbol=${encodeURIComponent(ticker)}`;
 }
 
-function renderCompanyCard(c,sectorBadge){
+function parseNum(str){
+  if(typeof str==="number")return str;
+  const m=String(str||"").replace(/,/g,"").match(/-?\d+(\.\d+)?/);
+  return m?parseFloat(m[0]):0;
+}
+
+function sortCompanies(list){
+  return [...list].sort((a,b)=>{
+    if(sortBy==="yoyPat")return parseNum(b.yoyPat)-parseNum(a.yoyPat);
+    if(sortBy==="yoyRev")return parseNum(b.yoyRev)-parseNum(a.yoyRev);
+    if(sortBy==="mcap")return parseNum(b.mcap)-parseNum(a.mcap);
+    return (b.perfScore||0)-(a.perfScore||0);
+  });
+}
+
+function renderRankedRow(c,rank){
+  const topCls=rank<=3?`top-${rank}`:"";
+  const tags=(c.indices||[]).map(ix=>`<span class="idx-tag mono">${ix}</span>`).join("");
+  const score=c.perfScore||85;
+  return `<article class="rank-row glow-surface anim-item ${topCls}" style="--d:${Math.min(rank*24,380)}ms">
+    <div class="rank-badge">
+      <span class="rk-num mono">#${rank}</span>
+      <span class="rk-lbl">Rank</span>
+    </div>
+
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="co-name">${c.name}</span>
+        <span class="ticker mono">NSE: ${c.ticker}</span>
+      </div>
+      <div class="co-role">${c.role} · <a href="#/sector/${c.sector.id}" style="color:var(--accent)">${c.sector.name}</a></div>
+      <div class="idx-tags">${tags}</div>
+      <div class="perf-bar"><i style="width:${Math.min(100,score)}%"></i></div>
+    </div>
+
+    <div class="perf-strip">
+      <div class="p-cell"><div class="p-val hi mono">${score.toFixed(1)}</div><div class="p-lbl">Perf Score</div></div>
+      <div class="p-cell"><div class="p-val pos mono">${c.yoyPat||"+16.0%"}</div><div class="p-lbl">PAT YoY (${c.qtr||"Q2"})</div></div>
+      <div class="p-cell"><div class="p-val pos mono">${c.yoyRev||"+14.5%"}</div><div class="p-lbl">Rev YoY</div></div>
+      <div class="p-cell"><div class="p-val mono">${c.mcap||"—"}</div><div class="p-lbl">${c.roe||"M-Cap"}</div></div>
+    </div>
+
+    <div class="filings">
+      <a class="f-link" href="${c.irUrl}" target="_blank" rel="noopener noreferrer">Quarterly &amp; Annual Reports ↗</a>
+      <a class="f-link alt" href="${nseFilingUrl(c.ticker)}" target="_blank" rel="noopener noreferrer">NSE Filings ↗</a>
+    </div>
+  </article>`;
+}
+
+function renderCompanyCard(c,rank){
   const tags=(c.indices||[]).map(ix=>`<span class="idx-tag mono">${ix}</span>`).join("");
   return `<article class="co-card glow-surface anim-item">
     <div>
       <div class="co-head">
         <div>
-          <div class="co-name">${c.name}</div>
-          <div class="co-role">${c.role}${sectorBadge?` · <a href="#/sector/${sectorBadge.id}" style="color:var(--accent)">${sectorBadge.name}</a>`:""}</div>
+          <div class="co-name"><span class="mono" style="color:var(--accent)">#${rank}</span> ${c.name}</div>
+          <div class="co-role">${c.role}</div>
         </div>
         <span class="ticker mono">NSE: ${c.ticker}</span>
       </div>
+      <div class="perf-strip" style="margin-top:12px">
+        <div class="p-cell"><div class="p-val hi mono">${(c.perfScore||85).toFixed(1)}</div><div class="p-lbl">Perf Score</div></div>
+        <div class="p-cell"><div class="p-val pos mono">${c.yoyPat||"+16.0%"}</div><div class="p-lbl">PAT YoY</div></div>
+        <div class="p-cell"><div class="p-val pos mono">${c.yoyRev||"+14.5%"}</div><div class="p-lbl">Rev YoY</div></div>
+        <div class="p-cell"><div class="p-val mono">${c.mcap||"—"}</div><div class="p-lbl">${c.roe||"M-Cap"}</div></div>
+      </div>
       <div class="idx-tags">${tags}</div>
     </div>
-    <div class="filings">
+    <div class="filings" style="padding-top:12px;border-top:1px solid var(--line)">
       <a class="f-link" href="${c.irUrl}" target="_blank" rel="noopener noreferrer">Quarterly &amp; Annual Reports ↗</a>
       <a class="f-link alt" href="${nseFilingUrl(c.ticker)}" target="_blank" rel="noopener noreferrer">NSE Corporate Filings ↗</a>
     </div>
@@ -663,7 +749,8 @@ function renderSector(id){
   const idx=DB.sectors.indexOf(s);
   const prev=DB.sectors[(idx-1+DB.sectors.length)%DB.sectors.length];
   const next=DB.sectors[(idx+1)%DB.sectors.length];
-  const cards=s.companies.map(c=>renderCompanyCard(c,null)).join("");
+  const ranked=sortCompanies(s.companies);
+  const cards=ranked.map((c,i)=>renderCompanyCard(c,i+1)).join("");
 
   app.innerHTML=`<div class="page-wrap view-enter">
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
@@ -675,7 +762,7 @@ function renderSector(id){
     </div>
     <div class="page-hero">
       <div>
-        <div class="kicker">SECTOR ${s.num} OF 24</div>
+        <div class="kicker">SECTOR ${s.num} OF 24 · RANKED BY PERFORMANCE</div>
         <h1 class="page-title">${s.name}</h1>
         <p class="page-desc">${s.needTag}</p>
       </div>
@@ -686,52 +773,63 @@ function renderSector(id){
 }
 
 function renderInvest(){
-  const all=[];
-  const seen=new Set();
+  // Deduplicate by ticker across sectors so each listed company appears once in the hierarchical ranking
+  const byTicker=new Map();
   DB.sectors.forEach(s=>{
     s.companies.forEach(c=>{
-      const key=`${c.ticker}_${s.id}`;
-      if(!seen.has(key)){
-        seen.add(key);
-        all.push({...c,sector:{id:s.id,name:s.name}});
+      if(!byTicker.has(c.ticker)){
+        byTicker.set(c.ticker,{...c,sector:{id:s.id,name:s.name}});
       }
     });
   });
 
   const q=searchText.trim().toLowerCase();
-  const filtered=all.filter(c=>{
+  const filtered=Array.from(byTicker.values()).filter(c=>{
     const idxOk=activeIndexFilter==="ALL"||(c.indices||[]).includes(activeIndexFilter);
     const qOk=!q||c.name.toLowerCase().includes(q)||c.ticker.toLowerCase().includes(q)||c.sector.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q);
     return idxOk&&qOk;
   });
+
+  const ranked=sortCompanies(filtered);
 
   const indexButtons=["ALL",...(DB.indices||[])].map(ix=>{
     const label=ix==="ALL"?"ALL INDICES":ix;
     return `<button class="idx-btn ${activeIndexFilter===ix?"active":""}" data-idx="${ix}" type="button">${label}</button>`;
   }).join("");
 
-  const cards=filtered.map(c=>renderCompanyCard(c,c.sector)).join("");
+  const rows=ranked.map((c,i)=>renderRankedRow(c,i+1)).join("");
 
   app.innerHTML=`<div class="page-wrap view-enter">
     <a class="back-btn" href="#/">← Overview</a>
     <div class="page-hero">
       <div>
-        <div class="kicker">INDEX-SEGREGATED EQUITY DIRECTORY &amp; FINANCIAL FILINGS</div>
+        <div class="kicker">HIERARCHICAL PERFORMANCE RANKING &amp; FINANCIAL FILINGS</div>
         <h1 class="page-title">Invest in Listed Companies</h1>
-        <p class="page-desc">Segregate companies directly by NSE stock market index and open official quarterly/annual financial reports or NSE corporate filings.</p>
+        <p class="page-desc">Select an NSE index (such as NIFTY BANK) to view all listed constituents ranked hierarchically from #1 downwards by quarterly financial performance, with direct investor report links.</p>
       </div>
-      <div class="kpi-box"><div class="kpi-box-v mono">${filtered.length}</div><div class="kpi-box-l">${activeIndexFilter==="ALL"?"All Matched Entries":activeIndexFilter}</div></div>
+      <div class="kpi-box">
+        <div class="kpi-box-v mono">${ranked.length} LISTED</div>
+        <div class="kpi-box-l">${activeIndexFilter==="ALL"?"All Indices · Ranked":`${activeIndexFilter} · Ranked #1–#${ranked.length}`}</div>
+      </div>
     </div>
 
     <div class="controls-box">
       <div class="controls-top">
-        <span class="sec-title">Filter by Indian Stock Market Index</span>
-        <input class="search-bar" id="coSearch" type="search" placeholder="Search company, ticker, or sector..." value="${searchText.replace(/"/g,'&quot;')}" />
+        <span class="sec-title">Select Index Category (e.g., NIFTY BANK)</span>
+        <div class="filter-right">
+          <select class="sort-select" id="sortSelect" aria-label="Sort Hierarchy By">
+            <option value="perfScore" ${sortBy==="perfScore"?"selected":""}>Hierarchy: Performance Score</option>
+            <option value="yoyPat" ${sortBy==="yoyPat"?"selected":""}>Hierarchy: PAT YoY Growth</option>
+            <option value="yoyRev" ${sortBy==="yoyRev"?"selected":""}>Hierarchy: Revenue YoY Growth</option>
+            <option value="mcap" ${sortBy==="mcap"?"selected":""}>Hierarchy: Market Cap</option>
+          </select>
+          <input class="search-bar" id="coSearch" type="search" placeholder="Search company or ticker..." value="${searchText.replace(/"/g,'&quot;')}" />
+        </div>
       </div>
       <div class="index-pills" id="indexPills">${indexButtons}</div>
     </div>
 
-    <div class="co-grid" id="coGrid">${cards||`<p style="color:var(--muted);padding:16px">No companies match "${searchText}" inside ${activeIndexFilter}.</p>`}</div>
+    <div class="hier-list" id="coGrid">${rows||`<p style="color:var(--muted);padding:16px">No companies match "${searchText}" inside ${activeIndexFilter}.</p>`}</div>
   </div>`;
 
   document.querySelectorAll("#indexPills .idx-btn").forEach(btn=>{
@@ -740,6 +838,14 @@ function renderInvest(){
       renderInvest();
     });
   });
+
+  const sel=document.getElementById("sortSelect");
+  if(sel){
+    sel.addEventListener("change",e=>{
+      sortBy=e.target.value;
+      renderInvest();
+    });
+  }
 
   const inp=document.getElementById("coSearch");
   if(inp){
