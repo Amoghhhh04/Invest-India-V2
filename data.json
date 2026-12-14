@@ -8,14 +8,14 @@
       "current": "~17% Today → $7.5T Target by 2047",
       "title": "Industrial & Manufacturing Scale",
       "urgency": "CRITICAL PRIORITY",
-      "summary": "India must grow manufacturing value-added at 8.4% real CAGR from ~$0.5T to $7.5T by 2047 while raising medium/high-tech share beyond 46.3% and resolving MSME working-capital and productivity bottlenecks.",
-      "capital_need": "₹2.40 Lakh Cr+ PLI pipeline active; 13% annual firm-level productivity growth required across 70% of industrial enterprises.",
+      "summary": "India must scale manufacturing value-added from ~$0.5T to $7.5T by 2047 while lifting medium/high-tech share past 46.3% and resolving MSME productivity and working-capital constraints.",
+      "capital_need": "₹2.40 Lakh Cr+ PLI pipeline active; 13% annual firm-level productivity growth needed across 70% of industrial enterprises.",
       "linked_sectors": ["semicon", "capital-goods", "electronics", "auto", "steel-metals", "robotics"],
-      "key_policies": ["National Manufacturing Mission", "PLI Across 14 Key Sectors", "₹10,000 Cr SME Growth Fund (Budget 2026-27)"],
+      "key_policies": ["National Manufacturing Mission", "PLI Across 14 Key Sectors", "₹10,000 Cr SME Growth Fund (FY27)"],
       "benchmarks": [
-        {"label": "Target GDP Share (2047)", "value": "25.0%"},
+        {"label": "2047 GDP Share Target", "value": "25.0%"},
         {"label": "Q2 FY27 Mfg Expansion", "value": "+9.3% YoY"},
-        {"label": "Target Output (2047)", "value": "$7.5 Trillion"}
+        {"label": "2047 Mfg Output Target", "value": "$7.5 Trillion"}
       ]
     },
     {
@@ -23,13 +23,13 @@
       "metric": "440–500 GW",
       "current": "~200 GW RE → 440 GW by 2030",
       "title": "Clean Power, Grid Wires & BESS Storage",
-      "urgency": "INFRASTRUCTURE BOTTLENECK",
-      "summary": "Achieving 43% Renewable Purchase Obligation by 2030 requires more than doubling renewable capacity alongside 9 HVDC transmission corridors (33.25 GW) and 776,330 MVA of new transformer capacity.",
-      "capital_need": "₹3 Lakh Cr+ per year in renewable capex (ICRA) and $1,500B total energy transition investment between 2026 and 2035 (Wood Mackenzie).",
+      "urgency": "GRID BOTTLENECK",
+      "summary": "Meeting 2030 clean-power targets requires more than doubling renewable capacity alongside 9 HVDC transmission corridors (33.25 GW) and 776,330 MVA of new transformer capacity.",
+      "capital_need": "₹3 Lakh Cr+ annual renewable capex (ICRA) and $1,500B energy transition investment over 2026–2035 (Wood Mackenzie).",
       "linked_sectors": ["renewables", "power-grid", "ev-mobility", "chemicals"],
-      "key_policies": ["National Electricity Plan", "VGF for Grid-Scale BESS", "Green Hydrogen Mission"],
+      "key_policies": ["National Electricity Plan", "VGF for Grid-Scale BESS", "National Green Hydrogen Mission"],
       "benchmarks": [
-        {"label": "Annual RE Capex Needed", "value": "₹3.0+ Lakh Cr/yr"},
+        {"label": "Annual RE Capex Need", "value": "₹3.0+ Lakh Cr/yr"},
         {"label": "2026–35 Transition Capex", "value": "$1,500 Billion"},
         {"label": "Transformer Addition Need", "value": "776,330 MVA"}
       ]
@@ -37,10 +37,10 @@
     {
       "id": "data-ai-compute",
       "metric": "20% vs 2%",
-      "current": "20% Global Data Generated · Only 2% Data Centre Share",
+      "current": "20% Global Data · 2% Data Centre Share",
       "title": "Sovereign Data Centres, AI & Semiconductors",
       "urgency": "STRATEGIC AUTONOMY",
-      "summary": "India generates roughly 20% of global data but holds only ~2% of global data-centre capacity. Closing the gap requires domestic fabs, OSAT packaging, sovereign GPU compute, and reliable green power.",
+      "summary": "India generates ~20% of global data yet holds ~2% of global data-centre capacity. Closing the gap takes domestic fabs, OSAT packaging, sovereign GPU compute, and reliable green power.",
       "capital_need": "₹1,27,500 Cr Semicon 2.0 outlay (Jul 2026) building on ₹1.64 Lakh Cr across 12 approved ISM semiconductor projects.",
       "linked_sectors": ["semicon", "it-gcc", "telecom-digital", "electronics"],
       "key_policies": ["Semicon 2.0 (₹1.275 Lakh Cr)", "IndiaAI Mission", "Data Centre Infrastructure Status"],
@@ -54,14 +54,14 @@
       "id": "private-capex",
       "metric": "18.2% → 10.2%",
       "current": "Private Corporate Capex % of GDP",
-      "title": "Private Capex & R&D Revival",
+      "title": "Private Capex & Industrial Revival",
       "urgency": "GROWTH MULTIPLIER",
-      "summary": "While public capex hit ₹12.22 Lakh Cr (₹17.1 Lakh Cr effective capex at 4.4% of GDP) and GFCF rose 11.9% in Q1 FY27, private corporate capex remains below its mid-2000s peak of 18.2% of GDP.",
-      "capital_need": "Sustained private industrial capex in deep tech, precision machinery, critical mineral refining, and logistics.",
+      "summary": "While public capex hit ₹12.22 Lakh Cr (₹17.1 Lakh Cr effective capex at 4.4% of GDP) and Q1 FY27 GFCF rose 11.9%, private corporate capex remains below its mid-2000s peak of 18.2% of GDP.",
+      "capital_need": "Sustained private industrial capex across precision machinery, mineral refining, logistics, and deep tech.",
       "linked_sectors": ["banking-finance", "construction-infra", "logistics-ports", "capital-goods"],
-      "key_policies": ["Union Budget FY27 Capex Push", "100% Automatic FDI", "National Single Window System (8,186+ Approvals)"],
+      "key_policies": ["Union Budget FY27 Capex Push", "100% Automatic FDI", "National Single Window System"],
       "benchmarks": [
-        {"label": "Centre Effective Capex", "value": "₹17.1 Lakh Cr"},
+        {"label": "Effective Capex (FY27)", "value": "₹17.1 Lakh Cr"},
         {"label": "Q1 FY27 GFCF Growth", "value": "+11.9% YoY"},
         {"label": "FY26 Gross FDI Inflow", "value": "$94.50 Billion"}
       ]
@@ -71,15 +71,15 @@
       "metric": "~50% LOCAL",
       "current": "Target Domestic Value Addition in Cleantech",
       "title": "Critical Minerals, Refining & Supply Resilience",
-      "urgency": "IMPORT SUBSTITUTION",
-      "summary": "Solar cells, battery chemistries, permanent magnets, and wind nacelles still rely on imported upstream materials. India needs overseas mineral offtake, domestic refining, and specialty alloy capacity.",
-      "capital_need": "Dedicated mineral processing plants, battery cell gigafactories, and high-grade steel/aluminium downstream lines.",
+      "urgency": "SUPPLY SECURITY",
+      "summary": "Solar cells, battery chemistries, permanent magnets, and wind nacelles still rely heavily on imported upstream inputs. India needs domestic refining, alloy capacity, and overseas mineral offtake.",
+      "capital_need": "Dedicated mineral processing plants, Li-ion cell gigafactories, and high-grade steel/aluminium downstream lines.",
       "linked_sectors": ["mining-minerals", "steel-metals", "chemicals", "ev-mobility"],
-      "key_policies": ["National Critical Mineral Mission", "Basic Customs Duty Exemptions on Inputs", "24 Self-Reliant Sub-Sectors"],
+      "key_policies": ["National Critical Mineral Mission", "Input Duty Exemptions", "24 Self-Reliant Sub-Sectors"],
       "benchmarks": [
-        {"label": "Target Cleantech Localisation", "value": "~50%"},
-        {"label": "Wind Nacelle Import Cost Gap", "value": "10–30%"},
-        {"label": "Core Sector Oct 2026 Growth", "value": "+10.9% YoY"}
+        {"label": "Cleantech Localisation Goal", "value": "~50%"},
+        {"label": "Wind Nacelle Import Gap", "value": "10–30%"},
+        {"label": "Oct 2026 Core Sector Growth", "value": "+10.9% YoY"}
       ]
     },
     {
@@ -87,17 +87,33 @@
       "metric": "1,668 MMT",
       "current": "FY26 Port Cargo · 95% Trade Value by Sea",
       "title": "Multimodal Logistics, Ports & Freight Speed",
-      "urgency": "EXPORT COMPETITIVENESS",
-      "summary": "With 95% of India's trade value moving by sea across 12 major and 217 non-major ports, cutting multimodal transit costs and expanding dedicated freight, rail, and cold-chain corridors is vital for export scale.",
-      "capital_need": "Port mechanization, coastal shipping, 350–400 airports by 2047 (up from 157), and industrial corridor connectivity.",
+      "urgency": "EXPORT SPEED",
+      "summary": "With 95% of trade value moving by sea across 12 major and 217 non-major ports, lowering logistics cost below 8% of GDP requires faster rail/road freight corridors, coastal shipping, and airport MRO.",
+      "capital_need": "Port mechanization, inland waterways (14,500+ km), rail freight corridors, and 350–400 airports by 2047.",
       "linked_sectors": ["logistics-ports", "railways", "aviation", "construction-infra"],
       "key_policies": ["PM Gati Shakti", "National Industrial Corridor Programme", "Bharat Marine Insurance Pool ($1.5B)"],
       "benchmarks": [
         {"label": "FY26 Port Cargo Volume", "value": "1,668 MMT"},
-        {"label": "Inland Waterways Network", "value": "14,500+ km"},
-        {"label": "Target Airports (2047)", "value": "350–400"}
+        {"label": "Waterways Network", "value": "14,500+ km"},
+        {"label": "2047 Airport Target", "value": "350–400"}
       ]
     }
+  ],
+  "indices": [
+    "NIFTY 50",
+    "NIFTY NEXT 50",
+    "NIFTY 100",
+    "NIFTY 500",
+    "NIFTY MIDCAP 150",
+    "NIFTY SMALLCAP 250",
+    "NIFTY BANK",
+    "NIFTY FINANCIAL SERVICES",
+    "NIFTY IT",
+    "NIFTY AUTO",
+    "NIFTY PHARMA",
+    "NIFTY METAL",
+    "NIFTY ENERGY",
+    "NIFTY INDIA DEFENCE"
   ],
   "sectors": [
     {
@@ -108,10 +124,10 @@
       "metricLabel": "Semicon 2.0 Outlay",
       "needTag": "90%+ chip import reliance; 12 ISM projects (₹1.64L Cr) scaling fabs & OSAT.",
       "companies": [
-        {"name": "CG Power & Industrial Solutions", "ticker": "CGPOWER", "role": "Sanand OSAT (G1/G2)", "irUrl": "https://www.cgglobal.com/investors"},
-        {"name": "Kaynes Technology India", "ticker": "KAYNES", "role": "Sanand OSAT Commercial", "irUrl": "https://www.kaynestechnology.co.in/investors.html"},
-        {"name": "Dixon Technologies", "ticker": "DIXON", "role": "Display & Semiconductor Ecosystem", "irUrl": "https://www.dixoninfo.com/investor-relations.php"},
-        {"name": "Tata Elxsi", "ticker": "TATAELXSI", "role": "Chip Design & Embedded Systems", "irUrl": "https://www.tataelxsi.com/investors"}
+        {"name": "CG Power & Industrial Solutions", "ticker": "CGPOWER", "role": "Sanand OSAT (G1/G2)", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.cgglobal.com/investors"},
+        {"name": "Kaynes Technology India", "ticker": "KAYNES", "role": "Sanand OSAT Commercial", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.kaynestechnology.co.in/investors.html"},
+        {"name": "Dixon Technologies", "ticker": "DIXON", "role": "Display & EMS Ecosystem", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.dixoninfo.com/investor-relations.php"},
+        {"name": "Tata Elxsi", "ticker": "TATAELXSI", "role": "Chip Design & Embedded Systems", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY IT"], "irUrl": "https://www.tataelxsi.com/investors"}
       ]
     },
     {
@@ -122,11 +138,11 @@
       "metricLabel": "FY26 Domestic Output",
       "needTag": "Indigenising aero-engines, missiles, radars & naval platforms; exports hit ₹38,424 Cr.",
       "companies": [
-        {"name": "Hindustan Aeronautics (HAL)", "ticker": "HAL", "role": "Fighter Aircraft & Helicopters", "irUrl": "https://hal-india.co.in/investor"},
-        {"name": "Bharat Electronics (BEL)", "ticker": "BEL", "role": "Radars, EW & Defence Electronics", "irUrl": "https://bel-india.in/investors/"},
-        {"name": "Mazagon Dock Shipbuilders", "ticker": "MAZDOCK", "role": "Destroyers, Frigates & Submarines", "irUrl": "https://mazagondock.in/English/pages/Financial"},
-        {"name": "Bharat Dynamics (BDL)", "ticker": "BDL", "role": "Missiles & Guided Weapons", "irUrl": "https://bdl-india.in/financial-results"},
-        {"name": "Solar Industries India", "ticker": "SOLARINDS", "role": "Ammunition, Propellants & UAVs", "irUrl": "https://solargroup.com/investor-relations/"}
+        {"name": "Hindustan Aeronautics (HAL)", "ticker": "HAL", "role": "Fighter Aircraft & Helicopters", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY INDIA DEFENCE"], "irUrl": "https://hal-india.co.in/investor"},
+        {"name": "Bharat Electronics (BEL)", "ticker": "BEL", "role": "Radars, EW & Defence Electronics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY INDIA DEFENCE"], "irUrl": "https://bel-india.in/investors/"},
+        {"name": "Mazagon Dock Shipbuilders", "ticker": "MAZDOCK", "role": "Destroyers, Frigates & Submarines", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY INDIA DEFENCE"], "irUrl": "https://mazagondock.in/English/pages/Financial"},
+        {"name": "Bharat Dynamics (BDL)", "ticker": "BDL", "role": "Missiles & Guided Weapons", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY INDIA DEFENCE"], "irUrl": "https://bdl-india.in/financial-results"},
+        {"name": "Solar Industries India", "ticker": "SOLARINDS", "role": "Ammunition, Propellants & UAVs", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY INDIA DEFENCE"], "irUrl": "https://solargroup.com/investor-relations/"}
       ]
     },
     {
@@ -137,10 +153,10 @@
       "metricLabel": "2030 Target (₹3L Cr/yr)",
       "needTag": "Doubling ~200 GW RE capacity + grid-scale battery storage for round-the-clock power.",
       "companies": [
-        {"name": "Adani Green Energy", "ticker": "ADANIGREEN", "role": "20.76 GW RE · 10.14 GWh BESS", "irUrl": "https://www.adanigreenenergy.com/investors/investor-downloads"},
-        {"name": "NTPC / NTPC Green", "ticker": "NTPC", "role": "Utility Solar, Wind & Khavda BESS", "irUrl": "https://ntpc.co.in/investors/financial-performance/financial-results"},
-        {"name": "Tata Power", "ticker": "TATAPOWER", "role": "Solar Mfg, Rooftop & Clean Grid", "irUrl": "https://www.tatapower.com/investor-resource-center"},
-        {"name": "Waaree Energies", "ticker": "WAAREEENER", "role": "Solar PV Modules & Cell Mfg", "irUrl": "https://waaree.com/investor-relations/"}
+        {"name": "Adani Green Energy", "ticker": "ADANIGREEN", "role": "20.76 GW RE · 10.14 GWh BESS", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY"], "irUrl": "https://www.adanigreenenergy.com/investors/investor-downloads"},
+        {"name": "NTPC", "ticker": "NTPC", "role": "Utility Solar, Wind & Khavda BESS", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY"], "irUrl": "https://ntpc.co.in/investors/financial-performance/financial-results"},
+        {"name": "Tata Power", "ticker": "TATAPOWER", "role": "Solar Mfg, Rooftop & Clean Grid", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY"], "irUrl": "https://www.tatapower.com/investor-resource-center"},
+        {"name": "Waaree Energies", "ticker": "WAAREEENER", "role": "Solar PV Modules & Cell Mfg", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY ENERGY"], "irUrl": "https://waaree.com/investor-relations/"}
       ]
     },
     {
@@ -151,10 +167,10 @@
       "metricLabel": "Transformer Need by FY27",
       "needTag": "9 HVDC corridors (33.25 GW) needed to evacuate Khavda & Rajasthan renewable power.",
       "companies": [
-        {"name": "Power Grid Corp of India", "ticker": "POWERGRID", "role": "Inter-State HVDC Transmission", "irUrl": "https://www.powergrid.in/en/investor-relations"},
-        {"name": "Adani Energy Solutions", "ticker": "ADANIENSOL", "role": "HVDC Links & Smart Metering", "irUrl": "https://www.adanienergysolutions.com/investors"},
-        {"name": "Hitachi Energy India", "ticker": "POWERINDIA", "role": "HVDC Converters & Grid Automation", "irUrl": "https://www.hitachienergy.com/in/en/investor-relations"},
-        {"name": "Transformers & Rectifiers (TARIL)", "ticker": "TARIL", "role": "EHV Power & Reactor Transformers", "irUrl": "https://transformerindia.com/investors/"}
+        {"name": "Power Grid Corp of India", "ticker": "POWERGRID", "role": "Inter-State HVDC Transmission", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY"], "irUrl": "https://www.powergrid.in/en/investor-relations"},
+        {"name": "Adani Energy Solutions", "ticker": "ADANIENSOL", "role": "HVDC Links & Smart Metering", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY"], "irUrl": "https://www.adanienergysolutions.com/investors"},
+        {"name": "Hitachi Energy India", "ticker": "POWERINDIA", "role": "HVDC Converters & Grid Automation", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.hitachienergy.com/in/en/investor-relations"},
+        {"name": "Transformers & Rectifiers (TARIL)", "ticker": "TARIL", "role": "EHV Power & Reactor Transformers", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://transformerindia.com/investors/"}
       ]
     },
     {
@@ -165,10 +181,10 @@
       "metricLabel": "Share of Mfg GVA ($90B)",
       "needTag": "Replacing imported CNC machine tools, turbines, process plant & industrial robotics.",
       "companies": [
-        {"name": "Larsen & Toubro (L&T)", "ticker": "LT", "role": "Heavy Engineering & EPC", "irUrl": "https://investors.larsentoubro.com/"},
-        {"name": "Siemens India", "ticker": "SIEMENS", "role": "Industrial Automation & Electrification", "irUrl": "https://www.siemens.com/in/en/company/investor-relations.html"},
-        {"name": "ABB India", "ticker": "ABB", "role": "Robotics, Motion & Smart Power", "irUrl": "https://new.abb.com/indian-subcontinent/investors"},
-        {"name": "Cummins India", "ticker": "CUMMINSIND", "role": "Data Centre Backup & Powergens", "irUrl": "https://www.cummins.com/en/in/investors"}
+        {"name": "Larsen & Toubro (L&T)", "ticker": "LT", "role": "Heavy Engineering & EPC", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://investors.larsentoubro.com/"},
+        {"name": "Siemens India", "ticker": "SIEMENS", "role": "Industrial Automation & Electrification", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.siemens.com/in/en/company/investor-relations.html"},
+        {"name": "ABB India", "ticker": "ABB", "role": "Robotics, Motion & Smart Power", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://new.abb.com/indian-subcontinent/investors"},
+        {"name": "Cummins India", "ticker": "CUMMINSIND", "role": "Data Centre Backup & Powergens", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.cummins.com/en/in/investors"}
       ]
     },
     {
@@ -179,10 +195,10 @@
       "metricLabel": "Optical & Electronic Growth",
       "needTag": "Shifting from SKD smartphone/TV assembly to local PCBs, camera modules & components.",
       "companies": [
-        {"name": "Dixon Technologies", "ticker": "DIXON", "role": "Mobile, IT Hardware & EMS", "irUrl": "https://www.dixoninfo.com/investor-relations.php"},
-        {"name": "Amber Enterprises India", "ticker": "AMBER", "role": "HVAC, PCBs & Railway Subsystems", "irUrl": "https://www.ambergroupindia.com/investor-relations/"},
-        {"name": "Syrma SGS Technology", "ticker": "SYRMA", "role": "Industrial & Auto EMS", "irUrl": "https://www.syrmasgs.com/investor-relations/"},
-        {"name": "Avalon Technologies", "ticker": "AVALON", "role": "Box-Build & Clean Energy PCBA", "irUrl": "https://www.avalontec.com/investors/"}
+        {"name": "Dixon Technologies", "ticker": "DIXON", "role": "Mobile, IT Hardware & EMS", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.dixoninfo.com/investor-relations.php"},
+        {"name": "Amber Enterprises India", "ticker": "AMBER", "role": "HVAC, PCBs & Railway Subsystems", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.ambergroupindia.com/investor-relations/"},
+        {"name": "Syrma SGS Technology", "ticker": "SYRMA", "role": "Industrial & Auto EMS", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.syrmasgs.com/investor-relations/"},
+        {"name": "Avalon Technologies", "ticker": "AVALON", "role": "Box-Build & Clean Energy PCBA", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.avalontec.com/investors/"}
       ]
     },
     {
@@ -193,10 +209,10 @@
       "metricLabel": "Motor Vehicle Output Growth",
       "needTag": "Export hub for precision powertrain, braking, forging & zero-duty Canada CEPA access.",
       "companies": [
-        {"name": "Mahindra & Mahindra", "ticker": "M&M", "role": "SUVs, Tractors & EV Platforms", "irUrl": "https://www.mahindra.com/investor-relations"},
-        {"name": "Maruti Suzuki India", "ticker": "MARUTI", "role": "Passenger Vehicles & Exports", "irUrl": "https://www.marutisuzuki.com/corporate/investors"},
-        {"name": "Bajaj Auto", "ticker": "BAJAJ-AUTO", "role": "2W/3W Global Exports & Chetak EV", "irUrl": "https://www.bajajauto.com/investors"},
-        {"name": "Samvardhana Motherson", "ticker": "MOTHERSON", "role": "Global Wiring, Modules & Aerospace", "irUrl": "https://www.motherson.com/investors"}
+        {"name": "Mahindra & Mahindra", "ticker": "M&M", "role": "SUVs, Tractors & EV Platforms", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY AUTO"], "irUrl": "https://www.mahindra.com/investor-relations"},
+        {"name": "Maruti Suzuki India", "ticker": "MARUTI", "role": "Passenger Vehicles & Exports", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY AUTO"], "irUrl": "https://www.marutisuzuki.com/corporate/investors"},
+        {"name": "Bajaj Auto", "ticker": "BAJAJ-AUTO", "role": "2W/3W Global Exports & Chetak EV", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY AUTO"], "irUrl": "https://www.bajajauto.com/investors"},
+        {"name": "Samvardhana Motherson", "ticker": "MOTHERSON", "role": "Global Wiring, Modules & Aerospace", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY AUTO"], "irUrl": "https://www.motherson.com/investors"}
       ]
     },
     {
@@ -207,10 +223,10 @@
       "metricLabel": "FY30 2W/3W/Bus Share",
       "needTag": "Localising LFP/NMC cell chemistry, traction motors, BMS & fast-charging corridors.",
       "companies": [
-        {"name": "Tata Motors", "ticker": "TATAMOTORS", "role": "Passenger & Commercial EVs", "irUrl": "https://www.tatamotors.com/investors/"},
-        {"name": "Exide Industries", "ticker": "EXIDEIND", "role": "Li-Ion Cell Gigafactory (Bengaluru)", "irUrl": "https://www.exideindustries.com/investors/"},
-        {"name": "Amara Raja Energy & Mobility", "ticker": "ARE&M", "role": "Telangana Li-Ion Gigafactory", "irUrl": "https://www.amararaja.com/investors"},
-        {"name": "Olectra Greentech", "ticker": "OLECTRA", "role": "Electric Buses & State Fleet Electrification", "irUrl": "https://olectra.com/investor-relations/"}
+        {"name": "Tata Motors", "ticker": "TATAMOTORS", "role": "Passenger & Commercial EVs", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY AUTO"], "irUrl": "https://www.tatamotors.com/investors/"},
+        {"name": "Exide Industries", "ticker": "EXIDEIND", "role": "Li-Ion Cell Gigafactory (Bengaluru)", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY AUTO"], "irUrl": "https://www.exideindustries.com/investors/"},
+        {"name": "Amara Raja Energy & Mobility", "ticker": "ARE&M", "role": "Telangana Li-Ion Gigafactory", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY AUTO"], "irUrl": "https://www.amararaja.com/investors"},
+        {"name": "Olectra Greentech", "ticker": "OLECTRA", "role": "Electric Buses & State Fleet Electrification", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250", "NIFTY AUTO"], "irUrl": "https://olectra.com/investor-relations/"}
       ]
     },
     {
@@ -221,10 +237,10 @@
       "metricLabel": "FY26 IT Rev · 2,117 GCCs",
       "needTag": "Transitioning from seat-based IT outsourcing to AI engineering, ER&D & sovereign cloud.",
       "companies": [
-        {"name": "Tata Consultancy Services (TCS)", "ticker": "TCS", "role": "Enterprise AI & Cloud Transformation", "irUrl": "https://www.tcs.com/investor-relations"},
-        {"name": "Infosys", "ticker": "INFY", "role": "Topaz AI & GCC Modernization", "irUrl": "https://www.infosys.com/investors/reports-filings.html"},
-        {"name": "HCLTech", "ticker": "HCLTECH", "role": "Engineering R&D & Software", "irUrl": "https://www.hcltech.com/investor-relations/financial-results"},
-        {"name": "LTIMindtree", "ticker": "LTIM", "role": "Data, Cloud & BFSI Digital", "irUrl": "https://www.ltimindtree.com/investors/"}
+        {"name": "Tata Consultancy Services (TCS)", "ticker": "TCS", "role": "Enterprise AI & Cloud Transformation", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY IT"], "irUrl": "https://www.tcs.com/investor-relations"},
+        {"name": "Infosys", "ticker": "INFY", "role": "Topaz AI & GCC Modernization", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY IT"], "irUrl": "https://www.infosys.com/investors/reports-filings.html"},
+        {"name": "HCLTech", "ticker": "HCLTECH", "role": "Engineering R&D & Software", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY IT"], "irUrl": "https://www.hcltech.com/investor-relations/financial-results"},
+        {"name": "LTIMindtree", "ticker": "LTIM", "role": "Data, Cloud & BFSI Digital", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY IT"], "irUrl": "https://www.ltimindtree.com/investors/"}
       ]
     },
     {
@@ -235,10 +251,10 @@
       "metricLabel": "Bank Credit (+19.54% YoY)",
       "needTag": "Mobilising low-cost deposits & project finance for industrial capex while keeping GNPAs low.",
       "companies": [
-        {"name": "HDFC Bank", "ticker": "HDFCBANK", "role": "D-SIB Private Banking Leader", "irUrl": "https://www.hdfc.bank.in/about-us/investor-relations"},
-        {"name": "ICICI Bank", "ticker": "ICICIBANK", "role": "D-SIB Corporate & Retail Credit", "irUrl": "https://www.icici.bank.in/about-us/qfr"},
-        {"name": "State Bank of India (SBI)", "ticker": "SBIN", "role": "D-SIB Infra & MSME Financing", "irUrl": "https://sbi.bank.in/web/investor-relations/annual-report"},
-        {"name": "Bajaj Finance", "ticker": "BAJFINANCE", "role": "Consumer & SME Digital Lending", "irUrl": "https://www.aboutbajajfinserv.com/finance-investor-relations"}
+        {"name": "HDFC Bank", "ticker": "HDFCBANK", "role": "D-SIB Private Banking Leader", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY BANK", "NIFTY FINANCIAL SERVICES"], "irUrl": "https://www.hdfc.bank.in/about-us/investor-relations"},
+        {"name": "ICICI Bank", "ticker": "ICICIBANK", "role": "D-SIB Corporate & Retail Credit", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY BANK", "NIFTY FINANCIAL SERVICES"], "irUrl": "https://www.icici.bank.in/about-us/qfr"},
+        {"name": "State Bank of India (SBI)", "ticker": "SBIN", "role": "D-SIB Infra & MSME Financing", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY BANK", "NIFTY FINANCIAL SERVICES"], "irUrl": "https://sbi.bank.in/web/investor-relations/annual-report"},
+        {"name": "Bajaj Finance", "ticker": "BAJFINANCE", "role": "Consumer & SME Digital Lending", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY FINANCIAL SERVICES"], "irUrl": "https://www.aboutbajajfinserv.com/finance-investor-relations"}
       ]
     },
     {
@@ -249,10 +265,10 @@
       "metricLabel": "IPM Value (+10.9% YoY)",
       "needTag": "60% global vaccine & 20% generic share; reducing key starting material (KSM/API) imports.",
       "companies": [
-        {"name": "Sun Pharmaceutical Industries", "ticker": "SUNPHARMA", "role": "Specialty & Branded Formulations", "irUrl": "https://sunpharma.com/investors/"},
-        {"name": "Divi's Laboratories", "ticker": "DIVISLAB", "role": "Custom Synthesis & APIs", "irUrl": "https://www.divislabs.com/investor-relations/reports-and-filings/annual-reporting/"},
-        {"name": "Cipla", "ticker": "CIPLA", "role": "Respiratory, Chronic & US Generics", "irUrl": "https://www.cipla.com/investors"},
-        {"name": "Dr. Reddy's Laboratories", "ticker": "DRREDDY", "role": "Complex Generics & Biosimilars", "irUrl": "https://www.drreddys.com/investor"}
+        {"name": "Sun Pharmaceutical Industries", "ticker": "SUNPHARMA", "role": "Specialty & Branded Formulations", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY PHARMA"], "irUrl": "https://sunpharma.com/investors/"},
+        {"name": "Divi's Laboratories", "ticker": "DIVISLAB", "role": "Custom Synthesis & APIs", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY PHARMA"], "irUrl": "https://www.divislabs.com/investor-relations/reports-and-filings/annual-reporting/"},
+        {"name": "Cipla", "ticker": "CIPLA", "role": "Respiratory, Chronic & US Generics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY PHARMA"], "irUrl": "https://www.cipla.com/investors"},
+        {"name": "Dr. Reddy's Laboratories", "ticker": "DRREDDY", "role": "Complex Generics & Biosimilars", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY PHARMA"], "irUrl": "https://www.drreddys.com/investor"}
       ]
     },
     {
@@ -263,10 +279,10 @@
       "metricLabel": "High-End MedTech Import Gap",
       "needTag": "Scaling Tier-2/3 hospital beds & domestic MRI, CT, diagnostic and surgical device plants.",
       "companies": [
-        {"name": "Apollo Hospitals Enterprise", "ticker": "APOLLOHOSP", "role": "Quaternary Care & Diagnostics", "irUrl": "https://www.apollohospitals.com/corporate/investor-relations/"},
-        {"name": "Max Healthcare Institute", "ticker": "MAXHEALTH", "role": "Metro Hospital Network", "irUrl": "https://www.maxhealthcare.in/investors"},
-        {"name": "Poly Medicure", "ticker": "POLYMED", "role": "Indigenous Medical Devices & Exports", "irUrl": "https://www.polymedicure.com/investor-relations/"},
-        {"name": "Syngene International", "ticker": "SYNGENE", "role": "Biologics CDMO & Contract R&D", "irUrl": "https://www.syngeneintl.com/investors/"}
+        {"name": "Apollo Hospitals Enterprise", "ticker": "APOLLOHOSP", "role": "Quaternary Care & Diagnostics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY PHARMA"], "irUrl": "https://www.apollohospitals.com/corporate/investor-relations/"},
+        {"name": "Max Healthcare Institute", "ticker": "MAXHEALTH", "role": "Metro Hospital Network", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY PHARMA"], "irUrl": "https://www.maxhealthcare.in/investors"},
+        {"name": "Poly Medicure", "ticker": "POLYMED", "role": "Indigenous Medical Devices & Exports", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY PHARMA"], "irUrl": "https://www.polymedicure.com/investor-relations/"},
+        {"name": "Syngene International", "ticker": "SYNGENE", "role": "Biologics CDMO & Contract R&D", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY PHARMA"], "irUrl": "https://www.syngeneintl.com/investors/"}
       ]
     },
     {
@@ -277,10 +293,10 @@
       "metricLabel": "Projected Sector Expansion",
       "needTag": "Import substitution in fluorochemicals, battery electrolytes, agro-intermediates & polymers.",
       "companies": [
-        {"name": "Reliance Industries", "ticker": "RELIANCE", "role": "O2C, Polymers & New Energy Materials", "irUrl": "https://www.ril.com/investors/financial-reporting"},
-        {"name": "SRF", "ticker": "SRF", "role": "Fluorochemicals & Specialty Intermediates", "irUrl": "https://www.srf.com/investors/"},
-        {"name": "PI Industries", "ticker": "PIIND", "role": "Agchem CSM & Pharma Intermediates", "irUrl": "https://www.piindustries.com/investor-relations/"},
-        {"name": "Deepak Nitrite", "ticker": "DEEPAKNTR", "role": "Phenolics & Import-Substitute Intermediates", "irUrl": "https://www.godeepak.com/investors/"}
+        {"name": "Reliance Industries", "ticker": "RELIANCE", "role": "O2C, Polymers & New Energy Materials", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY"], "irUrl": "https://www.ril.com/investors/financial-reporting"},
+        {"name": "SRF", "ticker": "SRF", "role": "Fluorochemicals & Specialty Intermediates", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.srf.com/investors/"},
+        {"name": "PI Industries", "ticker": "PIIND", "role": "Agchem CSM & Pharma Intermediates", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.piindustries.com/investor-relations/"},
+        {"name": "Deepak Nitrite", "ticker": "DEEPAKNTR", "role": "Phenolics & Import-Substitute Intermediates", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.godeepak.com/investors/"}
       ]
     },
     {
@@ -291,10 +307,10 @@
       "metricLabel": "2030 Crude Steel Target",
       "needTag": "Specialty electrical steel (CRGO), defence-grade alloys & low-carbon green steel capacity.",
       "companies": [
-        {"name": "JSW Steel", "ticker": "JSWSTEEL", "role": "Flat/Long Steel & Coated Products", "irUrl": "https://www.jswsteel.in/investors"},
-        {"name": "Tata Steel", "ticker": "TATASTEEL", "role": "Integrated Steel & Kalinganagar Expansion", "irUrl": "https://www.tatasteel.com/investors/"},
-        {"name": "Hindalco Industries", "ticker": "HINDALCO", "role": "Aluminium, Copper & FRP Rolling", "irUrl": "https://www.hindalco.com/investors"},
-        {"name": "National Aluminium (NALCO)", "ticker": "NATIONALUM", "role": "Bauxite, Alumina & Smelting", "irUrl": "https://nalcoindia.com/investors/"}
+        {"name": "JSW Steel", "ticker": "JSWSTEEL", "role": "Flat/Long Steel & Coated Products", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY METAL"], "irUrl": "https://www.jswsteel.in/investors"},
+        {"name": "Tata Steel", "ticker": "TATASTEEL", "role": "Integrated Steel & Kalinganagar Expansion", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY METAL"], "irUrl": "https://www.tatasteel.com/investors/"},
+        {"name": "Hindalco Industries", "ticker": "HINDALCO", "role": "Aluminium, Copper & FRP Rolling", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY METAL"], "irUrl": "https://www.hindalco.com/investors"},
+        {"name": "National Aluminium (NALCO)", "ticker": "NATIONALUM", "role": "Bauxite, Alumina & Smelting", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY METAL"], "irUrl": "https://nalcoindia.com/investors/"}
       ]
     },
     {
@@ -305,10 +321,10 @@
       "metricLabel": "Iron Ore Output (Oct 2026)",
       "needTag": "Domestic refining of lithium, rare-earth NdFeB magnets, graphite & copper concentrates.",
       "companies": [
-        {"name": "NMDC", "ticker": "NMDC", "role": "Iron Ore & Strategic Mineral Exploration", "irUrl": "https://www.nmdc.co.in/investors"},
-        {"name": "Coal India", "ticker": "COALINDIA", "role": "Baseload Fuel & Critical Mineral Bids", "irUrl": "https://www.coalindia.in/departments/investor-relations/"},
-        {"name": "Hindustan Copper", "ticker": "HINDCOPPER", "role": "Domestic Copper Ore & Cathodes", "irUrl": "https://www.hindustancopper.com/Page/InvestorRelation"},
-        {"name": "Vedanta", "ticker": "VEDL", "role": "Zinc, Aluminium, Silver & Oil/Gas", "irUrl": "https://www.vedantalimited.com/eng/investor-relations.php"}
+        {"name": "NMDC", "ticker": "NMDC", "role": "Iron Ore & Strategic Mineral Exploration", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY METAL"], "irUrl": "https://www.nmdc.co.in/investors"},
+        {"name": "Coal India", "ticker": "COALINDIA", "role": "Baseload Fuel & Critical Mineral Bids", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY", "NIFTY METAL"], "irUrl": "https://www.coalindia.in/departments/investor-relations/"},
+        {"name": "Hindustan Copper", "ticker": "HINDCOPPER", "role": "Domestic Copper Ore & Cathodes", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250", "NIFTY METAL"], "irUrl": "https://www.hindustancopper.com/Page/InvestorRelation"},
+        {"name": "Vedanta", "ticker": "VEDL", "role": "Zinc, Aluminium, Silver & Oil/Gas", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY METAL"], "irUrl": "https://www.vedantalimited.com/eng/investor-relations.php"}
       ]
     },
     {
@@ -319,10 +335,10 @@
       "metricLabel": "Q2 FY27 Construction GVA",
       "needTag": "1,000+ km metro rail, expressways, industrial smart cities & affordable urban housing.",
       "companies": [
-        {"name": "UltraTech Cement", "ticker": "ULTRACEMCO", "role": "150+ MTPA Grey & Ready-Mix Cement", "irUrl": "https://www.ultratechcement.com/investors"},
-        {"name": "Larsen & Toubro (L&T)", "ticker": "LT", "role": "Metro, Expressways & Water Infra", "irUrl": "https://investors.larsentoubro.com/"},
-        {"name": "DLF", "ticker": "DLF", "role": "Grade-A Commercial & Urban Housing", "irUrl": "https://www.dlf.in/investor.php"},
-        {"name": "KEC International", "ticker": "KEC", "role": "Civil, T&D & Urban Transit EPC", "irUrl": "https://www.kecrpg.com/investors"}
+        {"name": "UltraTech Cement", "ticker": "ULTRACEMCO", "role": "150+ MTPA Grey & Ready-Mix Cement", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.ultratechcement.com/investors"},
+        {"name": "Larsen & Toubro (L&T)", "ticker": "LT", "role": "Metro, Expressways & Water Infra", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://investors.larsentoubro.com/"},
+        {"name": "DLF", "ticker": "DLF", "role": "Grade-A Commercial & Urban Housing", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.dlf.in/investor.php"},
+        {"name": "KEC International", "ticker": "KEC", "role": "Civil, T&D & Urban Transit EPC", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.kecrpg.com/investors"}
       ]
     },
     {
@@ -333,10 +349,10 @@
       "metricLabel": "Vande Bharat Coach Upgrades",
       "needTag": "Dedicated freight corridors, Kavach ATP safety rollout, locomotives & metro coaches.",
       "companies": [
-        {"name": "Indian Railway Finance Corp (IRFC)", "ticker": "IRFC", "role": "Rolling Stock & Rail Capex Financing", "irUrl": "https://irfc.co.in/investors"},
-        {"name": "Rail Vikas Nigam (RVNL)", "ticker": "RVNL", "role": "Track Doubling, Electrification & Metro", "irUrl": "https://rvnl.org/investor-corner"},
-        {"name": "Titagarh Rail Systems", "ticker": "TITAGARH", "role": "Freight Wagons, Vande Bharat & Metro", "irUrl": "https://www.titagarh.in/investors"},
-        {"name": "Jupiter Wagons", "ticker": "JWL", "role": "Railway Wagons, Wheelsets & Brakes", "irUrl": "https://jupiterwagons.com/investors/"}
+        {"name": "Indian Railway Finance Corp (IRFC)", "ticker": "IRFC", "role": "Rolling Stock & Rail Capex Financing", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY FINANCIAL SERVICES"], "irUrl": "https://irfc.co.in/investors"},
+        {"name": "Rail Vikas Nigam (RVNL)", "ticker": "RVNL", "role": "Track Doubling, Electrification & Metro", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://rvnl.org/investor-corner"},
+        {"name": "Titagarh Rail Systems", "ticker": "TITAGARH", "role": "Freight Wagons, Vande Bharat & Metro", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.titagarh.in/investors"},
+        {"name": "Jupiter Wagons", "ticker": "JWL", "role": "Railway Wagons, Wheelsets & Brakes", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://jupiterwagons.com/investors/"}
       ]
     },
     {
@@ -347,10 +363,10 @@
       "metricLabel": "FY26 Cargo (12 Major + 217 Ports)",
       "needTag": "Cutting logistics cost below 8% of GDP via coastal shipping, inland waterways & multimodal parks.",
       "companies": [
-        {"name": "Adani Ports & SEZ", "ticker": "ADANIPORTS", "role": "450+ MMT Port & Multimodal Logistics", "irUrl": "https://www.adaniports.com/Investors"},
-        {"name": "Container Corp of India (CONCOR)", "ticker": "CONCOR", "role": "Rail-Linked Inland Container Depots", "irUrl": "https://concorindia.co.in/InvestorRelations.aspx"},
-        {"name": "Cochin Shipyard", "ticker": "COCHINSHIP", "role": "Commercial/Defence Shipbuilding & MRO", "irUrl": "https://cochinshipyard.in/investor"},
-        {"name": "Delhivery", "ticker": "DELHIVERY", "role": "Express Parcel & Supply Chain Tech", "irUrl": "https://www.delhivery.com/investor-relations"}
+        {"name": "Adani Ports & SEZ", "ticker": "ADANIPORTS", "role": "450+ MMT Port & Multimodal Logistics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.adaniports.com/Investors"},
+        {"name": "Container Corp of India (CONCOR)", "ticker": "CONCOR", "role": "Rail-Linked Inland Container Depots", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://concorindia.co.in/InvestorRelations.aspx"},
+        {"name": "Cochin Shipyard", "ticker": "COCHINSHIP", "role": "Shipbuilding & Defence/Commercial MRO", "indices": ["NIFTY 500", "NIFTY MIDCAP 150", "NIFTY INDIA DEFENCE"], "irUrl": "https://cochinshipyard.in/investor"},
+        {"name": "Delhivery", "ticker": "DELHIVERY", "role": "Express Parcel & Supply Chain Tech", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.delhivery.com/investor-relations"}
       ]
     },
     {
@@ -361,10 +377,10 @@
       "metricLabel": "2047 Airport Target (157 Today)",
       "needTag": "Domestic airframe/engine MRO hubs so Indian carriers stop sending jets abroad for checks.",
       "companies": [
-        {"name": "InterGlobe Aviation (IndiGo)", "ticker": "INDIGO", "role": "60%+ Domestic Share & International Hub", "irUrl": "https://www.goindigo.in/information/investor-relations.html"},
-        {"name": "GMR Airports", "ticker": "GMRAIRPORT", "role": "Delhi, Hyderabad & Goa Airport Hubs", "irUrl": "https://investor.gmrairports.com/"},
-        {"name": "Hindustan Aeronautics (HAL)", "ticker": "HAL", "role": "Civil/Defence MRO & Regional Transport", "irUrl": "https://hal-india.co.in/investor"},
-        {"name": "Dynamatic Technologies", "ticker": "DYNAMATIC", "role": "Airbus & Boeing Aerostructures", "irUrl": "https://www.dynamatics.com/investors/"}
+        {"name": "InterGlobe Aviation (IndiGo)", "ticker": "INDIGO", "role": "60%+ Domestic Share & International Hub", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.goindigo.in/information/investor-relations.html"},
+        {"name": "GMR Airports", "ticker": "GMRAIRPORT", "role": "Delhi, Hyderabad & Goa Airport Hubs", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://investor.gmrairports.com/"},
+        {"name": "Hindustan Aeronautics (HAL)", "ticker": "HAL", "role": "Civil/Defence MRO & Regional Transport", "indices": ["NIFTY NEXT 50", "NIFTY 100", "NIFTY 500", "NIFTY INDIA DEFENCE"], "irUrl": "https://hal-india.co.in/investor"},
+        {"name": "Dynamatic Technologies", "ticker": "DYNAMATIC", "role": "Airbus & Boeing Aerostructures", "indices": ["NIFTY SMALLCAP 250", "NIFTY INDIA DEFENCE"], "irUrl": "https://www.dynamatics.com/investors/"}
       ]
     },
     {
@@ -375,10 +391,10 @@
       "metricLabel": "₹260.56T Annual UPI Volume",
       "needTag": "Fiberising cell towers, satellite broadband, Indigenous 5G/6G stack & sovereign cloud.",
       "companies": [
-        {"name": "Bharti Airtel", "ticker": "BHARTIARTL", "role": "5G, Nxtra Data Centres & Enterprise", "irUrl": "https://www.airtel.in/about-bharti/equity"},
-        {"name": "Reliance Industries (Jio)", "ticker": "RELIANCE", "role": "5G Core, Fiber & AI Cloud Infrastructure", "irUrl": "https://www.ril.com/investors/financial-reporting"},
-        {"name": "Indus Towers", "ticker": "INDUSTOWER", "role": "225,000+ Telecom Towers & Green Sites", "irUrl": "https://www.industowers.com/investor/"},
-        {"name": "Tejas Networks", "ticker": "TEJASNET", "role": "Indigenous 4G/5G RAN & Optical Gear", "irUrl": "https://www.tejasnetworks.com/investors/"}
+        {"name": "Bharti Airtel", "ticker": "BHARTIARTL", "role": "5G, Nxtra Data Centres & Enterprise", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.airtel.in/about-bharti/equity"},
+        {"name": "Reliance Industries (Jio)", "ticker": "RELIANCE", "role": "5G Core, Fiber & AI Cloud Infrastructure", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500", "NIFTY ENERGY"], "irUrl": "https://www.ril.com/investors/financial-reporting"},
+        {"name": "Indus Towers", "ticker": "INDUSTOWER", "role": "225,000+ Telecom Towers & Green Sites", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.industowers.com/investor/"},
+        {"name": "Tejas Networks", "ticker": "TEJASNET", "role": "Indigenous 4G/5G RAN & Optical Gear", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.tejasnetworks.com/investors/"}
       ]
     },
     {
@@ -389,10 +405,10 @@
       "metricLabel": "Food Processing Demand Growth",
       "needTag": "Reducing post-harvest cold-chain losses, precision irrigation & high-yield seed tech.",
       "companies": [
-        {"name": "ITC", "ticker": "ITC", "role": "e-Choupal Agri Sourcing & Branded Foods", "irUrl": "https://www.itcportal.com/investor/index.aspx"},
-        {"name": "Coromandel International", "ticker": "COROMANDEL", "role": "Crop Nutrition, Nano-Fertilizers & Drones", "irUrl": "https://www.coromandel.biz/investors/"},
-        {"name": "UPL", "ticker": "UPL", "role": "Global Crop Protection & Biosolutions", "irUrl": "https://www.upl-ltd.com/investors"},
-        {"name": "Nestlé India", "ticker": "NESTLEIND", "role": "Packaged Nutrition & Dairy Processing", "irUrl": "https://www.nestle.in/investors"}
+        {"name": "ITC", "ticker": "ITC", "role": "e-Choupal Agri Sourcing & Branded Foods", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.itcportal.com/investor/index.aspx"},
+        {"name": "Coromandel International", "ticker": "COROMANDEL", "role": "Crop Nutrition, Nano-Fertilizers & Drones", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.coromandel.biz/investors/"},
+        {"name": "UPL", "ticker": "UPL", "role": "Global Crop Protection & Biosolutions", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.upl-ltd.com/investors"},
+        {"name": "Nestlé India", "ticker": "NESTLEIND", "role": "Packaged Nutrition & Dairy Processing", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.nestle.in/investors"}
       ]
     },
     {
@@ -403,10 +419,10 @@
       "metricLabel": "Canada CEPA ($15.89B Market)",
       "needTag": "PM MITRA mega textile parks & man-made technical fibres (medical, defence, geotextiles).",
       "companies": [
-        {"name": "Page Industries", "ticker": "PAGEIND", "role": "Apparel Manufacturing & Retail", "irUrl": "https://www.pageindustries.com/investor-relations"},
-        {"name": "K.P.R. Mill", "ticker": "KPRMILL", "role": "Integrated Yarn, Fabric & Garment Exports", "irUrl": "https://kprmilllimited.com/investors/"},
-        {"name": "Welspun Living", "ticker": "WELSPUNLIV", "role": "Home & Technical Textiles Exports", "irUrl": "https://www.welspunliving.com/investors"},
-        {"name": "Trident", "ticker": "TRIDENT", "role": "Vertically Integrated Terry & Yarn", "irUrl": "https://www.tridentindia.com/investors"}
+        {"name": "Page Industries", "ticker": "PAGEIND", "role": "Apparel Manufacturing & Retail", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://www.pageindustries.com/investor-relations"},
+        {"name": "K.P.R. Mill", "ticker": "KPRMILL", "role": "Integrated Yarn, Fabric & Garment Exports", "indices": ["NIFTY 500", "NIFTY MIDCAP 150"], "irUrl": "https://kprmilllimited.com/investors/"},
+        {"name": "Welspun Living", "ticker": "WELSPUNLIV", "role": "Home & Technical Textiles Exports", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.welspunliving.com/investors"},
+        {"name": "Trident", "ticker": "TRIDENT", "role": "Vertically Integrated Terry & Yarn", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250"], "irUrl": "https://www.tridentindia.com/investors"}
       ]
     },
     {
@@ -417,10 +433,10 @@
       "metricLabel": "E-Commerce Market (11% FMCG CAGR)",
       "needTag": "Formalising rural distribution, quick-commerce supply chains & export-grade D2C brands.",
       "companies": [
-        {"name": "Hindustan Unilever (HUL)", "ticker": "HINDUNILVR", "role": "Mass & Premium FMCG Distribution", "irUrl": "https://www.hul.co.in/investors/"},
-        {"name": "Titan Company", "ticker": "TITAN", "role": "Jewellery, Watches & Eyewear Retail", "irUrl": "https://www.titancompany.in/investors"},
-        {"name": "Eternal (Zomato / Blinkit)", "ticker": "ETERNAL", "role": "Quick-Commerce & Food Logistics", "irUrl": "https://www.eternal.com/investor-relations"},
-        {"name": "Trent", "ticker": "TRENT", "role": "Value Fashion & Grocery Retail Scale", "irUrl": "https://trentlimited.com/pages/investors"}
+        {"name": "Hindustan Unilever (HUL)", "ticker": "HINDUNILVR", "role": "Mass & Premium FMCG Distribution", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.hul.co.in/investors/"},
+        {"name": "Titan Company", "ticker": "TITAN", "role": "Jewellery, Watches & Eyewear Retail", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.titancompany.in/investors"},
+        {"name": "Eternal (Zomato / Blinkit)", "ticker": "ETERNAL", "role": "Quick-Commerce & Food Logistics", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://www.eternal.com/investor-relations"},
+        {"name": "Trent", "ticker": "TRENT", "role": "Value Fashion & Grocery Retail Scale", "indices": ["NIFTY 50", "NIFTY 100", "NIFTY 500"], "irUrl": "https://trentlimited.com/pages/investors"}
       ]
     },
     {
@@ -431,10 +447,10 @@
       "metricLabel": "Global Innovation Rank (Up from 66)",
       "needTag": "Industrial cobots, autonomous defence/agri drones & private orbital launch/satellite payloads.",
       "companies": [
-        {"name": "Paras Defence & Space", "ticker": "PARAS", "role": "Space Optics, Drones & Quantum Systems", "irUrl": "https://parasdefence.com/investors"},
-        {"name": "ideaForge Technology", "ticker": "IDEAFORGE", "role": "Indigenous UAVs & Autonomous Mapping", "irUrl": "https://ideaforgetech.com/investor-relations"},
-        {"name": "Zen Technologies", "ticker": "ZENTEC", "role": "Counter-Drone Systems & Combat Simulators", "irUrl": "https://www.zentechnologies.com/investor-relations"},
-        {"name": "MTAR Technologies", "ticker": "MTARTECH", "role": "ISRO Liquid Propulsion & Clean Energy Precision", "irUrl": "https://mtar.in/investors/"}
+        {"name": "Paras Defence & Space", "ticker": "PARAS", "role": "Space Optics, Drones & Quantum Systems", "indices": ["NIFTY SMALLCAP 250", "NIFTY INDIA DEFENCE"], "irUrl": "https://parasdefence.com/investors"},
+        {"name": "ideaForge Technology", "ticker": "IDEAFORGE", "role": "Indigenous UAVs & Autonomous Mapping", "indices": ["NIFTY SMALLCAP 250", "NIFTY INDIA DEFENCE"], "irUrl": "https://ideaforgetech.com/investor-relations"},
+        {"name": "Zen Technologies", "ticker": "ZENTEC", "role": "Counter-Drone Systems & Combat Simulators", "indices": ["NIFTY 500", "NIFTY SMALLCAP 250", "NIFTY INDIA DEFENCE"], "irUrl": "https://www.zentechnologies.com/investor-relations"},
+        {"name": "MTAR Technologies", "ticker": "MTARTECH", "role": "ISRO Liquid Propulsion & Clean Energy Precision", "indices": ["NIFTY SMALLCAP 250", "NIFTY INDIA DEFENCE"], "irUrl": "https://mtar.in/investors/"}
       ]
     }
   ]
