@@ -155,7 +155,11 @@ function renderNav(r){
     {href:"#/metrics",label:"India Needs & Metrics (6)",on:r.view==="metrics"||r.view==="metric"},
     {href:"#/invest",label:"Invest & Financial Reports",on:r.view==="invest"}
   ];
-  nav.innerHTML=items.map(i=>`<a class="nav-link ${i.on?"active":""}" href="${i.href}">${i.label}</a>`).join(""); }  function nseFilingUrl(ticker){ return `https://www.nseindia.com/companies-listing/corporate-integrated-filing?symbol=${encodeURIComponent(ticker)}`;
+  nav.innerHTML=items.map(i=>`<a class="nav-link ${i.on?"active":""}" href="${i.href}">${i.label}</a>`).join("");
+}
+
+function nseFilingUrl(ticker){
+  return `https://www.nseindia.com/companies-listing/corporate-integrated-filing?symbol=${encodeURIComponent(ticker)}`;
 }
 
 function renderCompanyCard(c,sectorBadge){
@@ -272,4 +276,121 @@ function renderMetricDetail(id){
   const secHtml=relatedSectors.map(s=>`<a class="sec-tile" href="#/sector/${s.id}">
     <div>
       <div class="st-top"><span class="st-num mono">SECTOR ${s.num}</span><div class="st-metric mono">${s.metric}</div></div>
-      <h3 class="st-name" style="margin-top:8px">${s.name
+      <h3 class="st-name" style="margin-top:8px">${s.name}</h3>
+      <p class="st-need">${s.needTag}</p>
+    </div>
+    <div class="st-foot"><span>View Sector &amp; Reports</span><span>→</span></div>
+  </a>`).join("");
+
+  app.innerHTML=`<div class="page-wrap">
+    <a class="back-btn" href="#/metrics">← All Metrics</a>
+    <div class="page-hero">
+      <div>
+        <span class="need-tag">${n.urgency}</span>
+        <h1 class="page-title">${n.title}</h1>
+        <p class="page-desc">${n.summary}</p>
+        <p class="page-desc" style="color:var(--accent)"><strong>Capital &amp; Execution Need:</strong> ${n.capital_need}</p>
+      </div>
+      <div class="kpi-box"><div class="kpi-box-v mono">${n.metric}</div><div class="kpi-box-l">${n.current}</div></div>
+    </div>
+
+    <div class="bench-grid">${benches}</div>
+
+    <div class="sec-bar"><span class="sec-label">Active Policy &amp; Funding Enablers</span></div>
+    <div class="chip-row">${policies}</div>
+
+    <div class="sec-bar"><span class="sec-label">Linked Investable Sectors</span></div>
+    <div class="sectors-grid">${secHtml}</div>
+  </div>`;
+}
+
+function renderSector(id){
+  const s=DB.sectors.find(x=>x.id===id)||DB.sectors[0];
+  const cards=s.companies.map(c=>renderCompanyCard(c,null)).join("");
+  const prevIdx=(DB.sectors.indexOf(s)-1+DB.sectors.length)%DB.sectors.length;
+  const nextIdx=(DB.sectors.indexOf(s)+1)%DB.sectors.length;
+
+  app.innerHTML=`<div class="page-wrap">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <a class="back-btn" href="#/">← All 24 Sectors</a>
+      <div style="display:flex;gap:8px">
+        <a class="back-btn" href="#/sector/${DB.sectors[prevIdx].id}">← ${DB.sectors[prevIdx].num}</a>
+        <a class="back-btn" href="#/sector/${DB.sectors[nextIdx].id}">${DB.sectors[nextIdx].num} →</a>
+      </div>
+    </div>
+
+    <div class="page-hero">
+      <div>
+        <div class="kicker">SECTOR ${s.num} OF 24</div>
+        <h1 class="page-title">${s.name}</h1>
+        <p class="page-desc">${s.needTag}</p>
+      </div>
+      <div class="kpi-box"><div class="kpi-box-v mono">${s.metric}</div><div class="kpi-box-l">${s.metricLabel}</div></div>
+    </div>
+
+    <div class="sec-bar">
+      <span class="sec-label">Listed Companies &amp; Official Financial Filings</span>
+      <span class="sec-sub">Direct links to Investor Relations &amp; NSE Integrated Filings</span>
+    </div>
+    <div class="co-grid">${cards}</div>
+  </div>`;
+}
+
+function renderInvest(){
+  const all=[];
+  const seen=new Set();
+  DB.sectors.forEach(s=>{
+    s.companies.forEach(c=>{
+      const key=c.ticker+"_"+s.id;
+      if(!seen.has(key)){
+        seen.add(key);
+        all.push({...c,sector:{id:s.id,name:s.name}});
+      }
+    });
+  });
+  const q=query.trim().toLowerCase();
+  const filtered=q?all.filter(c=>c.name.toLowerCase().includes(q)||c.ticker.toLowerCase().includes(q)||c.sector.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q)):all;
+  const cards=filtered.map(c=>renderCompanyCard(c,c.sector)).join("");
+
+  app.innerHTML=`<div class="page-wrap">
+    <a class="back-btn" href="#/">← Overview</a>
+    <div class="page-hero">
+      <div>
+        <div class="kicker">EQUITY RESEARCH &amp; PRIMARY FILINGS</div>
+        <h1 class="page-title">Invest in Current Indian Companies</h1>
+        <p class="page-desc">Directory of key listed operators across all 24 sectors with direct links to quarterly results, annual reports, and NSE corporate filings.</p>
+      </div>
+      <div class="kpi-box"><div class="kpi-box-v mono">${filtered.length}</div><div class="kpi-box-l">Company Entries</div></div>
+    </div>
+
+    <div class="sec-bar">
+      <input class="search-bar" id="qInput" type="search" placeholder="Filter by company, NSE ticker, or sector..." value="${query.replace(/"/g,'&quot;')}" />
+      <span class="sec-sub">Opens official IR portals &amp; NSE filings in new tab</span>
+    </div>
+    <div class="co-grid">${cards}</div>
+  </div>`;
+
+  const inp=document.getElementById("qInput");
+  if(inp){
+    inp.focus();
+    inp.setSelectionRange(inp.value.length,inp.value.length);
+    inp.addEventListener("input",e=>{query=e.target.value;renderInvest();});
+  }
+}
+
+function render(){
+  if(!DB)return;
+  const r=getRoute();
+  renderNav(r);
+  if(r.view==="metrics")renderMetricsIndex();
+  else if(r.view==="metric")renderMetricDetail(r.id);
+  else if(r.view==="sector")renderSector(r.id);
+  else if(r.view==="invest")renderInvest();
+  else renderHome();
+}
+
+window.addEventListener("hashchange",()=>{window.scrollTo(0,0);render();});
+fetch("data.json").then(r=>r.json()).then(d=>{DB=d;render();});
+</script>
+</body>
+</html>
