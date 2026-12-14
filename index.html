@@ -10,7 +10,7 @@
   --surface:#0c1018;
   --surface-2:#121824;
   --line:rgba(255,255,255,.12);
-  --line-hi:rgba(255,255,255,.4);
+  --line-hi:rgba(255,255,255,.35);
   --ink:#f8fafc;
   --muted:#94a3b8;
   --accent:#38bdf8;
@@ -31,7 +31,7 @@ a{color:inherit;text-decoration:none}
 button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
 
-/* Fixed Header (Never Moves When Scrolling) */
+/* Pinned Top Header */
 .topbar{
   position:fixed;top:0;left:0;right:0;z-index:1000;
   height:56px;
@@ -53,23 +53,20 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .nav-link:hover{color:var(--ink);border-color:var(--line)}
 .nav-link.active{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 
-/* Main Layout */
+/* Main Container */
 .home-wrap{max-width:1440px;margin:0 auto;padding:24px 24px 72px;display:flex;flex-direction:column;gap:24px}
 
-/* Top-Half Daily Metric & India-vs-World Simple Graphic */
+/* Top Daily Metric & India vs World Comparison Card */
 .top-card{
-  min-height:46vh;
-  background:var(--surface);
-  border:1px solid rgba(56,189,248,.28);
-  padding:24px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  background:var(--surface);border:1px solid rgba(56,189,248,.28);
+  padding:24px;display:flex;flex-direction:column;gap:20px;
 }
 .card-head{
   display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;
   padding-bottom:14px;border-bottom:1px solid var(--line);
 }
 .kicker{font-size:.69rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
-.hero-title{font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.hero-title{font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-.03em;margin-top:4px}
 .hero-sub{font-size:.88rem;color:#cbd5e1;margin-top:6px}
 .cycle-btn{
   padding:7px 13px;border:1px solid rgba(56,189,248,.45);border-radius:999px;background:var(--bg);
@@ -77,18 +74,15 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 }
 .cycle-btn:hover{background:var(--accent);color:var(--bg)}
 
-.compare-box{
-  background:var(--bg);border:1px solid var(--line);padding:18px 20px;
-  display:flex;flex-direction:column;gap:14px;
-}
+.compare-box{background:var(--bg);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 .compare-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.metric-headline{font-size:1.1rem;font-weight:800;color:var(--ink)}
+.metric-headline{font-size:1.05rem;font-weight:800}
 .vs-summary{font-size:.82rem;color:var(--muted)}
 .vs-summary strong{color:var(--emerald)}
 
 .bar-list{display:flex;flex-direction:column;gap:10px}
-.bar-row{display:grid;grid-template-columns:120px 1fr 78px;gap:12px;align-items:center}
-@media(max-width:600px){.bar-row{grid-template-columns:92px 1fr 66px;gap:8px}}
+.bar-row{display:grid;grid-template-columns:126px 1fr 86px;gap:12px;align-items:center}
+@media(max-width:600px){.bar-row{grid-template-columns:92px 1fr 70px;gap:8px}}
 .bar-label{font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-label.is-india{color:var(--ink)}
 .bar-track{height:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);overflow:hidden}
@@ -104,20 +98,20 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .kpi-v{font-size:1.25rem;font-weight:800}
 .kpi-l{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:3px}
 
-/* India Needs Spotlight */
+/* India Needs Tabs + Spotlight */
 .needs-panel{background:var(--surface);border:1px solid var(--line);padding:20px 22px}
 .needs-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
 @media(max-width:1100px){.needs-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.needs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .need-tab{text-align:left;padding:11px 12px;border:1px solid var(--line);background:var(--bg)}
 .need-tab.active{border-color:var(--accent);background:rgba(56,189,248,.11)}
-.nt-metric{font-size:.92rem;font-weight:800}
+.nt-metric{font-size:.9rem;font-weight:800}
 .nt-name{font-size:.7rem;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .spotlight{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:900px){.spotlight{grid-template-columns:1fr}}
 .sp-badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(245,158,11,.35);padding:3px 8px}
-.sp-big{font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:800;margin-top:8px}
+.sp-big{font-size:clamp(1.5rem,2.7vw,2.2rem);font-weight:800;margin-top:8px}
 .sp-cur{font-size:.8rem;color:var(--accent);font-weight:600;margin-top:2px}
 .sp-title{font-size:1.12rem;font-weight:700;margin-top:8px}
 .sp-sum{font-size:.86rem;color:#cbd5e1;line-height:1.5;margin-top:6px}
@@ -143,7 +137,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .sr-metric{font-size:.86rem;font-weight:800;color:var(--emerald);text-align:right}
 .sr-mlabel{font-size:.65rem;color:var(--muted);text-align:right}
 
-/* Subpages */
+/* Subpages & Ranked Invest View */
 .page-wrap{max-width:1360px;margin:0 auto;padding:28px 24px 76px}
 .back-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--line);background:var(--surface);font-size:.73rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px}
 .page-hero{background:var(--surface);border:1px solid var(--line);padding:24px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
@@ -152,13 +146,41 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .kpi-box{background:var(--bg);border:1px solid var(--line);padding:14px 18px;min-width:210px}
 .kpi-box-v{font-size:1.35rem;font-weight:800;color:var(--accent)}
 .kpi-box-l{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:3px}
+
+.controls-box{background:var(--surface);border:1px solid var(--line);padding:18px 20px;margin-bottom:22px;display:flex;flex-direction:column;gap:14px}
+.controls-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.filter-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search-bar{width:260px;max-width:100%;padding:8px 12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.82rem}
+.sort-select{padding:8px 12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.74rem;font-weight:700;text-transform:uppercase}
+.index-pills{display:flex;gap:7px;flex-wrap:wrap}
+.idx-btn{padding:6px 12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.idx-btn.active{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+
+.hier-list{display:flex;flex-direction:column;gap:12px}
+.rank-row{
+  background:var(--surface);border:1px solid var(--line);padding:18px 20px;
+  display:grid;grid-template-columns:64px 1.4fr 1.2fr auto;gap:16px;align-items:center;
+}
+@media(max-width:1020px){.rank-row{grid-template-columns:56px 1fr;gap:12px}}
+.rank-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;height:54px;border:1px solid var(--line);background:var(--bg)}
+.rk-num{font-size:1.08rem;font-weight:800;color:var(--accent)}
+.rk-lbl{font-size:.58rem;text-transform:uppercase;color:var(--muted)}
+.co-name{font-size:1.05rem;font-weight:700}
+.ticker{padding:2px 7px;border:1px solid var(--line);background:var(--bg);font-size:.7rem;font-weight:700;color:var(--accent)}
+.co-role{font-size:.81rem;color:var(--muted);margin-top:4px}
+.perf-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.p-cell{background:var(--bg);border:1px solid var(--line);padding:8px 10px}
+.p-val{font-size:.85rem;font-weight:800}
+.p-val.pos{color:var(--emerald)}
+.p-val.hi{color:var(--accent)}
+.p-lbl{font-size:.62rem;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.idx-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.idx-tag{font-size:.62rem;font-weight:700;padding:2px 7px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.f-link{padding:8px 12px;border:1px solid var(--ink);font-size:.69rem;font-weight:700;text-transform:uppercase;display:inline-block}
+.f-link:hover{background:var(--ink);color:var(--bg)}
 .co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.co-grid{grid-template-columns:1fr}}
 .co-card{background:var(--surface);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px}
-.search-bar{width:280px;max-width:100%;padding:8px 13px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.82rem}
-.idx-btn{padding:6px 12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--muted)}
-.idx-btn.active{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-.f-link{padding:7px 11px;border:1px solid var(--ink);font-size:.69rem;font-weight:700;text-transform:uppercase;display:inline-block;margin-right:8px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -195,46 +217,90 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
     {
       "id": "manufacturing-gva",
       "metric": "25% OF GDP",
-      "current": "~17% Today -> $7.5T Target by 2047",
+      "current": "~17% Today -> Long-Term Industrial Target",
       "title": "Industrial & Manufacturing Scale",
       "urgency": "CRITICAL PRIORITY",
-      "summary": "Scaling manufacturing value-added, localization, and MSME productivity.",
-      "capital_need": "Industrial capex and domestic component supply chains.",
-      "linked_sectors": ["semicon", "electronics", "capital-goods"],
-      "key_policies": ["National Manufacturing Mission", "PLI"],
-      "benchmarks": [
-        { "label": "GDP Share Goal", "value": "25.0%" },
-        { "label": "Mfg Pulse", "value": "+9.3% YoY" },
-        { "label": "Current Share", "value": "~17.0%" }
-      ]
+      "summary": "Scaling domestic manufacturing value-added, component localization, and MSME productivity.",
+      "capital_need": "Industrial capex, domestic supply chains, and precision manufacturing.",
+      "linked_sectors": ["semicon", "electronics", "capital-goods", "auto", "steel-metals"]
+    },
+    {
+      "id": "grid-energy-transition",
+      "metric": "GRID + CLEAN ENERGY",
+      "current": "Transmission, Storage & Upstream Supply",
+      "title": "Clean Energy & Grid Reliability",
+      "urgency": "HIGH PRIORITY",
+      "summary": "Expanding renewable capacity, transmission corridors, and battery storage for peak demand.",
+      "capital_need": "Grid substations, storage systems, and solar/energy supply chains.",
+      "linked_sectors": ["energy-grid", "renewables-storage", "oil-gas-transition"]
+    },
+    {
+      "id": "logistics-infra",
+      "metric": "LOWER LOGISTICS COST",
+      "current": "Rail, Ports, Roads & Warehousing",
+      "title": "Multimodal Freight & Infra",
+      "urgency": "HIGH PRIORITY",
+      "summary": "Reducing freight cost share via dedicated rail corridors, port turnaround, expressways, and warehousing.",
+      "capital_need": "Freight terminals, port capacity, and urban/highway infrastructure.",
+      "linked_sectors": ["rail-logistics", "roads-infra", "real-estate-reits"]
+    },
+    {
+      "id": "deep-tech-digital",
+      "metric": "AI + CHIP + SPACE",
+      "current": "Compute, Packaging, Telecom & Orbit",
+      "title": "Semiconductors, AI & Space",
+      "urgency": "STRATEGIC PRIORITY",
+      "summary": "Building chip design/packaging capabilities, enterprise AI adoption, telecom infra, and space ecosystems.",
+      "capital_need": "High-capex tech infrastructure, R&D, and specialized engineering talent.",
+      "linked_sectors": ["semicon", "telecom-digital", "it-ai", "aviation-space"]
+    },
+    {
+      "id": "credit-capital-markets",
+      "metric": "LONG-TENOR CAPEX",
+      "current": "Banks, NBFCs & Capital Markets",
+      "title": "Domestic Capital & Credit Depth",
+      "urgency": "CORE ENABLER",
+      "summary": "Channeling savings and capital markets into project finance and business expansion.",
+      "capital_need": "Strong bank balance sheets, corporate credit, and market depth.",
+      "linked_sectors": ["banking-finance", "real-estate-reits"]
+    },
+    {
+      "id": "human-capital-agri",
+      "metric": "SKILLS + FARM VALUE",
+      "current": "Healthcare, Skilling & Agri Value",
+      "title": "Productivity, Health & Agri Value",
+      "urgency": "FOUNDATIONAL",
+      "summary": "Strengthening workforce skills, healthcare access, cold chain, and food processing.",
+      "capital_need": "Skilling programs, care delivery, and post-harvest/processing infrastructure.",
+      "linked_sectors": ["agri-food", "fmcg-consumer", "pharma-biotech", "healthcare-education", "textiles-apparel", "chemicals", "water-waste-circular"]
     }
   ],
   "indices": ["NIFTY 50", "NIFTY BANK", "NIFTY IT", "NIFTY INDIA DEFENCE"],
   "sectors": [
-    { "id": "semicon", "num": "01", "name": "Semiconductors & OSAT", "metric": "ISM / DLI", "metricLabel": "Fab & Packaging Push", "needTag": "Domestic chip packaging, design talent, and specialty gas/chemical supply chains.", "companies": [] },
-    { "id": "electronics", "num": "02", "name": "Electronics & EMS", "metric": "PLI Scale", "metricLabel": "Component Localization", "needTag": "Moving beyond assembly into high-value PCBs, display modules, and camera/sensor parts.", "companies": [] },
-    { "id": "capital-goods", "num": "03", "name": "Capital Goods & Industrial Machinery", "metric": "Capex Cycle", "metricLabel": "Plant & Grid Equipment", "needTag": "High-precision machine tools, transformers, switchgear, and industrial automation.", "companies": [] },
-    { "id": "defence", "num": "04", "name": "Defence & Aerospace Manufacturing", "metric": "Indigenisation", "metricLabel": "Systems & Avionics", "needTag": "Scaling domestic subsystems, radars, drones, propulsion, and MRO ecosystems.", "companies": [] },
-    { "id": "energy-grid", "num": "05", "name": "Power, Grid & Transmission", "metric": "Peak Load", "metricLabel": "HVDC & Substations", "needTag": "Upgrading transmission corridors, substations, and grid stability for rising demand.", "companies": [] },
-    { "id": "renewables-storage", "num": "06", "name": "Solar, Green Energy & Storage", "metric": "RE + BESS", "metricLabel": "Cells, Wafers & Storage", "needTag": "Upstream solar wafer/cell integration and utility-scale battery energy storage.", "companies": [] },
-    { "id": "rail-logistics", "num": "07", "name": "Railways, Ports & Logistics", "metric": "Freight Flow", "metricLabel": "Dedicated Corridors & Turnaround", "needTag": "Lowering logistics cost as a share of GDP via multimodal terminals and port capacity.", "companies": [] },
-    { "id": "roads-infra", "num": "08", "name": "Roads, Highways & Urban Infra", "metric": "NH & Metro", "metricLabel": "Expressways & Transit", "needTag": "High-quality execution, debt financing, and urban transit scaling.", "companies": [] },
-    { "id": "auto", "num": "09", "name": "Automobiles & EV Ecosystem", "metric": "EV + ICE", "metricLabel": "Powertrains & Auto Components", "needTag": "Localizing EV power electronics, motors, charging networks, and export-grade parts.", "companies": [] },
-    { "id": "banking-finance", "num": "10", "name": "Banking, NBFCs & Capital Markets", "metric": "Credit Growth", "metricLabel": "Capex & Retail Lending", "needTag": "Mobilising long-term project finance and working capital while keeping asset quality strong.", "companies": [] },
-    { "id": "telecom-digital", "num": "11", "name": "Telecom, Cloud & Digital Infra", "metric": "5G + Data", "metricLabel": "Fiber, Towers & Data Centres", "needTag": "Expanding sovereign cloud capacity, data centre power, and enterprise connectivity.", "companies": [] },
-    { "id": "it-ai", "num": "12", "name": "IT Services, SaaS & AI Systems", "metric": "Enterprise AI", "metricLabel": "Cloud & Applied AI", "needTag": "Transitioning from traditional outsourcing to AI-native workflows and product platforms.", "companies": [] },
-    { "id": "pharma-biotech", "num": "13", "name": "Pharmaceuticals, APIs & MedTech", "metric": "CDMO + MedTech", "metricLabel": "Complex Generics & Devices", "needTag": "Key starting material (KSM) self-reliance, biologics, and domestic medical devices.", "companies": [] },
-    { "id": "chemicals", "num": "14", "name": "Specialty Chemicals & Petrochem", "metric": "Value Chain", "metricLabel": "Intermediates & Polymers", "needTag": "Building import-substituting specialty intermediates with strict environmental compliance.", "companies": [] },
-    { "id": "steel-metals", "num": "15", "name": "Steel, Aluminium & Critical Minerals", "metric": "Raw Inputs", "metricLabel": "Flat Steel & Rare Earths", "needTag": "Securing coking coal, critical minerals, and low-carbon industrial inputs.", "companies": [] },
-    { "id": "cement-materials", "num": "16", "name": "Cement & Building Materials", "metric": "Housing + Infra", "metricLabel": "Clinker & Blended Cement", "needTag": "Sustaining regional capacity and logistics efficiency across housing and infra projects.", "companies": [] },
-    { "id": "agri-food", "num": "17", "name": "Agri-Tech, Cold Chain & Food Processing", "metric": "Post-Harvest", "metricLabel": "Storage, Processing & Yields", "needTag": "Cutting post-harvest losses, improving farm-gate realization, and scaling processed exports.", "companies": [] },
-    { "id": "fmcg-consumer", "num": "18", "name": "FMCG & Consumer Staples", "metric": "Rural + Urban", "metricLabel": "Volume & Distribution", "needTag": "Broadening rural penetration and premiumization across household categories.", "companies": [] },
-    { "id": "textiles-apparel", "num": "19", "name": "Textiles, Apparel & Technical Fabrics", "metric": "MMF + Exports", "metricLabel": "Integrated Mills & Technicals", "needTag": "Scaling man-made fibre, garment parks, and technical textiles for global trade.", "companies": [] },
-    { "id": "real-estate-reits", "num": "20", "name": "Real Estate, Warehousing & REITs", "metric": "Grade-A Space", "metricLabel": "Industrial Parks, Offices & Homes", "needTag": "Institutional capital formation in industrial warehousing, commercial hubs, and housing.", "companies": [] },
-    { "id": "oil-gas-transition", "num": "21", "name": "Oil, Gas & Energy Transition", "metric": "Energy Security", "metricLabel": "Refining, Gas & Biofuels", "needTag": "Balancing near-term energy security and refining with gas infrastructure and biofuels.", "companies": [] },
-    { "id": "aviation-space", "num": "22", "name": "Aviation, Space & Deep Tech", "metric": "Fleet + Orbital", "metricLabel": "Airports, Satellites & Launch", "needTag": "Growing domestic aviation capacity, space launch/payload ecosystems, and deep-tech R&D.", "companies": [] },
-    { "id": "water-waste-circular", "num": "23", "name": "Water, Waste & Circular Economy", "metric": "Resource Loop", "metricLabel": "Treatment, Recycling & Reuse", "needTag": "Urban water management, industrial effluent recycling, and e-waste/battery recovery.", "companies": [] },
-    { "id": "healthcare-education", "num": "24", "name": "Healthcare Delivery & Skill/EdTech", "metric": "Human Capital", "metricLabel": "Hospitals, Diagnostics & Skills", "needTag": "Expanding tier-2/tier-3 care access and job-ready industrial and technical skilling.", "companies": [] }
+    { "id": "semicon", "num": "01", "name": "Semiconductors & OSAT", "metric": "Chip & OSAT", "metricLabel": "Packaging & Design", "needTag": "Domestic chip packaging, design talent, and specialty inputs.", "companies": [] },
+    { "id": "electronics", "num": "02", "name": "Electronics & EMS", "metric": "EMS & Parts", "metricLabel": "Localization Push", "needTag": "Moving up the value chain into PCBs, sub-assemblies, and components.", "companies": [] },
+    { "id": "capital-goods", "num": "03", "name": "Capital Goods & Industrial Machinery", "metric": "Capex Cycle", "metricLabel": "Plant & Grid Gear", "needTag": "Industrial machinery, electrical equipment, and automation.", "companies": [{ "name": "Larsen & Toubro", "ticker": "LT", "role": "EPC, Infra & Industrial Engineering", "indices": ["NIFTY 50"], "irUrl": "https://www.larsentoubro.com/corporate/investors/", "perfScore": 91.2, "yoyPat": "+15.4%", "yoyRev": "+16.8%" }] },
+    { "id": "defence", "num": "04", "name": "Defence & Aerospace Manufacturing", "metric": "Indigenisation", "metricLabel": "Systems & Platforms", "needTag": "Domestic defence electronics, radars, aerospace systems, and MRO.", "companies": [{ "name": "Bharat Electronics", "ticker": "BEL", "role": "Defence Electronics & Radars", "indices": ["NIFTY 50", "NIFTY INDIA DEFENCE"], "irUrl": "https://bel-india.in/investors/", "perfScore": 93.4, "yoyPat": "+22.1%", "yoyRev": "+18.5%" }] },
+    { "id": "energy-grid", "num": "05", "name": "Power, Grid & Transmission", "metric": "Grid & Power", "metricLabel": "Transmission & Load", "needTag": "Upgrading transmission lines, substations, and grid reliability.", "companies": [] },
+    { "id": "renewables-storage", "num": "06", "name": "Solar, Green Energy & Storage", "metric": "Clean + BESS", "metricLabel": "Renewables & Storage", "needTag": "Solar/renewable capacity and utility-scale energy storage.", "companies": [] },
+    { "id": "rail-logistics", "num": "07", "name": "Railways, Ports & Logistics", "metric": "Freight Flow", "metricLabel": "Corridors & Ports", "needTag": "Lowering logistics costs via rail, ports, and multimodal hubs.", "companies": [] },
+    { "id": "roads-infra", "num": "08", "name": "Roads, Highways & Urban Infra", "metric": "NH & Transit", "metricLabel": "Highways & Urban", "needTag": "Highway buildout, urban transit, and project execution.", "companies": [] },
+    { "id": "auto", "num": "09", "name": "Automobiles & EV Ecosystem", "metric": "EV + Auto", "metricLabel": "Vehicles & Components", "needTag": "EV components, powertrains, charging, and auto exports.", "companies": [] },
+    { "id": "banking-finance", "num": "10", "name": "Banking, NBFCs & Capital Markets", "metric": "Credit Growth", "metricLabel": "Lending & Markets", "needTag": "Mobilising project finance and credit while maintaining asset quality.", "companies": [{ "name": "ICICI Bank", "ticker": "ICICIBANK", "role": "Private Sector Banking & Credit", "indices": ["NIFTY 50", "NIFTY BANK"], "irUrl": "https://www.icicibank.com/about-us/qfr", "perfScore": 94.6, "yoyPat": "+19.1%", "yoyRev": "+17.4%" }, { "name": "State Bank of India", "ticker": "SBIN", "role": "Public Sector Banking & Infra Credit", "indices": ["NIFTY 50", "NIFTY BANK"], "irUrl": "https://sbi.co.in/web/investor-relations", "perfScore": 92.8, "yoyPat": "+21.4%", "yoyRev": "+15.9%" }] },
+    { "id": "telecom-digital", "num": "11", "name": "Telecom, Cloud & Digital Infra", "metric": "5G + Cloud", "metricLabel": "Connectivity & Data", "needTag": "Expanding digital connectivity, fiber, and cloud/data infrastructure.", "companies": [] },
+    { "id": "it-ai", "num": "12", "name": "IT Services, SaaS & AI Systems", "metric": "Cloud & AI", "metricLabel": "Enterprise Tech", "needTag": "Enterprise AI adoption, cloud modernization, and software platforms.", "companies": [{ "name": "Tata Consultancy Services", "ticker": "TCS", "role": "IT Services & Enterprise Solutions", "indices": ["NIFTY 50", "NIFTY IT"], "irUrl": "https://www.tcs.com/investor-relations", "perfScore": 89.7, "yoyPat": "+8.6%", "yoyRev": "+7.9%" }] },
+    { "id": "pharma-biotech", "num": "13", "name": "Pharmaceuticals, APIs & MedTech", "metric": "Pharma & Devices", "metricLabel": "Formulations & MedTech", "needTag": "API/KSM self-reliance, biologics, and domestic medical devices.", "companies": [] },
+    { "id": "chemicals", "num": "14", "name": "Specialty Chemicals & Petrochem", "metric": "Specialty Chem", "metricLabel": "Intermediates & Polymers", "needTag": "Domestic specialty intermediates and compliant chemical capacity.", "companies": [] },
+    { "id": "steel-metals", "num": "15", "name": "Steel, Aluminium & Critical Minerals", "metric": "Metals & Inputs", "metricLabel": "Steel, Alloys & Minerals", "needTag": "Securing raw materials, metals capacity, and lower-emission processes.", "companies": [] },
+    { "id": "cement-materials", "num": "16", "name": "Cement & Building Materials", "metric": "Cement & Infra", "metricLabel": "Housing & Construction", "needTag": "Regional capacity and logistics efficiency for housing and infra.", "companies": [] },
+    { "id": "agri-food", "num": "17", "name": "Agri-Tech, Cold Chain & Food Processing", "metric": "Agri & Cold Chain", "metricLabel": "Processing & Storage", "needTag": "Reducing post-harvest losses, cold storage, and food processing.", "companies": [] },
+    { "id": "fmcg-consumer", "num": "18", "name": "FMCG & Consumer Staples", "metric": "Consumer Staples", "metricLabel": "Distribution & Demand", "needTag": "Broadening distribution reach and category growth across households.", "companies": [] },
+    { "id": "textiles-apparel", "num": "19", "name": "Textiles, Apparel & Technical Fabrics", "metric": "Textiles & MMF", "metricLabel": "Apparel & Technicals", "needTag": "Scaling apparel, man-made fibres, and technical textiles.", "companies": [] },
+    { "id": "real-estate-reits", "num": "20", "name": "Real Estate, Warehousing & REITs", "metric": "Real Estate & REITs", "metricLabel": "Industrial & Commercial", "needTag": "Institutional warehousing, commercial spaces, and housing.", "companies": [] },
+    { "id": "oil-gas-transition", "num": "21", "name": "Oil, Gas & Energy Transition", "metric": "Energy Mix", "metricLabel": "Refining, Gas & Biofuels", "needTag": "Balancing energy security, gas infrastructure, and transition fuels.", "companies": [] },
+    { "id": "aviation-space", "num": "22", "name": "Aviation, Space & Deep Tech", "metric": "Aero & Space", "metricLabel": "Aviation & Satellites", "needTag": "Aviation capacity, commercial space ecosystems, and deep tech.", "companies": [] },
+    { "id": "water-waste-circular", "num": "23", "name": "Water, Waste & Circular Economy", "metric": "Circular Loop", "metricLabel": "Water & Recycling", "needTag": "Water management, effluent treatment, and material recycling.", "companies": [] },
+    { "id": "healthcare-education", "num": "24", "name": "Healthcare Delivery & Skill/EdTech", "metric": "Health & Skills", "metricLabel": "Care Access & Skilling", "needTag": "Expanding healthcare delivery and practical workforce skilling.", "companies": [] }
   ]
 }
 </script>
@@ -243,6 +309,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 let DB = null;
 let activeNeedIdx = 0;
 let activeIndexFilter = "ALL";
+let sortBy = "perfScore";
 let searchText = "";
 let dayShift = 0;
 
@@ -300,7 +367,7 @@ function renderTopInfographic() {
         <div class="bar-track">
           <div class="bar-fill ${isIndia ? "is-india" : ""} ${isNeg ? "neg" : ""}" style="width:${widthPct.toFixed(1)}%"></div>
         </div>
-        <div class="bar-val mono ${isIndia ? "is-india" : ""}">${val} ${m.unit === "% of Pop" || m.unit === "% of GDP" || m.unit.includes("YoY") ? "%" : ""}</div>
+        <div class="bar-val mono ${isIndia ? "is-india" : ""}">${val}</div>
       </div>
     `;
   }).join("");
@@ -318,8 +385,8 @@ function renderTopInfographic() {
 
       <div class="compare-box">
         <div class="compare-top">
-          <span class="metric-headline">India vs. World Comparison (${m.unit})</span>
-          <span class="vs-summary">Spread: <strong>${diffText}</strong></span>
+          <span class="metric-headline">India vs. World (${m.unit})</span>
+          <span class="vs-summary">Difference: <strong>${diffText}</strong></span>
         </div>
         <div class="bar-list">${barsHtml}</div>
       </div>
@@ -335,7 +402,7 @@ function renderTopInfographic() {
         </div>
         <div class="kpi-cell">
           <div class="kpi-v mono" style="color:var(--amber)">${diffText}</div>
-          <div class="kpi-l">Relative Standing</div>
+          <div class="kpi-l">Comparison</div>
         </div>
       </div>
     </section>
@@ -355,6 +422,20 @@ function renderNav(r) {
     { href: "#/invest", label: "Invest & Filings", on: r.view === "invest" }
   ];
   nav.innerHTML = items.map(i => `<a class="nav-link ${i.on ? "active" : ""}" href="${i.href}">${i.label}</a>`).join("");
+}
+
+function parseNum(v) {
+  if (typeof v === "number") return v;
+  const m = String(v || "").replace(/,/g, "").match(/-?\d+(\.\d+)?/);
+  return m ? parseFloat(m[0]) : 0;
+}
+
+function sortCompanies(list) {
+  return [...list].sort((a, b) => {
+    if (sortBy === "yoyPat") return parseNum(b.yoyPat) - parseNum(a.yoyPat);
+    if (sortBy === "yoyRev") return parseNum(b.yoyRev) - parseNum(a.yoyRev);
+    return (b.perfScore || 0) - (a.perfScore || 0);
+  });
 }
 
 function renderHome() {
@@ -386,7 +467,7 @@ function renderHome() {
 
       <section class="needs-panel">
         <div class="sec-head">
-          <span class="sec-title">What India Needs Right Now</span>
+          <span class="sec-title">What India Needs Right Now (${DB.india_needs.length} Priorities)</span>
         </div>
         <div class="needs-tabs" id="needsTabs">${tabsHtml}</div>
         <div class="spotlight">
@@ -399,7 +480,7 @@ function renderHome() {
           </div>
           <div class="sp-side">
             <p class="sp-cap"><strong>Capital &amp; Execution Need:</strong> ${need.capital_need}</p>
-            <a class="btn-cta" href="#/invest"><span>Explore Listed Companies</span><span>→</span></a>
+            <a class="btn-cta" href="#/invest"><span>View Ranked Companies</span><span>→</span></a>
           </div>
         </div>
       </section>
@@ -432,12 +513,17 @@ function renderHome() {
 
 function renderSector(id) {
   const s = DB.sectors.find(x => x.id === id) || DB.sectors[0];
-  const cos = s.companies || [];
+  const cos = sortCompanies(s.companies || []);
   const cards = cos.length
-    ? cos.map(c => `
+    ? cos.map((c, idx) => `
         <article class="co-card">
-          <div style="font-weight:700;font-size:1.05rem">${c.name} <span class="mono" style="color:var(--accent);font-size:.8rem">(${c.ticker || ""})</span></div>
+          <div style="font-weight:700;font-size:1.05rem"><span class="mono" style="color:var(--accent)">#${idx + 1}</span> ${c.name} <span class="ticker mono">${c.ticker || ""}</span></div>
           <div style="color:var(--muted);font-size:.84rem">${c.role || ""}</div>
+          <div class="perf-strip">
+            <div class="p-cell"><div class="p-val hi mono">${(c.perfScore || 0).toFixed(1)}</div><div class="p-lbl">Score</div></div>
+            <div class="p-cell"><div class="p-val pos mono">${c.yoyPat || "-"}</div><div class="p-lbl">PAT YoY</div></div>
+            <div class="p-cell"><div class="p-val pos mono">${c.yoyRev || "-"}</div><div class="p-lbl">Rev YoY</div></div>
+          </div>
           ${c.irUrl ? `<div><a class="f-link" href="${c.irUrl}" target="_blank" rel="noopener noreferrer">Investor Reports ↗</a></div>` : ""}
         </article>
       `).join("")
@@ -463,53 +549,89 @@ function renderSector(id) {
 }
 
 function renderInvest() {
-  const allCos = [];
+  const byTicker = new Map();
   DB.sectors.forEach(s => {
-    (s.companies || []).forEach(c => allCos.push({ ...c, sectorName: s.name }));
+    (s.companies || []).forEach(c => {
+      if (c && c.ticker && !byTicker.has(c.ticker)) {
+        byTicker.set(c.ticker, { ...c, sectorName: s.name, sectorId: s.id });
+      }
+    });
   });
 
   const q = searchText.trim().toLowerCase();
-  const filtered = allCos.filter(c => {
+  const filtered = Array.from(byTicker.values()).filter(c => {
     const idxOk = activeIndexFilter === "ALL" || (c.indices || []).includes(activeIndexFilter);
-    const qOk = !q || (c.name || "").toLowerCase().includes(q) || (c.ticker || "").toLowerCase().includes(q);
+    const qOk = !q || (c.name || "").toLowerCase().includes(q) || (c.ticker || "").toLowerCase().includes(q) || (c.sectorName || "").toLowerCase().includes(q);
     return idxOk && qOk;
   });
+
+  const ranked = sortCompanies(filtered);
 
   const pills = ["ALL", ...(DB.indices || [])].map(ix => `
     <button class="idx-btn ${activeIndexFilter === ix ? "active" : ""}" data-idx="${ix}" type="button">${ix === "ALL" ? "ALL INDICES" : ix}</button>
   `).join("");
 
-  const cards = filtered.length
-    ? filtered.map(c => `
-        <article class="co-card">
-          <div style="font-weight:700;font-size:1.05rem">${c.name} <span class="mono" style="color:var(--accent);font-size:.8rem">(${c.ticker || ""})</span></div>
-          <div style="color:var(--muted);font-size:.82rem">${c.sectorName} · ${c.role || ""}</div>
-          ${c.irUrl ? `<div><a class="f-link" href="${c.irUrl}" target="_blank" rel="noopener noreferrer">Investor Reports ↗</a></div>` : ""}
-        </article>
-      `).join("")
-    : `<div class="co-card"><div style="color:var(--muted)">No matching companies found. Add companies to sectors in data.json to populate this view.</div></div>`;
+  const rowsHtml = ranked.length
+    ? ranked.map((c, idx) => {
+        const tags = (c.indices || []).map(ix => `<span class="idx-tag mono">${ix}</span>`).join("");
+        return `
+          <article class="rank-row">
+            <div class="rank-badge">
+              <span class="rk-num mono">#${idx + 1}</span>
+              <span class="rk-lbl">Rank</span>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="co-name">${c.name}</span>
+                <span class="ticker mono">${c.ticker}</span>
+              </div>
+              <div class="co-role">${c.role || ""} · <a href="#/sector/${c.sectorId}" style="color:var(--accent)">${c.sectorName}</a></div>
+              <div class="idx-tags">${tags}</div>
+            </div>
+            <div class="perf-strip">
+              <div class="p-cell"><div class="p-val hi mono">${(c.perfScore || 0).toFixed(1)}</div><div class="p-lbl">Score</div></div>
+              <div class="p-cell"><div class="p-val pos mono">${c.yoyPat || "-"}</div><div class="p-lbl">PAT YoY</div></div>
+              <div class="p-cell"><div class="p-val pos mono">${c.yoyRev || "-"}</div><div class="p-lbl">Rev YoY</div></div>
+            </div>
+            <div>
+              ${c.irUrl ? `<a class="f-link" href="${c.irUrl}" target="_blank" rel="noopener noreferrer">Reports ↗</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("")
+    : `<div class="co-card"><div style="color:var(--muted)">No matching companies found for ${activeIndexFilter}.</div></div>`;
 
   app.innerHTML = `
     <div class="page-wrap">
       <a class="back-btn" href="#/">← Overview</a>
       <div class="page-hero">
         <div>
-          <div class="kicker">EQUITY FILINGS &amp; INDICES</div>
+          <div class="kicker">RANKED BY PERFORMANCE &amp; SEGREGATED BY INDEX</div>
           <h1 class="page-title">Invest &amp; Filings</h1>
-          <p class="page-desc">Filter companies by NSE index or search by company name and ticker.</p>
+          <p class="page-desc">Companies are ranked from #1 downward by performance and segregated when you select an index pill such as NIFTY BANK.</p>
         </div>
         <div class="kpi-box">
-          <div class="kpi-box-v mono">${filtered.length}</div>
-          <div class="kpi-box-l">Matching Companies</div>
+          <div class="kpi-box-v mono">${ranked.length}</div>
+          <div class="kpi-box-l">${activeIndexFilter === "ALL" ? "All Listed" : activeIndexFilter}</div>
         </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap" id="idxPills">${pills}</div>
-        <input class="search-bar" id="coSearch" type="search" placeholder="Search company or ticker..." value="${searchText.replace(/"/g, "&quot;")}" />
+      <div class="controls-box">
+        <div class="controls-top">
+          <span class="sec-title">Select Index to Segregate</span>
+          <div class="filter-right">
+            <select class="sort-select" id="sortSelect">
+              <option value="perfScore" ${sortBy === "perfScore" ? "selected" : ""}>Sort: Performance Score</option>
+              <option value="yoyPat" ${sortBy === "yoyPat" ? "selected" : ""}>Sort: PAT YoY</option>
+              <option value="yoyRev" ${sortBy === "yoyRev" ? "selected" : ""}>Sort: Revenue YoY</option>
+            </select>
+            <input class="search-bar" id="coSearch" type="search" placeholder="Search company or ticker..." value="${searchText.replace(/"/g, "&quot;")}" />
+          </div>
+        </div>
+        <div class="index-pills" id="idxPills">${pills}</div>
       </div>
 
-      <div class="co-grid">${cards}</div>
+      <div class="hier-list">${rowsHtml}</div>
     </div>
   `;
 
@@ -519,6 +641,14 @@ function renderInvest() {
       renderInvest();
     });
   });
+
+  const sel = document.getElementById("sortSelect");
+  if (sel) {
+    sel.addEventListener("change", e => {
+      sortBy = e.target.value;
+      renderInvest();
+    });
+  }
 
   const inp = document.getElementById("coSearch");
   if (inp) {
