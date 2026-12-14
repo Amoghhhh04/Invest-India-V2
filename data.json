@@ -46,7 +46,7 @@
         "Specialty electronic chemicals, ultra-high-purity gases, and wafer-handling consumables",
         "ASIC verification, DFT, and power-management IC design houses targeting global fabless clients"
       ],
-      "global_tech_detail": "To compete globally beyond front-end subsidies, India needs advanced packaging (FC-BGA, chiplets, SiP), automated metrology and reliability labs,EDA/verification depth, and localized cleanroom chemical/gas supply chains that meet international yield and contamination standards.",
+      "global_tech_detail": "To compete globally beyond front-end subsidies, India needs advanced packaging (FC-BGA, chiplets, SiP), automated metrology and reliability labs, EDA/verification depth, and localized cleanroom chemical/gas supply chains that meet international yield and contamination standards.",
       "companies": [
         { "name": "Tata Elxsi", "ticker": "TATAELXSI", "role": "Embedded & Silicon Design Services", "indices": ["NIFTY IT", "NIFTY INDIA MANUFACTURING"], "perfScore": 89.4, "yoyPat": "+9.2%", "yoyRev": "+11.4%", "irUrl": "https://www.tataelxsi.com/investors" },
         { "name": "CG Power & Industrial Solutions", "ticker": "CGPOWER", "role": "Power & OSAT Packaging Initiative", "indices": ["NIFTY INDIA MANUFACTURING"], "perfScore": 91.8, "yoyPat": "+21.0%", "yoyRev": "+18.6%", "irUrl": "https://www.cgglobal.com/investors" },
