@@ -9,8 +9,8 @@
   --bg:#06080c;
   --surface:#0c1018;
   --surface-2:#121824;
-  --line:rgba(255,255,255,.11);
-  --line-hi:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.12);
+  --line-hi:rgba(255,255,255,.4);
   --ink:#f8fafc;
   --muted:#94a3b8;
   --accent:#38bdf8;
@@ -27,24 +27,26 @@ html,body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
+body{padding-top:56px}
 a{color:inherit;text-decoration:none}
 button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
 
-/* Topbar */
+/* Fixed Top Header (Never Moves When Scrolling) */
 .topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(6,8,12,.84);
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:56px;
+  background:rgba(6,8,12,.94);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
 }
 .topbar-in{
-  max-width:1480px;margin:0 auto;padding:12px 28px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:1480px;height:100%;margin:0 auto;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
 .brand{
   display:inline-flex;align-items:center;gap:10px;
-  font-weight:800;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:800;font-size:.98rem;letter-spacing:.08em;text-transform:uppercase;
 }
 .brand-dot{
   width:9px;height:9px;background:var(--accent);
@@ -55,34 +57,31 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nav-link{
-  position:relative;padding:7px 13px;
+  padding:6px 13px;
   border:1px solid transparent;border-radius:999px;
-  font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--muted);transition:color .2s ease,border-color .2s ease,background .2s ease,transform .25s var(--ease-spring);
+  font-size:.73rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);transition:color .2s ease,border-color .2s ease,background .2s ease;
 }
-.nav-link:hover{color:var(--ink);border-color:var(--line);transform:translateY(-1px)}
+.nav-link:hover{color:var(--ink);border-color:var(--line)}
 .nav-link.active{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 
 /* Animations */
 @keyframes viewEnter{
-  from{opacity:0;transform:translateY(14px)}
+  from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
 }
 @keyframes cardRise{
-  from{opacity:0;transform:translateY(12px) scale(.99)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes dashFlow{
-  to{stroke-dashoffset:-96}
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
 }
 @keyframes pulseRing{
-  0%{r:4;opacity:.9}
-  100%{r:15;opacity:0}
+  0%{r:5;opacity:.9}
+  100%{r:16;opacity:0}
 }
-.view-enter{animation:viewEnter .42s var(--ease-spring) both}
+.view-enter{animation:viewEnter .35s var(--ease-spring) both}
 .anim-item{
   opacity:0;
-  animation:cardRise .48s var(--ease-spring) forwards;
+  animation:cardRise .42s var(--ease-spring) forwards;
   animation-delay:var(--d,0ms);
 }
 
@@ -90,84 +89,75 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .glow-surface{
   position:relative;overflow:hidden;
   background:var(--surface);border:1px solid var(--line);
-  transition:border-color .28s ease,background .28s ease,transform .35s var(--ease-spring),box-shadow .35s ease;
+  transition:border-color .25s ease,background .25s ease,transform .3s var(--ease-spring);
 }
 .glow-surface::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
   background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.13),transparent 65%);
   transition:opacity .25s ease;
 }
-.glow-surface:hover{
-  border-color:var(--line-hi);
-  background:var(--surface-2);
-  transform:translateY(-3px);
-  box-shadow:0 16px 36px -18px rgba(0,0,0,.85);
-}
+.glow-surface:hover{border-color:var(--line-hi);background:var(--surface-2);transform:translateY(-2px)}
 .glow-surface:hover::before{opacity:1}
 
-/* Full-Page Editorial Landing + Daily Growth Infographic Background */
-.landing-hero{
-  position:relative;overflow:hidden;
-  min-height:calc(100vh - 55px);
-  max-width:1480px;margin:0 auto;padding:34px 28px 36px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:24px;
-}
-.bg-infographic{
-  position:absolute;inset:12px 28px 16px;
-  z-index:0;pointer-events:none;
-  border:1px solid rgba(56,189,248,.14);
-  background:
-    radial-gradient(circle at 76% 32%,rgba(56,189,248,.08),transparent 48%),
-    radial-gradient(circle at 28% 72%,rgba(16,185,129,.06),transparent 52%),
-    linear-gradient(180deg,rgba(12,16,24,.45),rgba(6,8,12,.78));
-  overflow:hidden;
-}
-.bg-infographic::before{
-  content:"";position:absolute;inset:0;
-  background-image:
-    linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:48px 48px;
-}
-.bg-svg{position:relative;width:100%;height:100%;display:block;opacity:.72}
-.flow-line{stroke-dasharray:8 6;animation:dashFlow 6s linear infinite}
-.pulse-circle{animation:pulseRing 2.6s ease-out infinite}
-.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:24px;flex:1}
+/* Home Container */
+.home-wrap{max-width:1480px;margin:0 auto;padding:24px 28px 72px;display:flex;flex-direction:column;gap:24px}
 
-.info-ribbon{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:9px 14px;background:rgba(6,8,12,.78);border:1px solid rgba(56,189,248,.22);
-  font-size:.7rem;
+/* Full Top-Half Growth Infographic Hero */
+.top-infographic-card{
+  min-height:48vh;
+  background:
+    radial-gradient(circle at 78% 28%,rgba(56,189,248,.11),transparent 45%),
+    radial-gradient(circle at 22% 78%,rgba(16,185,129,.09),transparent 48%),
+    var(--surface);
+  border:1px solid rgba(56,189,248,.28);
+  padding:24px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
 }
-.legend-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.leg-item{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
-.leg-swatch{width:10px;height:3px;border-radius:2px}
+.info-top-bar{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.kicker{font-size:.69rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero-title{font-size:clamp(2rem,4vw,3.3rem);font-weight:800;line-height:1;letter-spacing:-.04em;text-transform:uppercase;margin-top:4px}
+.hero-sub{color:#cbd5e1;font-size:.88rem;line-height:1.45;margin-top:6px;max-width:62ch}
+
+.info-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.series-btn{
+  padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  transition:all .2s ease;
+}
+.series-btn.on-mfg{border-color:var(--emerald);color:var(--emerald);background:rgba(16,185,129,.1)}
+.series-btn.on-capex{border-color:var(--accent);color:var(--accent);background:rgba(56,189,248,.1)}
+.series-btn.on-gva{border-color:var(--amber);color:var(--amber);background:rgba(245,158,11,.1)}
 .refresh-pill{
-  padding:4px 10px;border:1px solid rgba(56,189,248,.4);border-radius:999px;
-  color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 12px;border:1px solid rgba(56,189,248,.45);border-radius:999px;background:var(--bg);
+  color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
   transition:all .2s ease;
 }
 .refresh-pill:hover{background:var(--accent);color:var(--bg)}
 
-.hero-top{
-  display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:end;
-  padding-bottom:22px;border-bottom:1px solid var(--line);
+.chart-stage{
+  width:100%;
+  height:310px;
+  background:rgba(6,8,12,.72);
+  border:1px solid var(--line);
+  padding:10px;
 }
-@media(max-width:960px){.hero-top{grid-template-columns:1fr}}
-.kicker{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.hero-title{font-size:clamp(2.4rem,5.2vw,4.4rem);font-weight:800;line-height:.96;letter-spacing:-.04em;text-transform:uppercase}
-.hero-sub{color:#cbd5e1;font-size:.94rem;line-height:1.55;max-width:52ch;margin-top:12px}
+.chart-svg{width:100%;height:100%;display:block}
+.pulse-circle{animation:pulseRing 2.6s ease-out infinite}
 
-.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.kpi-cell{background:rgba(12,16,24,.92);padding:16px 18px;transition:background .25s ease}
-.kpi-cell:hover{background:var(--surface-2)}
-.kpi-val{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
-.kpi-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.info-bottom-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+}
+@media(max-width:860px){.info-bottom-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat-tile{background:rgba(6,8,12,.85);border:1px solid var(--line);padding:12px 14px}
+.stat-v{font-size:1.25rem;font-weight:800}
+.stat-l{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:3px}
 
 /* Interactive India Needs Spotlight Strip */
 .needs-panel{
-  background:rgba(12,16,24,.92);border:1px solid var(--line);padding:20px 22px;
-  backdrop-filter:blur(8px);
+  background:var(--surface);border:1px solid var(--line);padding:20px 22px;
 }
 .needs-tabs{
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px;
@@ -176,8 +166,8 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 @media(max-width:620px){.needs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .need-tab{
-  text-align:left;padding:11px 12px;border:1px solid var(--line);background:rgba(6,8,12,.85);
-  transition:border-color .22s ease,background .22s ease,transform .28s var(--ease-spring);
+  text-align:left;padding:11px 12px;border:1px solid var(--line);background:var(--bg);
+  transition:border-color .22s ease,background .22s ease,transform .25s var(--ease-spring);
 }
 .need-tab:hover{border-color:var(--line-hi);transform:translateY(-2px)}
 .need-tab.active{
@@ -202,19 +192,18 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .sp-title{font-size:1.15rem;font-weight:700;margin-top:8px}
 .sp-sum{font-size:.86rem;color:#cbd5e1;line-height:1.5;margin-top:6px}
 
-.sp-side{background:rgba(6,8,12,.88);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.sp-side{background:var(--bg);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .sp-cap{font-size:.8rem;color:var(--muted);line-height:1.45}
 .sp-cap strong{color:var(--ink)}
 .btn-cta{
   display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
   padding:10px 14px;border:1px solid var(--ink);font-size:.74rem;font-weight:700;
   letter-spacing:.07em;text-transform:uppercase;
-  transition:background .2s ease,color .2s ease,transform .25s var(--ease-spring);
+  transition:background .2s ease,color .2s ease;
 }
-.btn-cta:hover{background:var(--ink);color:var(--bg);transform:translateX(2px)}
+.btn-cta:hover{background:var(--ink);color:var(--bg)}
 
 /* Compact 24-Sector Directory */
-.sec-section{max-width:1480px;margin:0 auto;padding:12px 28px 72px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sec-title{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 
@@ -230,15 +219,9 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
   padding:14px 18px;
   background:var(--surface);
   border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  transition:background .2s ease,padding-left .28s var(--ease-spring),border-color .2s ease;
+  transition:background .2s ease,padding-left .25s var(--ease-spring);
 }
-.sec-row:hover{background:var(--surface-2);padding-left:23px}
-.sec-row::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:var(--accent);transform:scaleY(0);transform-origin:center;
-  transition:transform .28s var(--ease-spring);
-}
-.sec-row:hover::before{transform:scaleY(1)}
+.sec-row:hover{background:var(--surface-2);padding-left:22px}
 .sr-left{display:flex;align-items:baseline;gap:14px;min-width:0}
 .sr-num{font-size:.72rem;color:var(--muted);flex-shrink:0}
 .sr-name{font-size:.95rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -246,8 +229,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .sr-right{display:flex;align-items:center;gap:14px;flex-shrink:0;text-align:right}
 .sr-metric{font-size:.86rem;font-weight:800;color:var(--emerald)}
 .sr-mlabel{font-size:.65rem;color:var(--muted)}
-.sr-arr{color:var(--muted);transition:transform .25s var(--ease-spring),color .2s ease}
-.sec-row:hover .sr-arr{transform:translateX(4px);color:var(--accent)}
+.sr-arr{color:var(--muted)}
 
 /* Sub-Pages */
 .page-wrap{max-width:1360px;margin:0 auto;padding:28px 28px 76px}
@@ -255,9 +237,9 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
   display:inline-flex;align-items:center;gap:6px;padding:7px 13px;
   border:1px solid var(--line);background:var(--surface);
   font-size:.73rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  margin-bottom:18px;transition:border-color .2s ease,background .2s ease,transform .25s var(--ease-spring);
+  margin-bottom:18px;transition:border-color .2s ease,background .2s ease;
 }
-.back-btn:hover{border-color:var(--line-hi);background:var(--surface-2);transform:translateX(-2px)}
+.back-btn:hover{border-color:var(--line-hi);background:var(--surface-2)}
 
 .page-hero{
   background:var(--surface);border:1px solid var(--line);padding:26px;margin-bottom:22px;
@@ -291,7 +273,6 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .search-bar{
   width:280px;max-width:100%;padding:8px 13px;
   background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:.82rem;outline:none;
-  transition:border-color .2s ease;
 }
 .search-bar:focus{border-color:var(--accent)}
 .sort-select{
@@ -303,13 +284,10 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .idx-btn{
   padding:6px 12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;
   font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
-  transition:all .22s var(--ease-spring);
+  transition:all .2s var(--ease-spring);
 }
-.idx-btn:hover{color:var(--ink);border-color:var(--line-hi);transform:translateY(-1px)}
-.idx-btn.active{
-  color:var(--bg);background:var(--accent);border-color:var(--accent);
-  box-shadow:0 0 18px rgba(56,189,248,.35);
-}
+.idx-btn:hover{color:var(--ink);border-color:var(--line-hi)}
+.idx-btn.active{color:var(--bg);background:var(--accent);border-color:var(--accent)}
 
 /* Hierarchical Ranked Company List & Financial Report Links */
 .hier-list{display:flex;flex-direction:column;gap:12px}
@@ -337,9 +315,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .co-role{font-size:.81rem;color:var(--muted);margin-top:4px}
 .ticker{padding:3px 8px;border:1px solid var(--line);background:var(--bg);font-size:.7rem;font-weight:700;color:var(--accent);white-space:nowrap}
 
-.perf-strip{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
-}
+.perf-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:600px){.perf-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .p-cell{background:var(--bg);border:1px solid var(--line);padding:8px 10px}
 .p-val{font-size:.86rem;font-weight:800;color:var(--ink)}
@@ -359,13 +335,13 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
   letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
   transition:all .2s var(--ease-spring);
 }
-.f-link:hover{background:var(--ink);color:var(--bg);transform:translateY(-1px)}
+.f-link:hover{background:var(--ink);color:var(--bg)}
 .f-link.alt{border-color:var(--line-hi);color:var(--muted)}
 .f-link.alt:hover{background:var(--surface-2);color:var(--ink);border-color:var(--ink)}
 </style>
 </head>
 <body>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-in">
     <a class="brand" href="#/"><span class="brand-dot"></span><span>INVEST INDIA</span></a>
     <nav class="nav" id="nav"></nav>
@@ -373,8 +349,97 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 </header>
 <main id="app"></main>
 
+<script id="fallback-db" type="application/json">
+{
+  "site_title": "INVEST INDIA",
+  "updated_at": "DEC 2026",
+  "india_needs": [
+    {
+      "id": "manufacturing-gva",
+      "metric": "25% OF GDP",
+      "current": "~17% Today → $7.5T Target by 2047",
+      "title": "Industrial & Manufacturing Scale",
+      "urgency": "CRITICAL PRIORITY",
+      "summary": "India must scale manufacturing value-added from ~$0.5T to $7.5T by 2047 while lifting medium/high-tech share past 46.3% and resolving MSME productivity and working-capital constraints.",
+      "capital_need": "₹2.40 Lakh Cr+ PLI pipeline active; 13% annual firm-level productivity growth needed across 70% of industrial enterprises.",
+      "linked_sectors": ["semicon", "capital-goods", "electronics", "auto", "steel-metals", "robotics"],
+      "key_policies": ["National Manufacturing Mission", "PLI Across 14 Key Sectors", "₹10,000 Cr SME Growth Fund (FY27)"],
+      "benchmarks": [
+        {"label": "2047 GDP Share Target", "value": "25.0%"},
+        {"label": "Q2 FY27 Mfg Expansion", "value": "+9.3% YoY"},
+        {"label": "2047 Mfg Output Target", "value": "$7.5 Trillion"}
+      ]
+    }
+  ],
+  "indices": ["NIFTY 50", "NIFTY BANK", "NIFTY IT", "NIFTY INDIA DEFENCE"],
+  "sectors": [
+    {
+      "id": "banking-finance",
+      "num": "10",
+      "name": "Banking, NBFCs & Capital Markets",
+      "metric": "₹231.82L Cr",
+      "metricLabel": "Bank Credit (+19.54% YoY)",
+      "needTag": "Mobilising low-cost deposits & project finance for industrial capex while keeping GNPAs low.",
+      "companies": [
+        {
+          "name": "ICICI Bank",
+          "ticker": "ICICIBANK",
+          "role": "D-SIB Corporate & Retail Credit",
+          "indices": ["NIFTY 50", "NIFTY BANK"],
+          "irUrl": "https://www.icici.bank.in/about-us/qfr",
+          "perfScore": 94.6,
+          "yoyRev": "+17.4%",
+          "yoyPat": "+19.1%",
+          "roe": "18.4% ROE",
+          "mcap": "₹9.18L Cr",
+          "qtr": "Q2 FY27"
+        },
+        {
+          "name": "State Bank of India (SBI)",
+          "ticker": "SBIN",
+          "role": "D-SIB Infra & MSME Financing",
+          "indices": ["NIFTY 50", "NIFTY BANK"],
+          "irUrl": "https://sbi.bank.in/web/investor-relations/annual-report",
+          "perfScore": 92.8,
+          "yoyRev": "+15.9%",
+          "yoyPat": "+21.4%",
+          "roe": "17.9% ROE",
+          "mcap": "₹7.65L Cr",
+          "qtr": "Q2 FY27"
+        },
+        {
+          "name": "HDFC Bank",
+          "ticker": "HDFCBANK",
+          "role": "D-SIB Private Banking Leader",
+          "indices": ["NIFTY 50", "NIFTY BANK"],
+          "irUrl": "https://www.hdfc.bank.in/about-us/investor-relations",
+          "perfScore": 91.4,
+          "yoyRev": "+14.8%",
+          "yoyPat": "+16.2%",
+          "roe": "16.8% ROE",
+          "mcap": "₹13.42L Cr",
+          "qtr": "Q2 FY27"
+        }
+      ]
+    }
+  ],
+  "daily_growth_infographic": {
+    "base_points": [
+      {"day": "D-6", "gva": 6.8, "mfg": 7.6, "capex": 10.4, "label": "Baseline"},
+      {"day": "D-5", "gva": 7.0, "mfg": 8.0, "capex": 10.8, "label": "PLI Ramp"},
+      {"day": "D-4", "gva": 7.1, "mfg": 8.3, "capex": 11.1, "label": "Grid & Rail"},
+      {"day": "D-3", "gva": 7.2, "mfg": 8.7, "capex": 11.4, "label": "OSAT & EMS"},
+      {"day": "D-2", "gva": 7.3, "mfg": 8.9, "capex": 11.6, "label": "Ports & FDI"},
+      {"day": "D-1", "gva": 7.4, "mfg": 9.1, "capex": 11.8, "label": "Credit Pulse"},
+      {"day": "TODAY", "gva": 7.5, "mfg": 9.3, "capex": 11.9, "label": "Live Cycle"}
+    ]
+  }
+}
+</script>
+
 <script>
 let DB=null, activeNeedIdx=0, activeIndexFilter="ALL", sortBy="perfScore", searchText="", manualCycleOffset=0;
+const showSeries={mfg:true,capex:true,gva:true};
 const app=document.getElementById("app");
 const nav=document.getElementById("nav");
 
@@ -420,10 +485,12 @@ function buildDailySeries(){
   });
 }
 
-function renderBackgroundInfographic(){
+function renderTopInfographicHero(){
   const pts=buildDailySeries();
-  if(!pts.length)return "";
-  const W=1200, H=520, padL=64, padR=48, padT=54, padB=68;
+  const latest=pts[pts.length-1]||{gva:7.5,mfg:9.3,capex:11.9};
+  const dateKey=getIstDateKey();
+
+  const W=1160, H=285, padL=56, padR=36, padT=26, padB=42;
   const plotW=W-padL-padR, plotH=H-padT-padB;
   const minV=5.5, maxV=13.5;
   const toX=i=>padL + (pts.length===1?plotW/2:(i/(pts.length-1))*plotW);
@@ -437,44 +504,74 @@ function renderBackgroundInfographic(){
 
   const gridYTicks=[6,8,10,12].map(v=>{
     const y=toY(v).toFixed(1);
-    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 5"/>
-            <text x="${padL-10}" y="${Number(y)+4}" fill="rgba(148,163,184,.65)" font-size="11" text-anchor="end" font-family="monospace">${v}%</text>`;
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(255,255,255,.11)" stroke-dasharray="3 5"/>
+            <text x="${padL-10}" y="${Number(y)+4}" fill="#94a3b8" font-size="11" text-anchor="end" font-family="monospace">${v}%</text>`;
   }).join("");
 
-  const xLabels=pts.map((p,i)=>`<text x="${toX(i).toFixed(1)}" y="${H-26}" fill="rgba(148,163,184,.72)" font-size="11" text-anchor="middle" font-family="monospace">${p.day}</text>`).join("");
+  const xLabels=pts.map((p,i)=>`<text x="${toX(i).toFixed(1)}" y="${H-12}" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="monospace">${p.day} · ${p.label}</text>`).join("");
 
-  const nodes=pts.map((p,i)=>{
-    const cx=toX(i).toFixed(1), cy=toY(p.mfg).toFixed(1);
-    const isLast=i===pts.length-1;
-    return `<g>
-      ${isLast?`<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#10b981" class="pulse-circle"/>`:""}
-      <circle cx="${cx}" cy="${cy}" r="${isLast?5:3.5}" fill="${isLast?"#10b981":"#38bdf8"}" stroke="#06080c" stroke-width="1.5"/>
-      <text x="${cx}" y="${Number(cy)-11}" fill="rgba(248,250,252,.78)" font-size="10.5" text-anchor="middle" font-family="monospace">${p.mfg}%</text>
-    </g>`;
-  }).join("");
+  const renderSeriesLayer=(key,color,gradId,enabled)=>{
+    if(!enabled)return "";
+    const isLastLast=(i)=>i===pts.length-1;
+    const dots=pts.map((p,i)=>{
+      const cx=toX(i).toFixed(1), cy=toY(p[key]).toFixed(1);
+      return `<g>
+        ${isLastLast(i)?`<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="${color}" class="pulse-circle"/>`:""}
+        <circle cx="${cx}" cy="${cy}" r="${isLastLast(i)?5:3.8}" fill="${color}" stroke="#06080c" stroke-width="1.5"/>
+        <text x="${cx}" y="${Number(cy)-9}" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle" font-family="monospace">${p[key]}%</text>
+      </g>`;
+    }).join("");
+    return `<path d="${areaPath(key)}" fill="url(#${gradId})"/>
+            <path d="${linePath(key)}" fill="none" stroke="${color}" stroke-width="2.6"/>
+            ${dots}`;
+  };
 
-  return `<div class="bg-infographic" aria-hidden="true">
-    <svg class="bg-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="mfgGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#10b981" stop-opacity=".28"/>
-          <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="capexGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity=".22"/>
-          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      ${gridYTicks}
-      <path d="${areaPath("mfg")}" fill="url(#mfgGrad)"/>
-      <path d="${areaPath("capex")}" fill="url(#capexGrad)"/>
-      <path d="${linePath("gva")}" fill="none" stroke="#f59e0b" stroke-width="2" class="flow-line"/>
-      <path d="${linePath("capex")}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-      <path d="${linePath("mfg")}" fill="none" stroke="#10b981" stroke-width="2.8"/>
-      ${xLabels}
-      ${nodes}
-    </svg>
-  </div>`;
+  return `<section class="top-infographic-card">
+    <div class="info-top-bar">
+      <div>
+        <div class="kicker">DAILY GROWTH INFOGRAPHIC · ${dateKey} (IST) · ${DB.updated_at}</div>
+        <h1 class="hero-title">Invest India</h1>
+        <p class="hero-sub">Top-half macro growth trajectory across Manufacturing Pulse, GFCF Capex, and GVA Pace—paired with 24 core sectors and ranked equity filings.</p>
+      </div>
+      <div class="info-controls">
+        <button class="series-btn ${showSeries.mfg?"on-mfg":""}" data-ser="mfg" type="button">● Mfg Pulse ${latest.mfg}%</button>
+        <button class="series-btn ${showSeries.capex?"on-capex":""}" data-ser="capex" type="button">● GFCF Capex ${latest.capex}%</button>
+        <button class="series-btn ${showSeries.gva?"on-gva":""}" data-ser="gva" type="button">● GVA Pace ${latest.gva}%</button>
+        <button class="refresh-pill" id="cycleBtn" type="button">Cycle 24h Pulse ↻</button>
+      </div>
+    </div>
+
+    <div class="chart-stage">
+      <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="mfgG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10b981" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="capG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="gvaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        ${gridYTicks}
+        ${renderSeriesLayer("gva","#f59e0b","gvaG",showSeries.gva)}
+        ${renderSeriesLayer("capex","#38bdf8","capG",showSeries.capex)}
+        ${renderSeriesLayer("mfg","#10b981","mfgG",showSeries.mfg)}
+        ${xLabels}
+      </svg>
+    </div>
+
+    <div class="info-bottom-strip">
+      <div class="stat-tile"><div class="stat-v mono" style="color:var(--emerald)">+${latest.mfg}%</div><div class="stat-l">Manufacturing Output Pulse</div></div>
+      <div class="stat-tile"><div class="stat-v mono" style="color:var(--accent)">+${latest.capex}%</div><div class="stat-l">GFCF Capex Growth</div></div>
+      <div class="stat-tile"><div class="stat-v mono" style="color:var(--amber)">+${latest.gva}%</div><div class="stat-l">GVA Growth Pace</div></div>
+      <div class="stat-tile"><div class="stat-v mono">$94.5B / 24</div><div class="stat-l">FY26 FDI · Core Sectors</div></div>
+    </div>
+  </section>`;
 }
 
 function getRoute(){
@@ -576,16 +673,13 @@ function renderCompanyCard(c,rank){
 
 function renderHome(){
   const need=DB.india_needs[activeNeedIdx]||DB.india_needs[0];
-  const pts=buildDailySeries();
-  const latest=pts[pts.length-1]||{gva:7.5,mfg:9.3,capex:11.9};
-  const dateKey=getIstDateKey();
 
   const tabsHtml=DB.india_needs.map((n,idx)=>`<button class="need-tab ${idx===activeNeedIdx?"active":""}" data-need="${idx}" type="button">
     <div class="nt-metric mono">${n.metric}</div>
     <div class="nt-name">${n.title}</div>
   </button>`).join("");
 
-  const sectorsHtml=DB.sectors.map((s,i)=>`<a class="sec-row anim-item" style="--d:${Math.min(i*22,420)}ms" href="#/sector/${s.id}">
+  const sectorsHtml=DB.sectors.map((s,i)=>`<a class="sec-row anim-item" style="--d:${Math.min(i*20,400)}ms" href="#/sector/${s.id}">
     <div class="sr-left" style="flex-direction:column;gap:2px">
       <div style="display:flex;align-items:baseline;gap:12px">
         <span class="sr-num mono">${s.num}</span>
@@ -603,57 +697,31 @@ function renderHome(){
   </a>`).join("");
 
   app.innerHTML=`
-    <div class="view-enter">
-      <section class="landing-hero">
-        ${renderBackgroundInfographic()}
-        <div class="hero-content">
-          <div class="info-ribbon mono">
-            <div class="legend-group">
-              <span style="color:var(--accent);font-weight:700">DAILY GROWTH INFOGRAPHIC · ${dateKey} (IST)</span>
-              <span class="leg-item"><i class="leg-swatch" style="background:var(--emerald)"></i>Mfg Pulse ${latest.mfg}%</span>
-              <span class="leg-item"><i class="leg-swatch" style="background:var(--accent)"></i>GFCF Capex ${latest.capex}%</span>
-              <span class="leg-item"><i class="leg-swatch" style="background:var(--amber)"></i>GVA Pace ${latest.gva}%</span>
-            </div>
-            <button class="refresh-pill" id="cycleBtn" type="button">Cycle 24h Pulse ↻</button>
-          </div>
+    <div class="home-wrap view-enter">
+      ${renderTopInfographicHero()}
 
-          <div class="hero-top">
-            <div>
-              <div class="kicker">INVEST INDIA · MACRO PRIORITIES, 24 SECTORS &amp; EQUITY FILINGS · ${DB.updated_at}</div>
-              <h1 class="hero-title">Invest India</h1>
-              <p class="hero-sub">Focused capital view of what India needs right now, 24 core growth sectors, and direct quarterly/annual report access for listed companies.</p>
-            </div>
-            <div class="kpi-strip">
-              <div class="kpi-cell"><div class="kpi-val mono">24</div><div class="kpi-lbl">Core Sectors</div></div>
-              <div class="kpi-cell"><div class="kpi-val mono">$94.5B</div><div class="kpi-lbl">FY26 FDI Inflow</div></div>
-              <div class="kpi-cell"><div class="kpi-val mono">₹17.1L Cr</div><div class="kpi-lbl">Effective Capex</div></div>
-            </div>
+      <section class="needs-panel">
+        <div class="sec-head">
+          <span class="sec-title">What India Needs at This Current Time — Select a Priority Metric</span>
+          <a class="nav-link" href="#/metrics">All 6 Metric Pages →</a>
+        </div>
+        <div class="needs-tabs" id="needsTabs">${tabsHtml}</div>
+        <div class="spotlight">
+          <div>
+            <span class="sp-badge">${need.urgency}</span>
+            <div class="sp-big mono">${need.metric}</div>
+            <div class="sp-cur">${need.current}</div>
+            <h2 class="sp-title">${need.title}</h2>
+            <p class="sp-sum">${need.summary}</p>
           </div>
-
-          <div class="needs-panel">
-            <div class="sec-head">
-              <span class="sec-title">What India Needs at This Current Time — Select a Priority Metric</span>
-              <a class="nav-link" href="#/metrics">All 6 Metric Pages →</a>
-            </div>
-            <div class="needs-tabs" id="needsTabs">${tabsHtml}</div>
-            <div class="spotlight">
-              <div>
-                <span class="sp-badge">${need.urgency}</span>
-                <div class="sp-big mono">${need.metric}</div>
-                <div class="sp-cur">${need.current}</div>
-                <h2 class="sp-title">${need.title}</h2>
-                <p class="sp-sum">${need.summary}</p>
-              </div>
-              <div class="sp-side">
-                <p class="sp-cap"><strong>Capital &amp; Execution Need:</strong> ${need.capital_need}</p>
-                <a class="btn-cta" href="#/metric/${need.id}"><span>Open Dedicated Metric Page</span><span>→</span></a>
-              </div>
-            </div>
+          <div class="sp-side">
+            <p class="sp-cap"><strong>Capital &amp; Execution Need:</strong> ${need.capital_need}</p>
+            <a class="btn-cta" href="#/metric/${need.id}"><span>Open Dedicated Metric Page</span><span>→</span></a>
           </div>
         </div>
       </section>
 
-      <section class="sec-section">
+      <section>
         <div class="sec-head">
           <span class="sec-title">24 Indian Sectors</span>
           <a class="nav-link" href="#/invest">Filter Companies by Stock Index →</a>
@@ -667,6 +735,16 @@ function renderHome(){
     btn.addEventListener("click",()=>{
       activeNeedIdx=Number(btn.dataset.need)||0;
       renderHome();
+    });
+  });
+
+  document.querySelectorAll(".series-btn[data-ser]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const k=btn.dataset.ser;
+      if(k in showSeries){
+        showSeries[k]=!showSeries[k];
+        renderHome();
+      }
     });
   });
 
@@ -773,7 +851,6 @@ function renderSector(id){
 }
 
 function renderInvest(){
-  // Deduplicate by ticker across sectors so each listed company appears once in the hierarchical ranking
   const byTicker=new Map();
   DB.sectors.forEach(s=>{
     s.companies.forEach(c=>{
@@ -872,8 +949,18 @@ function render(){
   else renderHome();
 }
 
+function loadFallback(){
+  try{
+    DB=JSON.parse(document.getElementById("fallback-db").textContent);
+    render();
+  }catch(_){}
+}
+
 window.addEventListener("hashchange",()=>{window.scrollTo(0,0);render();});
-fetch("data.json").then(r=>r.json()).then(d=>{DB=d;render();});
+fetch("data.json?v="+Date.now(),{cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+  .then(d=>{DB=d;render();})
+  .catch(()=>loadFallback());
 </script>
 </body>
 </html>
