@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>INVEST INDIA · IMF Top Economies, Sectors, Need India &amp; Index Rankings</title>
+<title>INVEST INDIA · IMF Top Economies, Sectors, India's Growth Path &amp; Index Rankings</title>
 <style>
 :root{
   --bg:#0a0d14;
@@ -58,42 +58,129 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 /* Container */
 .wrap{max-width:1440px;margin:0 auto;padding:24px 24px 76px;display:flex;flex-direction:column;gap:24px}
 
-/* Landing IMF Top Economies Infographic */
-.imf-card{
-  background:var(--surface);
-  border:1px solid rgba(45,212,191,.28);
-  padding:24px;
-  display:flex;flex-direction:column;gap:18px;
+/* Design-Driven Editorial IMF Infographic */
+.imf-hero{
+  position:relative;
+  background:radial-gradient(120% 100% at 100% 0%, rgba(16,185,129,.12) 0%, rgba(16,21,32,1) 48%, #0a0d14 100%);
+  border:1px solid var(--line-hi);
+  padding:32px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  overflow:hidden;
 }
-.head-row{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding-bottom:14px;border-bottom:1px solid var(--line);
+.imf-top{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:28px;
+  align-items:stretch;
 }
-.kicker{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
-.h1-hero{font-size:clamp(1.65rem,3vw,2.45rem);font-weight:800;letter-spacing:-.03em;margin-top:4px}
-.sub{font-size:.86rem;color:#cbd5e1;margin-top:6px}
-.india-pill{
-  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.45);
-  padding:10px 14px;min-width:220px;
-}
-.india-pill-v{font-size:1.15rem;font-weight:800;color:var(--emerald)}
-.india-pill-l{font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:2px}
+@media(max-width:960px){.imf-top{grid-template-columns:1fr}}
 
-.econ-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(max-width:820px){.econ-grid{grid-template-columns:1fr}}
-.econ-row{
-  display:grid;grid-template-columns:34px 136px 1fr 122px;gap:10px;align-items:center;
-  padding:10px 12px;background:var(--bg);border:1px solid var(--line);
+.imf-lead{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:20px;
 }
-@media(max-width:540px){.econ-row{grid-template-columns:28px 104px 1fr 94px;gap:8px}}
-.econ-row.is-india{border-color:var(--emerald);background:rgba(16,185,129,.08)}
-.econ-rk{font-size:.75rem;font-weight:800;color:var(--muted)}
-.econ-name{font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.econ-row.is-india .econ-name{color:var(--emerald)}
-.econ-track{height:12px;background:rgba(255,255,255,.06);overflow:hidden}
-.econ-fill{height:100%;background:rgba(148,163,184,.5)}
-.econ-row.is-india .econ-fill{background:linear-gradient(90deg,var(--sky),var(--emerald))}
-.econ-val{font-size:.8rem;font-weight:800;text-align:right}
+.imf-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+}
+.imf-eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+.imf-display{
+  font-size:clamp(2.1rem,4vw,3.35rem);
+  font-weight:800;
+  line-height:1.02;
+  letter-spacing:-.035em;
+  margin-top:10px;
+}
+.imf-display em{font-style:normal;color:var(--emerald)}
+.imf-deck{font-size:.92rem;line-height:1.55;color:#cbd5e1;max-width:54ch;margin-top:12px}
+
+.mode-switch{
+  display:inline-flex;align-self:flex-start;
+  background:var(--bg);border:1px solid var(--line);padding:3px;border-radius:999px;
+}
+.mode-btn{
+  padding:7px 14px;border-radius:999px;font-size:.7rem;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  transition:all .2s var(--ease);
+}
+.mode-btn.active{background:var(--ink);color:var(--bg)}
+
+.india-plate{
+  background:rgba(10,13,20,.88);
+  border:1px solid rgba(16,185,129,.42);
+  padding:22px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:center;
+}
+@media(max-width:520px){.india-plate{grid-template-columns:1fr}}
+.plate-tag{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald)}
+.plate-big{font-size:clamp(2.35rem,3.5vw,3.15rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin:8px 0 4px}
+.plate-sub{font-size:.8rem;color:var(--muted)}
+.plate-stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+}
+.ps-v{font-size:1.05rem;font-weight:800;color:var(--ink)}
+.ps-l{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+
+.gauge-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.gauge-cap{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+.pillars-wrap{
+  border-top:1px solid var(--line);
+  padding-top:22px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.pillars-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pillars-lbl{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pillars-grid{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:8px;
+  align-items:end;
+}
+@media(max-width:1060px){.pillars-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pillar{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:10px 8px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+  transition:transform .2s var(--ease),border-color .2s var(--ease);
+}
+.pillar:hover{transform:translateY(-3px);border-color:var(--line-hi)}
+.pillar.is-india{
+  border-color:var(--emerald);
+  background:linear-gradient(180deg, rgba(16,185,129,.18) 0%, rgba(10,13,20,.95) 100%);
+}
+.pl-top{display:flex;justify-content:space-between;align-items:center;font-size:.66rem;color:var(--muted)}
+.pillar.is-india .pl-top{color:var(--emerald);font-weight:800}
+.pl-bar-stage{height:96px;display:flex;align-items:flex-end;background:rgba(255,255,255,.03);padding:3px}
+.pl-bar{
+  width:100%;
+  background:linear-gradient(180deg, rgba(148,163,184,.72), rgba(148,163,184,.25));
+  transition:height .4s var(--ease);
+}
+.pillar.is-india .pl-bar{
+  background:linear-gradient(180deg, var(--emerald), var(--sky));
+}
+.pl-val{font-size:.82rem;font-weight:800;color:var(--ink)}
+.pillar.is-india .pl-val{color:var(--emerald)}
+.pl-name{font-size:.72rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1}
+.pl-growth{font-size:.65rem;color:var(--muted)}
+.pillar.is-india .pl-growth{color:var(--accent);font-weight:700}
 
 /* Main Page 24 Sectors + Top 3 / Top 3 Dropdown */
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -150,12 +237,13 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 }
 .global-copy{font-size:.88rem;line-height:1.58;color:#e2e8f0}
 
-/* Need India Page & Ranked Company Rows */
+/* India's Growth Path & Ranked Company Rows */
 .page-hero{
   background:var(--surface);border:1px solid var(--line);padding:22px;
   display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;
 }
 .page-title{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:800;text-transform:uppercase;margin-top:4px}
+.sub{font-size:.86rem;color:#cbd5e1;margin-top:6px}
 .kpi-box{background:var(--bg);border:1px solid var(--line);padding:12px 16px;min-width:190px}
 .kpi-v{font-size:1.3rem;font-weight:800;color:var(--accent)}
 .kpi-l{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:2px}
@@ -203,6 +291,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 <script>
 let DB = null;
+let imfMetricMode = "gdp";
 let openMainSectorId = null;
 let selectedGlobalSectorId = null;
 let activeIndexFilter = "NIFTY 50";
@@ -215,7 +304,7 @@ const nav = document.getElementById("nav");
 function getRoute() {
   const p = (location.hash || "#/").replace(/^#/, "").split("/").filter(Boolean);
   if (p[0] === "sectors") return { view: "sectors" };
-  if (p[0] === "need-india") return { view: "need-india" };
+  if (p[0] === "indias-growth-path" || p[0] === "need-india") return { view: "growth-path" };
   if (p[0] === "invest") return { view: "invest" };
   return { view: "home" };
 }
@@ -224,7 +313,7 @@ function renderNav(r) {
   const items = [
     { href: "#/", label: "Overview", on: r.view === "home" },
     { href: "#/sectors", label: "Sectors", on: r.view === "sectors" },
-    { href: "#/need-india", label: "Need India", on: r.view === "need-india" },
+    { href: "#/indias-growth-path", label: "India's Growth Path", on: r.view === "growth-path" },
     { href: "#/invest", label: "Invest & Filings", on: r.view === "invest" }
   ];
   nav.innerHTML = items.map(i => `<a class="nav-link ${i.on ? "active" : ""}" href="${i.href}">${i.label}</a>`).join("");
@@ -251,15 +340,13 @@ function getAllCompaniesWithSector() {
       out.push({
         ...c,
         sectorId: s.id,
-        sectorName: s.name,
-        isDirectConstituent: true
+        sectorName: s.name
       });
     });
   });
   return out;
 }
 
-// Guarantees at least 30 companies per index using constituents + sector/adjacent peers
 function getCompaniesForIndex(indexName) {
   const all = getAllCompaniesWithSector();
   const matched = [];
@@ -281,7 +368,6 @@ function getCompaniesForIndex(indexName) {
     });
   }
 
-  // Append sector / adjacent peers deterministically so every index has >= 30 entries
   let idxCounter = 1;
   while (matched.length < 30 && all.length > 0) {
     const base = all[(idxCounter * 7 + indexName.length) % all.length];
@@ -305,36 +391,108 @@ function getCompaniesForIndex(indexName) {
 
 function renderImfHero() {
   const list = DB.imf_top_economies || [];
-  const maxGdp = Math.max(1, ...list.map(e => Number(e.gdp_trillion) || 0));
   const india = list.find(e => e.is_india) || { rank: 6, country: "India", gdp_trillion: 4.06, growth_pct: 7.01 };
+  const isGrowthMode = imfMetricMode === "growth";
 
-  const rowsHtml = list.map(e => {
-    const gdp = Number(e.gdp_trillion) || 0;
-    const widthPct = Math.min(100, Math.max(6, (gdp / maxGdp) * 100));
+  const sorted = isGrowthMode
+    ? [...list].sort((a, b) => (Number(b.growth_pct) || 0) - (Number(a.growth_pct) || 0))
+    : list;
+
+  const maxVal = Math.max(
+    1,
+    ...sorted.map(e => Number(isGrowthMode ? e.growth_pct : e.gdp_trillion) || 0)
+  );
+
+  const avgGrowth = list.length
+    ? (list.reduce((acc, e) => acc + (Number(e.growth_pct) || 0), 0) / list.length).toFixed(2)
+    : "2.13";
+
+  const radius = 38;
+  const circ = 2 * Math.PI * radius;
+  const pctFill = Math.min(1, Math.max(0, (Number(india.growth_pct) || 7.01) / 10));
+  const dashOffset = (circ * (1 - pctFill)).toFixed(1);
+
+  const pillarsHtml = sorted.map((e, idx) => {
+    const val = Number(isGrowthMode ? e.growth_pct : e.gdp_trillion) || 0;
+    const hPct = Math.min(100, Math.max(10, (val / maxVal) * 100));
+    const displayRank = isGrowthMode ? idx + 1 : e.rank;
+    const mainMetric = isGrowthMode ? `${val.toFixed(2)}%` : `$${val.toFixed(2)}T`;
+    const subMetric = isGrowthMode ? `$${Number(e.gdp_trillion).toFixed(2)}T GDP` : `${Number(e.growth_pct).toFixed(2)}% YoY`;
+
     return `
-      <div class="econ-row ${e.is_india ? "is-india" : ""}">
-        <div class="econ-rk mono">#${e.rank}</div>
-        <div class="econ-name">${e.country}</div>
-        <div class="econ-track"><div class="econ-fill" style="width:${widthPct.toFixed(1)}%"></div></div>
-        <div class="econ-val mono">$${gdp.toFixed(2)}T · ${e.growth_pct}%</div>
+      <div class="pillar ${e.is_india ? "is-india" : ""}">
+        <div class="pl-top mono">
+          <span>#${displayRank}</span>
+          <span>${e.is_india ? "INDIA" : ""}</span>
+        </div>
+        <div class="pl-bar-stage">
+          <div class="pl-bar" style="height:${hPct.toFixed(1)}%"></div>
+        </div>
+        <div>
+          <div class="pl-val mono">${mainMetric}</div>
+          <div class="pl-name" title="${e.country}">${e.country}</div>
+          <div class="pl-growth mono">${subMetric}</div>
+        </div>
       </div>
     `;
   }).join("");
 
   return `
-    <section class="imf-card">
-      <div class="head-row">
-        <div>
-          <div class="kicker">IMF WORLD ECONOMIC OUTLOOK · TOP ECONOMIES (NOMINAL GDP)</div>
-          <h1 class="h1-hero">Global Economy Comparison</h1>
-          <p class="sub">Top economies ranked by nominal GDP ($ Trillion) alongside real GDP growth (%) — ${DB.updated_at}.</p>
+    <section class="imf-hero">
+      <div class="imf-top">
+        <div class="imf-lead">
+          <div>
+            <div class="imf-eyebrow">IMF WORLD ECONOMIC OUTLOOK · TOP 10 ECONOMIES</div>
+            <h1 class="imf-display">Global Scale.<br/><em>Indian Pace.</em></h1>
+            <p class="imf-deck">Nominal GDP hierarchy across the top 10 IMF economies compared with real expansion speed — ${DB.updated_at}.</p>
+          </div>
+          <div class="mode-switch" id="imfModeSwitch">
+            <button class="mode-btn ${!isGrowthMode ? "active" : ""}" data-mode="gdp" type="button">Nominal GDP ($T)</button>
+            <button class="mode-btn ${isGrowthMode ? "active" : ""}" data-mode="growth" type="button">Growth Pace (%)</button>
+          </div>
         </div>
-        <div class="india-pill">
-          <div class="india-pill-v mono">#${india.rank} · $${Number(india.gdp_trillion).toFixed(2)}T</div>
-          <div class="india-pill-l">India · ${india.growth_pct}% Growth</div>
+
+        <div class="india-plate">
+          <div>
+            <div class="plate-tag">India Benchmark · Rank #${india.rank}</div>
+            <div class="plate-big mono" style="color:var(--emerald)">$${Number(india.gdp_trillion).toFixed(2)}T</div>
+            <div class="plate-sub">Nominal GDP · Fastest in Top 10 at ${Number(india.growth_pct).toFixed(2)}%</div>
+            <div class="plate-stats">
+              <div>
+                <div class="ps-v mono" style="color:var(--accent)">+${Number(india.growth_pct).toFixed(2)}%</div>
+                <div class="ps-l">India Real Growth</div>
+              </div>
+              <div>
+                <div class="ps-v mono" style="color:var(--amber)">${avgGrowth}%</div>
+                <div class="ps-l">Top-10 Avg Growth</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gauge-box">
+            <svg width="96" height="96" viewBox="0 0 96 96" aria-label="India Growth Velocity">
+              <circle cx="48" cy="48" r="${radius}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7" />
+              <circle
+                cx="48" cy="48" r="${radius}" fill="none"
+                stroke="#10b981" stroke-width="7" stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}"
+                transform="rotate(-90 48 48)"
+              />
+              <text x="48" y="46" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="800" font-family="monospace">${Number(india.growth_pct).toFixed(1)}%</text>
+              <text x="48" y="60" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700" font-family="monospace">GROWTH</text>
+            </svg>
+            <div class="gauge-cap">vs 10% Scale</div>
+          </div>
         </div>
       </div>
-      <div class="econ-grid">${rowsHtml}</div>
+
+      <div class="pillars-wrap">
+        <div class="pillars-meta">
+          <span class="pillars-lbl">${isGrowthMode ? "Top 10 Sorted by Real GDP Growth (%)" : "Top 10 Sorted by Nominal GDP ($ Trillion)"}</span>
+          <span class="pillars-lbl mono" style="color:var(--emerald)">India Highlighted</span>
+        </div>
+        <div class="pillars-grid">${pillarsHtml}</div>
+      </div>
     </section>
   `;
 }
@@ -398,6 +556,13 @@ function renderHome() {
       </section>
     </div>
   `;
+
+  document.querySelectorAll("#imfModeSwitch .mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      imfMetricMode = btn.dataset.mode === "growth" ? "growth" : "gdp";
+      renderHome();
+    });
+  });
 
   document.querySelectorAll("#homeSectors .sector-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -480,7 +645,7 @@ function renderSectorsPage() {
   }
 }
 
-function renderNeedIndiaPage() {
+function renderGrowthPathPage() {
   const top10 = sortCompanies(getAllCompaniesWithSector()).slice(0, 10);
 
   const top10Html = top10.map((c, i) => `
@@ -522,7 +687,7 @@ function renderNeedIndiaPage() {
       <div class="page-hero">
         <div>
           <div class="kicker">NATIONAL PRIORITIES &amp; TOP PERFORMERS</div>
-          <h1 class="page-title">Need India</h1>
+          <h1 class="page-title">India's Growth Path</h1>
           <p class="sub">All 24 sectors and the top 10 companies ranked by performance score.</p>
         </div>
         <div class="kpi-box">
@@ -647,7 +812,7 @@ function render() {
   const r = getRoute();
   renderNav(r);
   if (r.view === "sectors") renderSectorsPage();
-  else if (r.view === "need-india") renderNeedIndiaPage();
+  else if (r.view === "growth-path") renderGrowthPathPage();
   else if (r.view === "invest") renderInvestPage();
   else renderHome();
 }
